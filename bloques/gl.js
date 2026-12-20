@@ -62,7 +62,7 @@
   };
 
   // ── Obra: donde se apilan las piezas. y es la base en bloque, cil, prisma y cuna; el centro en esf, toro y pieza ──
-  const PAT = { liso: 0, cesped: 1, tablas: 2, ladrillo: 3, cemento: 4, losetas: 5, agua: 6, tejas: 7, tingladillo: 8, balon: 9, rayas: 10, damero: 11, vidrio: 12, parquet: 13, tela: 14, tierra: 15 }, NF = 28;
+  const PAT = { liso: 0, cesped: 1, tablas: 2, ladrillo: 3, cemento: 4, losetas: 5, agua: 6, tejas: 7, tingladillo: 8, balon: 9, rayas: 10, damero: 11, vidrio: 12, parquet: 13, tela: 14, tierra: 15, laja: 16 }, NF = 28;
   class Monton {
     constructor(n = 16) { this.a = new Float32Array(n * NF); this.n = 0; }
     sitio() { if ((this.n + 1) * NF > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; } return this.n++ * NF; }
@@ -125,6 +125,7 @@ void main(){
  else if(pat==13){float k=floor(uv.x/e),y=uv.y/(e*7.)+h1(vec2(k,2.))*5.;c*=(.8+.34*h1(vec2(k,floor(y))))*(.88+.22*vn(vec2(uv.x*42.,uv.y*3.)))*(1.-.5*max(lin(uv.x/e,.03)*lej,lin(y,.006)*lej));}
  else if(pat==14){c*=.9+.2*vn(uv*60.)*lej;}
  else if(pat==15){c*=.75+.3*vn(uv*1.7)+.25*vn(uv*8.)*lej;}
+ else if(pat==16){vec2 b=uv/e,i=floor(b),f=fract(b),id=i;float a=9.,d2=9.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 g=vec2(x,y),r=g+.12+.76*vec2(h1(i+g),h1(i+g+17.3))-f;float d=dot(r,r);if(d<a){d2=a;a=d;id=i+g;}else if(d<d2)d2=d;}float q=sqrt(d2)-sqrt(a);c=mix(c*.5,c*(.84+.3*h1(id+3.1))*(.94+.1*vn(uv*9.)),smoothstep(.03,.1+fwidth(q),q));}
  if(f_d.x>-.5){int mo=int(f_d.y+.5);vec2 q=mo==5?vec2(v_q.x,-v_q.z):mo==6?vec2(v_q.z*sign(ln.x),v_q.y):v_q.xy;float mk=mo==1?step(.25,ln.z):mo==2?step(.25,abs(ln.z)):mo==4?step(.25,-ln.z):mo==5?step(.5,ln.y):mo==6?step(.5,abs(ln.x)):mo==7?1.:step(.25,ln.z);if(mo!=1&&mo<5&&ln.z<0.)q.x=-q.x;if(mo==7)q=vec2(atan(v_q.x,v_q.z)/3.14159,v_q.y);q/=f_d.w;vec4 t=texture(u_cap,vec3(q*vec2(.5,-.5)+.5,f_d.x));mk*=step(abs(q.x),1.)*step(abs(q.y),1.);t*=mk;if(t.a>.003)c=mix(c,pow(t.rgb/t.a,vec3(2.2)),t.a);}
  if(!gl_FrontFacing)n=-n;
  vec3 am=mix(u_sue,u_cie,n.y*.5+.5),L=am,E=vec3(0.);float nl=max(dot(n,u_sdir),0.),s=nl>0.?som(u_ss,u_ms*vec4(v_w+n*u_off,1.),.0006):0.;L+=u_scol*nl*s;E+=u_scol*s*pow(max(dot(n,normalize(u_sdir+V)),0.),pw)*bri;
@@ -145,8 +146,8 @@ void main(){float z0=texture(u_d,v).r;if(z0>.99999){o=vec4(1.);return;}vec3 p=P(
   const BOR = `${CAB}in vec2 v;uniform sampler2D u_a;uniform vec2 u_px;out vec4 o;void main(){float s=0.;for(int i=-2;i<2;i++)for(int j=-2;j<2;j++)s+=texture(u_a,v+(vec2(i,j)+.5)*u_px).r;o=vec4(s/16.);}`;
   const BRI = `${CAB}in vec2 v;uniform sampler2D u_a;uniform vec2 u_px;uniform float u_u;out vec4 o;void main(){vec3 s=vec3(0.);for(int i=-1;i<=1;i+=2)for(int j=-1;j<=1;j+=2)s+=min(texture(u_a,v+vec2(i,j)*u_px).rgb,vec3(8.));s*=.25;float l=max(s.r,max(s.g,s.b));o=vec4(s*(u_u>0.?clamp((l-u_u)/.6,0.,1.):1.),1.);}`;
   const DES = `${CAB}in vec2 v;uniform sampler2D u_a;uniform vec2 u_px;out vec4 o;void main(){vec3 s=texture(u_a,v).rgb*.196;float w[4]=float[4](.175,.121,.065,.027);for(int i=1;i<5;i++)s+=(texture(u_a,v+u_px*float(i)*1.4).rgb+texture(u_a,v-u_px*float(i)*1.4).rgb)*w[i-1];o=vec4(s,1.);}`;
-  const FIN = `${CAB}in vec2 v;uniform sampler2D u_a,u_o,u_b1,u_b2;uniform float u_exp,u_sat,u_bl;uniform vec3 u_tin;uniform vec4 u_vel;out vec4 o;
-void main(){vec3 c=texture(u_a,v).rgb;float l=max(c.r,max(c.g,c.b));c*=mix(texture(u_o,v).r,1.,smoothstep(.9,1.6,l));c+=(texture(u_b1,v).rgb*.55+texture(u_b2,v).rgb*.5)*u_bl;c*=u_exp;c=mix(c,.72+.28*(1.-exp(-(c-.72)/.28)),step(.72,c));c*=u_tin;float g=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(g),c,u_sat),0.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(1./2.4))-.055,step(.0031308,c));c=mix(c,u_vel.rgb,u_vel.a);
+  const FIN = `${CAB}in vec2 v;uniform vec4 u_fi;uniform float u_t;uniform sampler2D u_a,u_o,u_b1,u_b2;uniform float u_exp,u_sat,u_bl;uniform vec3 u_tin;uniform vec4 u_vel;out vec4 o;${RUIDO}
+void main(){vec3 c=texture(u_a,v).rgb;float l=max(c.r,max(c.g,c.b));c*=mix(texture(u_o,v).r,1.,smoothstep(.9,1.6,l));c+=(texture(u_b1,v).rgb*.55+texture(u_b2,v).rgb*.5)*u_bl;c*=u_exp;c=mix(c,.72+.28*(1.-exp(-(c-.72)/.28)),step(.72,c));c*=u_tin;float g=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(g),c,u_sat),0.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(1./2.4))-.055,step(.0031308,c));if(u_fi.x+u_fi.y+u_fi.z+u_fi.w>0.){float y=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(y),u_fi.y);c=mix(c,pow(vec3(y),vec3(.92,1.02,1.22))*vec3(1.02,.93,.76),u_fi.x);c*=1.-u_fi.z*smoothstep(.3,.78,length(v-.5));vec2 z=floor(v*vec2(540.,960.));c+=(h1(z+vec2(floor(u_t*15.)*3.7,11.))-.5)*u_fi.w;}c=mix(c,u_vel.rgb,u_vel.a);
  float d=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))-.5;o=vec4(c+d/255.,1.);}`;
 
   // ── El que dibuja ──
@@ -207,7 +208,7 @@ void main(){vec3 c=texture(u_a,v).rgb;float l=max(c.r,max(c.g,c.b));c*=mix(textu
       g.disable(g.DEPTH_TEST); g.disable(g.CULL_FACE); g.bindVertexArray(this.vacio); const pasa = (p, fb, [a, b], fn) => { g.useProgram(p.p); g.bindFramebuffer(g.FRAMEBUFFER, fb); g.viewport(0, 0, a, b); fn(p); g.drawArrays(g.TRIANGLES, 0, 3); };
       pasa(this.P.ao, q.fa1, q.m2, (p) => { tx(p, 'u_d', 0, q.pro); U(p, 'u_p', [1 / L[0], 1 / L[5], -L[10], L[14]]); U(p, 'u_px', [1 / q.m2[0], 1 / q.m2[1]]); U(p, 'u_r', A.oclusion || 0.34); }); pasa(this.P.bor, q.fa2, q.m2, (p) => { tx(p, 'u_a', 0, q.ao1); U(p, 'u_px', [1 / q.m2[0], 1 / q.m2[1]]); });
       const des = (a, n, t, u) => { pasa(this.P.bri, q['f' + n + 1], t, (p) => { tx(p, 'u_a', 0, a); U(p, 'u_px', [0.5 / t[0], 0.5 / t[1]]); U(p, 'u_u', u); }); for (let i = 0; i < 2; i++) { pasa(this.P.des, q['f' + n + 2], t, (p) => { tx(p, 'u_a', 0, q[n + 1]); U(p, 'u_px', [1 / t[0], 0]); }); pasa(this.P.des, q['f' + n + 1], t, (p) => { tx(p, 'u_a', 0, q[n + 2]); U(p, 'u_px', [0, 1 / t[1]]); }); } }; des(q.col, 'b', q.m4, 1.5); des(q.b1, 'c', q.m12, 0);
-      if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } pasa(this.P.fin, null, [w, h], (p) => { tx(p, 'u_a', 0, q.col); tx(p, 'u_o', 1, q.ao2); tx(p, 'u_b1', 2, q.b1); tx(p, 'u_b2', 3, q.c1); U(p, 'u_exp', A.exposicion); U(p, 'u_sat', A.saturacion); U(p, 'u_bl', A.brillo); U(p, 'u_tin', A.tinte); U(p, 'u_vel', A.velo || [0, 0, 0, 0]); }); g.bindVertexArray(null); return VP;
+      if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } pasa(this.P.fin, null, [w, h], (p) => { tx(p, 'u_a', 0, q.col); tx(p, 'u_o', 1, q.ao2); tx(p, 'u_b1', 2, q.b1); tx(p, 'u_b2', 3, q.c1); U(p, 'u_exp', A.exposicion); U(p, 'u_sat', A.saturacion); U(p, 'u_bl', A.brillo); U(p, 'u_tin', A.tinte); U(p, 'u_fi', A.filtro || [0, 0, 0, 0]); U(p, 'u_t', t); U(p, 'u_vel', A.velo || [0, 0, 0, 0]); }); g.bindVertexArray(null); return VP;
     }
   }
 
