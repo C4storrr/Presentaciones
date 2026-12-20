@@ -6,6 +6,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 |---|---|---|---|
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
 | 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
+| 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
@@ -179,6 +180,15 @@ Treinta y dos mundos (barrio, plaza de pueblo, cancha, hospital, noticiero, tari
 y subtítulos palabra por palabra. Los cortes, las bocas y los textos siguen tu voz; también acepta un `.srt`.
 Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
 
+## Retro 3D (guion → video)
+
+**🎮 Retro 3D** (en la portada, o `retro3d/`) filma historias que parecen un juego de consola de los noventa: pocos píxeles, vértices que tiemblan,
+texturas que se deforman, colores con tramado y niebla corta. Nace del motor de la Maqueta 3D y descarga un **MP4** vertical, horizontal o cuadrado.
+Más de 160 piezas, mazmorras y pasillos dibujados con letras, calles con tráfico, trece razas de personajes, animales y un dragón, 66 acciones,
+cajas de diálogo con retrato, menús, marcadores, pantallas de carga y de guardado, cortes de batalla, música y efectos incluidos.
+Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
+no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
+
 ## Herramientas para crear animaciones con IA
 
 La carpeta [`herramientas/`](herramientas/LEEME.md) tiene los motores y scripts con los que se hacen videos animados
@@ -282,6 +292,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
+- `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` (personajes y acciones), `piezas.js` y `maqueta-*.js` (catálogo 3D), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios
