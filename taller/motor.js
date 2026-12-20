@@ -420,7 +420,7 @@
       const T = Math.min(MAX_DIB + 1, Math.max(1, Math.round(num(e.dura, 0) * POR_SEG), nar.out.length, K, ...Object.values(E.pistas).map((p) => p.out.length), ...(e.pasos.length ? [] : carteles.map((c) => Math.round((num(c.t, 0) + num(c.dura, 2)) * POR_SEG)))));
       return { E, nar, cams, carteles, suena, T };
     };
-    ES.forEach((e, i) => armar(e, i, callado)); frases.sort((a, b) => a.i - b.i || a.k - b.k); const dichos = frases.map((f) => VOZ.trozos(f.it.di || '')), hablado = dichos.some((d) => d.length); let modo = 'estimada', res = null;
+    ES.forEach((e, i) => armar(e, i, callado)); frases.sort((a, b) => a.i - b.i || a.k - b.k); const paraVoz = frases.map((f) => ({ quien: f.quien ? String(reparto[f.quien] && reparto[f.quien].nombre || f.quien[0].toUpperCase() + f.quien.slice(1)) : '', di: f.it.di })), dichos = frases.map((f) => VOZ.trozos(f.it.di || '')), hablado = dichos.some((d) => d.length); let modo = 'estimada', res = null;
     if (hablado && G.srt) { const s = typeof G.srt === 'string' ? VOZ.leerSRT(G.srt) : lista(G.srt).filter((x) => objeto(x) && Number.isFinite(x.desde) && Number.isFinite(x.hasta)); res = VOZ.porSRT(dichos, s, voz ? voz.dur : 0); if (res) modo = 'srt'; else av('Voz', 'los subtítulos no se parecen a lo que dicen los personajes: se usa el audio o un ritmo calculado.'); }
     if (hablado && !res && voz) { if (voz.hay) { res = VOZ.porPausas(dichos, voz); modo = 'voz'; } else av('Voz', 'el audio está en silencio.', 1); }
     const voces = []; if (res) frases.forEach((f, i) => { const r = res[i]; if (!r) return; const d = Math.max(0, r.pal[0].a - 0.08), A = r.A + d, pal = r.pal.map((q) => ({ ...q, a: q.a - d, b: q.b - d })), B = Math.min(r.B, A + pal[pal.length - 1].b + 0.22); hablas.set(f.it, { N: Math.max(2, Math.ceil((B - A) * POR_SEG - 0.05)), pal, A, B }); });
@@ -480,7 +480,7 @@
     });
     subs.sort((a, b) => a.a - b.a); for (const s of subs) { const d = dibujos[Math.round((s.a + s.b) / 2 * POR_SEG)]; if (d && alto) for (const c of d.caras) if (Math.abs(c.x - W / 2) < W * 0.4 && Math.abs(c.y - H * 0.775) < c.r * 0.7) av(d.escena, `el subtítulo tapa la cara de «${c.id}». Sube al personaje ("y" menor) o cambia el plano.`); }
     if (!dibujos.length) av('guion', 'no tiene escenas.', 1);
-    return { titulo: String(G.titulo || 'Animación'), dibujos, avisos, segundos: dibujos.length / POR_SEG, dur: dibujos.length / POR_SEG, ritmo: POR_SEG, fmt: { W, H, alto, nombre: formato }, escenas, subs, voces, sonidos: sonidos.filter((s) => s.t < dibujos.length / POR_SEG), sonido: G.sonido, hablado, modoVoz: hablado ? modo : null };
+    return { titulo: String(G.titulo || 'Animación'), dibujos, avisos, segundos: dibujos.length / POR_SEG, dur: dibujos.length / POR_SEG, ritmo: POR_SEG, fmt: { W, H, alto, nombre: formato }, escenas, subs, voces, paraVoz, sonidos: sonidos.filter((s) => s.t < dibujos.length / POR_SEG), sonido: G.sonido, hablado, modoVoz: hablado ? modo : null };
   }
   const fondos = new Map(), fondoDe = (n) => { if (!fondos.has(n)) fondos.set(n, FONDOS[n]()); return fondos.get(n); };
 

@@ -9,7 +9,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
 Cómo se hace un video: «Copiar guía para la IA» en la portada → pegarla en una IA con el tema → pegar el JSON que responde en el motor, o abrirlo con «Abrir guion (JSON)» →
-corregir lo que diga la revisión automática → añadir la voz → **Descargar MP4**.
+corregir lo que diga la revisión automática → «Copiar texto para la voz», generarla con una IA (o grabarla) y añadirla → **Descargar MP4**.
 
 La página también conserva su editor de animaciones a mano (stop motion) y de **presentaciones** entre varias personas, con los datos en Firebase.
 Los proyectos que ya había siguen igual, en «Proyectos guardados».

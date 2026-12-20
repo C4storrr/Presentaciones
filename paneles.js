@@ -1,7 +1,7 @@
 // Paneles del editor: divisores arrastrables, plegado y «modo código»
 // (código a la izquierda, diapositiva en vivo a la derecha, como en Overleaf).
 
-import { E } from './estado.js?v=2026.12.19-c';
+import { E } from './estado.js?v=2026.12.19-d';
 
 const CLAVE = 'pres.ui.v1';
 const MIN_DIAP = 120, MAX_DIAP = 420, DEF_DIAP = 176;

@@ -122,6 +122,7 @@ Una pieza es una lista de figuras. **El punto (0, 0) es donde se apoya o se agar
 ## Voz
 
 - Escribe en `di` y `dice` **exactamente lo que se graba**, en el mismo orden, en una sola grabación y con una pausa de medio segundo entre frases.
+- «Copiar texto para la voz» saca todas las frases en orden, listas para pegarlas en una IA de voz. Puede incluir el nombre de cada personaje: si lleva tilde o espacios, ponlo en `"nombre"` dentro de `reparto`.
 - También acepta un `.srt` o `.vtt`. Las pausas entre frases las pone el guion, no la grabación.
 
 ## Cómo se mueve el papel

@@ -12,11 +12,11 @@
 //   ---                 → fuerza una diapositiva nueva
 //   Notas: …  o  <!-- … -->   → notas del orador
 
-import { h, modal, aviso } from './ui.js?v=2026.12.19-c';
+import { h, modal, aviso } from './ui.js?v=2026.12.19-d';
 import {
   TEMAS, contraste, nuevoId, htmlTexto, htmlForma, htmlTabla, htmlCodigo, htmlFormula, construirNodo, limpiarHtmlElemento, parsearCodigo,
-} from './slides.js?v=2026.12.19-c';
-import { LENGUAJES } from './resaltar.js?v=2026.12.19-c';
+} from './slides.js?v=2026.12.19-d';
+import { LENGUAJES } from './resaltar.js?v=2026.12.19-d';
 
 export const MAX_DIAPOSITIVAS = 200;
 const MAX_TEXTO = 300000;
