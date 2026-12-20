@@ -13,5 +13,8 @@ un guion JSON: [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md).
 Para una **historia con personajes de recortes** que hablan (MP4), un guion JSON para el taller:
 [`taller/GUIA-IA.md`](taller/GUIA-IA.md).
 
+Para una **historia rápida con personajes de bloques** en 3D (estilo videojuego, MP4), un guion JSON:
+[`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
+
 Para un **video en 3D en MP4** (isométrico o con otra perspectiva, con voz, subtítulos o gráficos), un guion JSON para la maqueta:
 [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md).

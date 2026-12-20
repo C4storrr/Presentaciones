@@ -5,6 +5,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 | Motor | Para qué | Formatos | Guía para la IA |
 |---|---|---|---|
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
+| 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
@@ -171,6 +172,13 @@ que siguen la voz, pantalla partida, mapa de calor, gráficos, subtítulos, efec
 Funciona en Chrome o Edge, no hay que instalar nada y no escribe en la base de datos. El video no se guarda en la lista de presentaciones.
 Guía para la IA: [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md). De dónde salen las ideas: [`maqueta/FUENTES.md`](maqueta/FUENTES.md).
 
+## Bloques 3D (guion → video)
+
+**🧱 Bloques 3D** (en la portada, o `bloques/`) filma historias con personajes de bloques en un mundo 3D con luces y sombras, y descarga un **MP4** vertical, horizontal o cuadrado.
+Dieciséis mundos (barrio, cancha, piscina, parkour, cuartos…), 44 acciones, bailes, público, ropa y peinados a elegir, cámara en movimiento, música y efectos incluidos,
+y subtítulos palabra por palabra. Los cortes, las bocas y los textos siguen tu voz; también acepta un `.srt`.
+Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
+
 ## Herramientas para crear animaciones con IA
 
 La carpeta [`herramientas/`](herramientas/LEEME.md) tiene los motores y scripts con los que se hacen videos animados
@@ -273,6 +281,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
+- `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js` (escenarios y objetos), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios
