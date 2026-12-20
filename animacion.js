@@ -1,10 +1,10 @@
 // Ruta #animacion/<id>: reproduce la animación stop motion a pantalla completa (solo lectura),
 // actualizada en vivo si alguien la está editando.
 
-import { S } from './estado.js?v=2026.12.19-a';
-import { aviso } from './ui.js?v=2026.12.19-a';
-import { animDe } from './slides.js?v=2026.12.19-a';
-import { abrirVisor } from './stopmotion-visor.js?v=2026.12.19-a';
+import { S } from './estado.js?v=2026.12.19-c';
+import { aviso } from './ui.js?v=2026.12.19-c';
+import { animDe } from './slides.js?v=2026.12.19-c';
+import { abrirVisor } from './stopmotion-visor.js?v=2026.12.19-c';
 
 let activo = false;
 let subs = [];

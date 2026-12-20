@@ -13,8 +13,8 @@ los límites de la página, los errores que ya pasaron y las preferencias de qui
 Comprobación rápida de que todo funciona: `python3 herramientas/probar_todo.py`.
 
 **Para explicar un tema** (lo más habitual en TikTok y YouTube), `pizarra/`: un guion JSON, sigue la voz y sale en MP4. Lee solo `pizarra/GUIA-IA.md`.
-**Sin voz grabada** y en estilo de recortes, lo más rápido es `taller/`: escribes un guion JSON y la página lo dibuja
-(sin Python). Lee solo `taller/GUIA-IA.md`. Si hay que sincronizar con un audio, usa los motores de `herramientas/`.
+Para **historias, diálogos y chistes** con personajes de recortes, `taller/`: otro guion JSON, admite audio y sale en MP4
+(sin Python). Lee solo `taller/GUIA-IA.md`.
 Para un **video en 3D** (isométrico o con otra perspectiva), `maqueta/`: otro guion JSON, admite audio y sale en MP4. Lee solo `maqueta/GUIA-IA.md`.
 
 ## La página
@@ -23,7 +23,7 @@ Para un **video en 3D** (isométrico o con otra perspectiva), `maqueta/`: otro g
   `python3 -m http.server 8000` en esta carpeta (no con doble clic).
 - **Versión y caché**: cada `import`, `<script>` y `<link>` lleva `?v=VERSION` y `version.js` exporta el mismo valor.
   Si cambias cualquier archivo de la página, sube la versión en TODOS a la vez (fuera de `herramientas/`):
-  `grep -rl "2026.12.19-a" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.12.19-a/NUEVA/g"`.
+  `grep -rl "2026.12.19-c" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.12.19-c/NUEVA/g"`.
   Si mezclas versiones, la página muestra un aviso rojo.
 - Archivos principales: `app.js` (rutas), `editor.js`, `store.js` (Firestore / modo local, importación en tandas),
   `slides.js` (modelo, `sanearImportado`, límites), `sanitize.js` (limpiador de HTML/CSS: la seguridad de la página),

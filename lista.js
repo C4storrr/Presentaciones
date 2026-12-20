@@ -1,10 +1,10 @@
 // Portada: motores de video y lista de proyectos (tarjetas, crear, renombrar, duplicar, eliminar, importar).
 
-import { S, E } from './estado.js?v=2026.12.19-a';
-import { h, aviso, pedir, confirmar, abrirMenu, hace, copiarTexto } from './ui.js?v=2026.12.19-a';
-import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.12.19-a';
-import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.19-a';
-import { descargarJSON } from './exportar.js?v=2026.12.19-a';
+import { S, E } from './estado.js?v=2026.12.19-c';
+import { h, aviso, pedir, confirmar, abrirMenu, hace, copiarTexto } from './ui.js?v=2026.12.19-c';
+import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.12.19-c';
+import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.19-c';
+import { descargarJSON } from './exportar.js?v=2026.12.19-c';
 
 let unsub = null;
 let cableado = false;
@@ -54,7 +54,7 @@ async function copiarGuia(carpeta) {
   try {
     const r = await fetch(`${carpeta}/GUIA-IA.md`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));
-    const donde = carpeta === 'taller' ? 'YouTube, horizontal, 30 segundos' : 'TikTok, vertical, 30 segundos (cámbialo si quieres)';
+    const donde = 'TikTok, vertical, 30 segundos (cámbialo si quieres)';
     const pedido = 'Quiero un video para TikTok o YouTube. Con la guía de abajo, escribe el guion completo en JSON y responde solo con un bloque de código JSON válido.\n\nTema: (escribe aquí tu tema)\nPara: ' + donde + '\n\n---\n\n';
     await copiarTexto(pedido + await r.text());
     aviso('Guía copiada. Pégala en tu IA y escribe el tema en la línea «Tema».', 'ok', 5000);

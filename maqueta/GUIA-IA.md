@@ -3,7 +3,7 @@
 Escribes un **guion JSON**. El motor construye un mundo de papel en 3D, lo filma con la perspectiva que pidas (isométrica o cualquiera de otras doce) y descarga un **MP4**.
 No se escribe código ni se dibuja: solo se describe qué hay, quién se mueve y qué mira la cámara.
 
-1. Abre la Maqueta en Chrome o Edge y pega el guion en el cuadro «Guion».
+1. Abre la Maqueta en Chrome o Edge y pega el guion en el cuadro «Guion», o abre el archivo con «Abrir guion (JSON)».
 2. Lee la **Revisión automática** y corrige hasta que diga «Sin problemas.».
 3. Mira **todas** las miniaturas de «Escenas» y después «Ver los cortes». La revisión no detecta un encuadre feo: eso se ve.
 4. «Añadir voz» y «Añadir música» si las hay: los tiempos se reajustan solos, así que vuelve a mirar las miniaturas. Después, «Descargar MP4».

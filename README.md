@@ -6,9 +6,9 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 |---|---|---|---|
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
-| ✂ **Taller de recortes** (`taller/`) | Personajes de papel recortado que caminan y hablan | 16:9 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
+| ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
-Cómo se hace un video: «Copiar guía para la IA» en la portada → pegarla en una IA con el tema → pegar el JSON que responde en el motor →
+Cómo se hace un video: «Copiar guía para la IA» en la portada → pegarla en una IA con el tema → pegar el JSON que responde en el motor, o abrirlo con «Abrir guion (JSON)» →
 corregir lo que diga la revisión automática → añadir la voz → **Descargar MP4**.
 
 La página también conserva su editor de animaciones a mano (stop motion) y de **presentaciones** entre varias personas, con los datos en Firebase.
@@ -156,12 +156,12 @@ Cinco estilos (verde, negra, blanca, papel y plano), más de cien dibujos, lista
 Al cargar la voz, empareja los puntos y las comas del guion con las pausas del audio; también acepta un `.srt`.
 Funciona en Chrome o Edge, no hay que instalar nada, los archivos no salen del equipo y no escribe en la base de datos.
 
-## Taller de recortes (guion → animación)
+## Taller de recortes (guion → video)
 
 **✂ Taller de recortes** (en la portada, o `taller/`) dibuja animaciones de papel recortado cuadro por cuadro a partir de un guion JSON:
-personajes descritos con datos, una pose por dibujo o acciones hechas (`camina`, `habla`, `salta`…), cámara, globos y carteles.
-Muestra una hoja de contacto y una revisión automática, y descarga un `.json` para abrirlo con **Importar JSON**.
-No hay que instalar nada y no escribe en la base de datos. La guía para que una IA escriba el guion es [`taller/GUIA-IA.md`](taller/GUIA-IA.md).
+personas y once animales, 17 fondos, 66 objetos, acciones hechas (`camina`, `habla`, `celebra`…), clima, cortes, carteles y subtítulos.
+Las bocas y los planos siguen tu voz, y descarga un **MP4** vertical, horizontal o cuadrado. Los horizontales también se pueden retocar
+cuadro por cuadro: «Para el editor» y luego **Importar JSON**. No hay que instalar nada y no escribe en la base de datos. La guía para que una IA escriba el guion es [`taller/GUIA-IA.md`](taller/GUIA-IA.md).
 
 ## Maqueta 3D (guion → video)
 
@@ -271,7 +271,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `firebase-config.js` — **el único archivo que debes editar** para activar Firebase.
 - `firestore.rules` — reglas de seguridad.
 - `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
-- `taller/` — taller de recortes: `motor.js` (guion → fotogramas), `ejemplo.js`, `index.html` y la guía para la IA.
+- `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
