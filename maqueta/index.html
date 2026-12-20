@@ -21,7 +21,9 @@ main > * { min-width:0 }
 #vista { display:block; max-width:100%; max-height:72vh; margin:auto; border-radius:8px; background:#000 }
 .ctl { display:flex; gap:10px; align-items:center; margin:10px 0 20px } .ctl input { flex:1; min-width:0; accent-color:var(--ac) }
 #tiempo { font-variant-numeric:tabular-nums; color:var(--suave); min-width:104px; text-align:right }
-.fila { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px } .fila h2 { margin:0 }
+.fila { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px } .fila h2 { margin:0 } .fila > div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px }
+dialog { width:min(620px,calc(100vw - 32px)); background:var(--sup); color:var(--tx); border:1px solid var(--borde); border-radius:12px; padding:20px } dialog::backdrop { background:rgba(0,0,0,.6) }
+dialog p { margin:0 0 12px; color:var(--suave); font-size:14px } dialog label { display:block; margin:0 0 8px; cursor:pointer } dialog textarea { height:min(40vh,300px); margin:8px 0 14px; background:var(--fondo) } dialog input { accent-color:var(--ac) }
 #hoja.cortes { grid-template-columns:repeat(4, 1fr); gap:6px }
 #hoja { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px }
 #hoja button { padding:0; min-height:0; border-radius:6px; overflow:hidden; text-align:left } #hoja canvas { display:block; width:100%; background:#000 } #hoja span { display:block; padding:4px 8px; font-size:12px; color:var(--suave) }
@@ -46,15 +48,22 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
     <h2>Revisión automática</h2>
     <p id="datos"></p>
     <ul id="avisos" aria-live="polite"></ul>
-    <div class="fila"><h2><label for="guion">Guion</label></h2><button id="b-guardar" title="Descarga este guion en .json">Guardar guion</button></div>
+    <div class="fila"><h2><label for="guion">Guion</label></h2><div><button id="b-texto" title="Copia todo lo que se dice, en orden, para pegarlo en una IA de voz">Copiar texto para la voz</button><button id="b-guardar" title="Descarga este guion en .json">Guardar guion</button></div></div>
     <textarea id="guion" spellcheck="false"></textarea>
   </section>
 </main>
-<script src="piezas.js?v=2026.12.19-c"></script>
-<script src="utileria.js?v=2026.12.19-c"></script>
-<script src="voz.js?v=2026.12.19-c"></script>
-<script src="motor.js?v=2026.12.19-c"></script>
-<script src="ejemplo.js?v=2026.12.19-c"></script>
+<dialog id="d-voz" aria-labelledby="t-voz">
+  <h2 id="t-voz">Texto para la voz</h2>
+  <p id="p-voz"></p>
+  <div id="modos"><label><input type="radio" name="modo" value="solo" checked> Solo las frases (una voz para todo)</label><label><input type="radio" name="modo" value="nombres"> Con el nombre de quien habla (una voz por personaje)</label></div>
+  <textarea id="texto-voz" readonly aria-label="Texto para la voz"></textarea>
+  <div class="fila"><button id="cerrar-voz">Cerrar</button><button id="copiar-voz" class="pri">Copiar</button></div>
+</dialog>
+<script src="piezas.js?v=2026.12.19-d"></script>
+<script src="utileria.js?v=2026.12.19-d"></script>
+<script src="voz.js?v=2026.12.19-d"></script>
+<script src="motor.js?v=2026.12.19-d"></script>
+<script src="ejemplo.js?v=2026.12.19-d"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id), T = window.Maqueta, vista = $('vista'), ctx = vista.getContext('2d');
@@ -80,13 +89,13 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
     document.documentElement.dataset.hoja = '1';
   }
   function aplicar() {
-    parar(); $('avisos').replaceChildren(); $('bajar').disabled = $('foto').disabled = true; delete document.documentElement.dataset.hoja;
+    parar(); $('b-texto').disabled = true; $('avisos').replaceChildren(); $('bajar').disabled = $('foto').disabled = true; delete document.documentElement.dataset.hoja;
     if (!T) { linea('Motor', 'no se cargaron los archivos del motor. Recarga la página con Ctrl+Shift+R.', 'grave'); return; }
     try { guion = JSON.parse($('guion').value); } catch (e) { linea('JSON', e.message, 'grave'); return; }
     try { motor = motor || new T.Motor(); } catch (e) { linea('Navegador', e.message, 'grave'); return; }
     let nuevo; try { nuevo = T.compilar(guion, { voz: oido }); } catch (e) { linea('Guion', e.message, 'grave'); return; }
     if (voz && !nuevo.hablado) nuevo.avisos.push({ donde: 'Voz', texto: 'ninguna escena tiene "dice": escribe ahí lo que dice la voz para que las escenas y los subtítulos la sigan.' }); nuevo.avisos.forEach((a) => linea(a.donde, a.texto, a.grave ? 'grave' : 'ojo')); if (!nuevo.avisos.length) linea('', 'Sin problemas.', 'bien');
-    comp = nuevo; mezcla = undefined; medida(); $('bajar').disabled = $('foto').disabled = false; $('pos').max = total() - 1; mostrar(Math.min(postura, total() - 1));
+    comp = nuevo; $('b-texto').disabled = !frasesVoz().length; mezcla = undefined; medida(); $('bajar').disabled = $('foto').disabled = false; $('pos').max = total() - 1; mostrar(Math.min(postura, total() - 1));
     $('datos').textContent = `${comp.dur.toFixed(1)} s · ${comp.escenas.length} escenas · ${comp.ritmo} posturas por segundo · ${!comp.hablado ? (voz ? 'con audio' : 'sin voz') : comp.modoVoz === 'voz' ? 'sigue tu voz' : comp.modoVoz === 'srt' ? 'sigue los subtítulos' : 'ritmo de voz estimado'}${musica ? ' · con música' : ''} · guion de ${(JSON.stringify(guion).length / 1024).toFixed(1)} KB`; hoja();
   }
   const guardar = (blob, ext) => { const a = nodo('a'); a.href = URL.createObjectURL(blob); a.download = (comp.titulo.replace(/[^\p{L}\p{N}]+/gu, '_') || 'maqueta') + ext; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
@@ -104,6 +113,23 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
   $('ver').onclick = () => { verCortes = !verCortes; $('hoja').classList.toggle('cortes', verCortes); $('ver').setAttribute('aria-pressed', verCortes); $('ver').textContent = verCortes ? 'Ver las escenas' : 'Ver los cortes'; $('t-hoja').textContent = verCortes ? 'Cortes: justo antes y justo después' : 'Escenas'; if (comp) hoja(); };
   const rotulos = () => { $('b-voz').textContent = voz ? 'Quitar la voz' : 'Añadir voz'; $('b-musica').textContent = musica ? 'Quitar la música' : 'Añadir música'; };
   const decodifica = async (f) => { actx = actx || new AudioContext(); try { return await actx.decodeAudioData(await f.arrayBuffer()); } catch (e) { throw new Error('no pude leer ese audio. Prueba con MP3, WAV o M4A.'); } };
+  // texto para una IA de voz: las mismas frases, y en el mismo orden, con que el motor sincroniza el audio
+  function frasesVoz() {
+    const L = comp.paraVoz || (Array.isArray(guion.escenas) ? guion.escenas : []).map((e) => ({ quien: '', di: e && e.dice }));
+    return L.map((f) => ({ quien: f.quien, di: typeof f.di === 'string' ? f.di.replace(/\s+/g, ' ').trim() : '' })).filter((f) => /[\p{L}\p{N}]/u.test(f.di)).map((f) => ({ ...f, di: /[.!?…]["»”')]*$/.test(f.di) ? f.di : f.di.replace(/[,;:]$/, '') + '.' }));
+  }
+  const textoVoz = (nombres) => frasesVoz().map((f) => (nombres ? (f.quien || 'Narrador') + ': ' : '') + f.di).join('\n\n');
+  let espCopia; const copiado = (b, t) => { clearTimeout(espCopia); b.textContent = '¡Copiado!'; espCopia = setTimeout(() => { b.textContent = t; }, 2000); };
+  const ponTexto = () => { $('texto-voz').value = textoVoz(document.querySelector('[name=modo]:checked').value === 'nombres'); };
+  $('b-texto').onclick = async () => {
+    const F = frasesVoz(), quienes = [...new Set(F.map((f) => f.quien || 'Narrador'))], varios = quienes.length > 1;
+    if (!varios) try { await navigator.clipboard.writeText(textoVoz(false)); copiado($('b-texto'), 'Copiar texto para la voz'); return; } catch (e) { /* sin permiso para copiar: se muestra el texto */ }
+    $('modos').hidden = !varios; document.querySelector('[name=modo][value=' + (varios ? 'nombres' : 'solo') + ']').checked = true; ponTexto(); $('copiar-voz').textContent = 'Copiar';
+    $('p-voz').textContent = `${F.length} ${F.length === 1 ? 'frase' : 'frases'}${varios ? ' · hablan ' + quienes.join(', ') : ''}. Genera un solo audio, en este orden y sin cambiar las palabras.`; $('d-voz').showModal();
+  };
+  document.querySelectorAll('[name=modo]').forEach((r) => { r.onchange = ponTexto; });
+  $('cerrar-voz').onclick = () => $('d-voz').close();
+  $('copiar-voz').onclick = async () => { const c = $('texto-voz'); try { await navigator.clipboard.writeText(c.value); } catch (e) { c.focus(); c.select(); if (!document.execCommand('copy')) return; } copiado($('copiar-voz'), 'Copiar'); };
   // abrir un guion: sirve el .json tal cual o la respuesta de una IA con el JSON dentro de un bloque de código
   function abrirGuiones(L) {
     const malos = [], nuevos = []; document.querySelectorAll('.de-archivo').forEach((x) => x.remove());

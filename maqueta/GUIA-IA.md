@@ -242,6 +242,7 @@ Cada foco es `[x, y, radio, −1 (fresco) a 1 (caliente)]`. Ya salen calientes e
 - Sin audio, se estima (unas 2,5 palabras por segundo). Al cargar la voz, el motor empareja los puntos y las comas del guion con los silencios de la grabación. Un `.srt` es aún más preciso.
 - El `dice` tiene que decir **lo mismo que el audio y en el mismo orden**, en una sola grabación, con una pausa corta entre escenas. Las cifras pueden ir en número: `24,3` por «veinticuatro coma tres».
 - La música baja sola cuando hay voz. Los efectos salen solos con los cortes, los golpes y lo que aparece.
+- «Copiar texto para la voz» saca todas las frases en orden, listas para pegarlas en una IA de voz.
 - La Maqueta no genera voces ni música: usa audio propio o con licencia.
 
 ## Recetas por tipo de video

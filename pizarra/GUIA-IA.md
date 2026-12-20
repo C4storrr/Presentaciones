@@ -161,6 +161,7 @@ Son puntos de partida, no reglas de las plataformas.
 - Graba la voz leyendo los `dice` **en orden y de corrido**, con una pausa corta en cada punto.
 - Escribe las cifras como se oyen si el motor se adelanta: «veinticinco», no «25».
 - La música baja sola cuando hay voz. Usa música propia o con licencia: un audio ajeno puede hacer que la plataforma silencie el video.
+- «Copiar texto para la voz» saca todas las frases en orden, listas para pegarlas en una IA de voz.
 - El motor no genera voces. Los archivos no salen del equipo.
 
 ## Antes de entregar

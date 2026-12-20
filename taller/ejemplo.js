@@ -16,7 +16,7 @@ window.GUION_EJEMPLOS = [
         "pestanas": true,
         "rubor": true
       },
-      "felix": {"animal": "zorro", "prenda": "camisa", "ropa": "#3f8f7c", "pantalon": "#5b4636", "subtitulo": "#ffb066"}
+      "felix": {"nombre": "Félix", "animal": "zorro", "prenda": "camisa", "ropa": "#3f8f7c", "pantalon": "#5b4636", "subtitulo": "#ffb066"}
     },
     "escenas": [
       {
