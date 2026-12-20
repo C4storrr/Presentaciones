@@ -175,7 +175,7 @@ Guía para la IA: [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md). De dónde salen la
 ## Bloques 3D (guion → video)
 
 **🧱 Bloques 3D** (en la portada, o `bloques/`) filma historias con personajes de bloques en un mundo 3D con luces y sombras, y descarga un **MP4** vertical, horizontal o cuadrado.
-Veintidós mundos (barrio, plaza de pueblo, cancha, piscina, desván, cuartos…), cien objetos, 52 acciones, bailes, público, efectos (premios, confeti, lluvia…), filtros como el sepia para los recuerdos, ropa y peinados a elegir, cámara en movimiento, música y efectos incluidos,
+Treinta y dos mundos (barrio, plaza de pueblo, cancha, hospital, noticiero, tarima con pantalla gigante, cuartos…), más de 120 objetos, 82 acciones, 18 bailes, bebés que se cargan en brazos, público, efectos (premios, confeti, lluvia…), filtros como el sepia para los recuerdos, ropa y peinados a elegir, cámara en movimiento, música y efectos incluidos,
 y subtítulos palabra por palabra. Los cortes, las bocas y los textos siguen tu voz; también acepta un `.srt`.
 Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
 
@@ -281,7 +281,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
-- `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js` y `extras.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
+- `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios
