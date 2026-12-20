@@ -4,13 +4,13 @@
 // Cada fotograma se dibuja tal como se ve en el editor: su HTML se mete en un SVG (foreignObject)
 // con los estilos y las fuentes incrustadas, y el navegador lo pinta en un lienzo.
 
-import { h, aviso, modal, confirmar, descargar, nombreArchivo } from './ui.js?v=2026.12.20-a';
-import { pintarDiapositiva, expDe } from './slides.js?v=2026.12.20-a';
-import { motorAnimacion, azar01, componentesDe, formatoTiempo } from './stopmotion-nucleo.js?v=2026.12.20-a';
-import { audioSesion, elegirAudio, quitarAudio, alCambiarAudio } from './stopmotion-visor.js?v=2026.12.20-a';
-import { cssDiapositiva, cssKatex, hayFormulas } from './exportar.js?v=2026.12.20-a';
-import { crearGif } from './gif.js?v=2026.12.20-a';
-import { crearZip } from './zip.js?v=2026.12.20-a';
+import { h, aviso, modal, confirmar, descargar, nombreArchivo } from './ui.js?v=2026.12.20-b';
+import { pintarDiapositiva, expDe } from './slides.js?v=2026.12.20-b';
+import { motorAnimacion, azar01, componentesDe, formatoTiempo } from './stopmotion-nucleo.js?v=2026.12.20-b';
+import { audioSesion, elegirAudio, quitarAudio, alCambiarAudio } from './stopmotion-visor.js?v=2026.12.20-b';
+import { cssDiapositiva, cssKatex, hayFormulas } from './exportar.js?v=2026.12.20-b';
+import { crearGif } from './gif.js?v=2026.12.20-b';
+import { crearZip } from './zip.js?v=2026.12.20-b';
 
 // ═════════════════════════════════════════════════════════════════════════
 //  Recursos: fuentes e imágenes incrustadas
