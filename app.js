@@ -4,15 +4,15 @@
 //   #presentar/<id>[/<n>]        → modo presentar
 //   #animacion/<id>[/<n>]        → reproducir la animación stop motion (solo lectura)
 
-import { S, E } from './estado.js?v=2026.11.29-f';
-import { iniciarStore } from './store.js?v=2026.11.29-f';
-import { opciones } from './firebase-config.js?v=2026.11.29-f';
-import { $, aviso, h } from './ui.js?v=2026.11.29-f';
-import { VERSION } from './version.js?v=2026.11.29-f';
-import { entrarLista, salirLista } from './lista.js?v=2026.11.29-f';
-import { entrarEditor, salirEditor } from './editor.js?v=2026.11.29-f';
-import { entrarPresentar, salirPresentar } from './presentar.js?v=2026.11.29-f';
-import { entrarAnimacion, salirAnimacion } from './animacion.js?v=2026.11.29-f';
+import { S, E } from './estado.js?v=2026.12.19-a';
+import { iniciarStore } from './store.js?v=2026.12.19-a';
+import { opciones } from './firebase-config.js?v=2026.12.19-a';
+import { $, aviso, h } from './ui.js?v=2026.12.19-a';
+import { VERSION } from './version.js?v=2026.12.19-a';
+import { entrarLista, salirLista } from './lista.js?v=2026.12.19-a';
+import { entrarEditor, salirEditor } from './editor.js?v=2026.12.19-a';
+import { entrarPresentar, salirPresentar } from './presentar.js?v=2026.12.19-a';
+import { entrarAnimacion, salirAnimacion } from './animacion.js?v=2026.12.19-a';
 
 function referencias() {
   Object.assign(E, {
@@ -86,7 +86,7 @@ async function arrancar() {
   if (meta && meta.content !== VERSION) {
     mostrarFallo(`el navegador tiene archivos de dos versiones (${meta.content} y ${VERSION}). Recarga con Ctrl+Shift+R.`);
   }
-  document.getElementById('lista-titulo').textContent = opciones.titulo || 'Presentaciones';
+  document.getElementById('lista-titulo').textContent = opciones.titulo && opciones.titulo !== 'Presentaciones' ? opciones.titulo : 'Estudio de videos';
   try {
     S.store = await iniciarStore();
   } catch (e) {

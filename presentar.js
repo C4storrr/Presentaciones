@@ -1,8 +1,8 @@
 // Modo presentar: pantalla completa, solo lectura, actualizado en vivo.
 
-import { S, E } from './estado.js?v=2026.11.29-f';
-import { pintarDiapositiva } from './slides.js?v=2026.11.29-f';
-import { aviso } from './ui.js?v=2026.11.29-f';
+import { S, E } from './estado.js?v=2026.12.19-a';
+import { pintarDiapositiva } from './slides.js?v=2026.12.19-a';
+import { aviso } from './ui.js?v=2026.12.19-a';
 
 let activo = false;
 let cableado = false;
@@ -158,6 +158,6 @@ export function salirPresentar() {
   clearTimeout(quietoT);
   E.vistaPresentar.hidden = true;
   document.body.classList.remove('modo-presentar');
-  document.title = 'Presentaciones';
+  document.title = 'Estudio de videos';
   S.slides = [];
 }

@@ -1,7 +1,20 @@
-# Presentaciones
+# Estudio de videos
 
-Página web (sin servidor propio) para crear y presentar diapositivas entre varias personas.
-Se publica como archivos estáticos (GitHub Pages) y guarda los datos en Firebase.
+Página web (sin servidor propio) para **producir videos para TikTok y YouTube** a partir de un guion. Se publica como archivos estáticos (GitHub Pages).
+
+| Motor | Para qué | Formatos | Guía para la IA |
+|---|---|---|---|
+| ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
+| 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
+| ✂ **Taller de recortes** (`taller/`) | Personajes de papel recortado que caminan y hablan | 16:9 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
+
+Cómo se hace un video: «Copiar guía para la IA» en la portada → pegarla en una IA con el tema → pegar el JSON que responde en el motor →
+corregir lo que diga la revisión automática → añadir la voz → **Descargar MP4**.
+
+La página también conserva su editor de animaciones a mano (stop motion) y de **presentaciones** entre varias personas, con los datos en Firebase.
+Los proyectos que ya había siguen igual, en «Proyectos guardados».
+
+## El editor de animaciones y presentaciones
 
 - **Editor visual** tipo Canva: mover, redimensionar, girar, imán de alineación, texto en el lienzo, formas, imágenes, capas.
 - **Para quien no usa HTML**: barra de formato al escribir (negrita, color, tamaño, listas…), **fórmulas LaTeX**, **tablas**, **líneas y flechas**.
@@ -135,6 +148,29 @@ Si la animación está en varias partes, exporta cada una, ponlas en orden en la
 
 En el JSON, la presentación guarda `"anim": { "fps": 12, "exp": 2, "bucle": true, "vib": 0 }` y cada diapositiva puede llevar `"exp"` (cuadros que dura).
 
+## Pizarra (guion → video)
+
+**✏️ Pizarra** (en la portada, o `pizarra/`) dibuja y escribe con tiza, trazo a trazo, en el momento en que la voz nombra cada cosa, y descarga un **MP4**
+vertical, horizontal o cuadrado, con subtítulos grandes, tu voz, tu música y el roce de la tiza. Deja libre la zona que tapan los botones de TikTok.
+Cinco estilos (verde, negra, blanca, papel y plano), más de cien dibujos, listas, procesos, gráficos, fórmulas y mapas.
+Al cargar la voz, empareja los puntos y las comas del guion con las pausas del audio; también acepta un `.srt`.
+Funciona en Chrome o Edge, no hay que instalar nada, los archivos no salen del equipo y no escribe en la base de datos.
+
+## Taller de recortes (guion → animación)
+
+**✂ Taller de recortes** (en la portada, o `taller/`) dibuja animaciones de papel recortado cuadro por cuadro a partir de un guion JSON:
+personajes descritos con datos, una pose por dibujo o acciones hechas (`camina`, `habla`, `salta`…), cámara, globos y carteles.
+Muestra una hoja de contacto y una revisión automática, y descarga un `.json` para abrirlo con **Importar JSON**.
+No hay que instalar nada y no escribe en la base de datos. La guía para que una IA escriba el guion es [`taller/GUIA-IA.md`](taller/GUIA-IA.md).
+
+## Maqueta 3D (guion → video)
+
+**🏙 Maqueta 3D** (en la portada, o `maqueta/`) construye un mundo de papel en 3D a partir de un guion JSON, lo filma como una miniatura
+y descarga un **MP4** (horizontal, vertical o cuadrado). Trece perspectivas (isométrica, caballera, cenital, a pie de calle, planeta…), giros y cambios de plano
+que siguen la voz, pantalla partida, mapa de calor, gráficos, subtítulos, efectos de sonido y música que baja cuando hablas.
+Funciona en Chrome o Edge, no hay que instalar nada y no escribe en la base de datos. El video no se guarda en la lista de presentaciones.
+Guía para la IA: [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md). De dónde salen las ideas: [`maqueta/FUENTES.md`](maqueta/FUENTES.md).
+
 ## Herramientas para crear animaciones con IA
 
 La carpeta [`herramientas/`](herramientas/LEEME.md) tiene los motores y scripts con los que se hacen videos animados
@@ -230,10 +266,13 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `json-editor.js` (editor del JSON), `temas.js` (cambio de tema), `importar.js` (guiones Markdown/HTML), `prompt-ia.js` (prompt para IA), `resaltar.js` (colores del código).
 - `formula.js` (fórmulas LaTeX), `formato.js` (barra de formato de texto), `tabla.js` (operaciones de tablas), `vendor/katex/` (KaTeX 0.16, licencia MIT).
 - `stopmotion.js` (línea de tiempo, papel cebolla, grupos, reproducción en el lienzo), `stopmotion-nucleo.js` (motor de reproducción, vibración, intermedios, personaje y escena),
-  `stopmotion-visor.js` (pantalla completa y audio), `stopmotion-exportar.js` (video, GIF, PNG, ZIP de fotogramas, HTML animado), `gif.js` (codificador GIF), `zip.js` (empaquetador ZIP), `vendor/mp4-muxer/` (empaquetador MP4, licencia MIT), `animacion.js` (enlace `#animacion/<id>`).
+  `stopmotion-visor.js` (pantalla completa y audio), `stopmotion-exportar.js` (video, GIF, PNG, ZIP de fotogramas, HTML animado), `gif.js` (codificador GIF), `zip.js` (empaquetador ZIP), `vendor/mp4-muxer/` (empaquetador MP4 propio, solo video H.264), `animacion.js` (enlace `#animacion/<id>`).
 - `version.js` — número de versión (aparece al final de la lista y en los avisos de error).
 - `firebase-config.js` — **el único archivo que debes editar** para activar Firebase.
 - `firestore.rules` — reglas de seguridad.
+- `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
+- `taller/` — taller de recortes: `motor.js` (guion → fotogramas), `ejemplo.js`, `index.html` y la guía para la IA.
+- `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios

@@ -1,10 +1,10 @@
-// Lista de presentaciones: tarjetas, crear, renombrar, duplicar, eliminar, importar.
+// Portada: motores de video y lista de proyectos (tarjetas, crear, renombrar, duplicar, eliminar, importar).
 
-import { S, E } from './estado.js?v=2026.11.29-f';
-import { h, aviso, pedir, confirmar, abrirMenu, hace } from './ui.js?v=2026.11.29-f';
-import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.11.29-f';
-import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.11.29-f';
-import { descargarJSON } from './exportar.js?v=2026.11.29-f';
+import { S, E } from './estado.js?v=2026.12.19-a';
+import { h, aviso, pedir, confirmar, abrirMenu, hace, copiarTexto } from './ui.js?v=2026.12.19-a';
+import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.12.19-a';
+import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.19-a';
+import { descargarJSON } from './exportar.js?v=2026.12.19-a';
 
 let unsub = null;
 let cableado = false;
@@ -14,7 +14,7 @@ let miniaturaT = null;
 export function entrarLista() {
   preparar();
   E.vistaLista.hidden = false;
-  document.title = 'Presentaciones';
+  document.title = 'Estudio de videos';
   if (!unsub) {
     unsub = S.store.suscribirPresentaciones((lista) => { ultima = lista; pintar(); });
   }
@@ -31,6 +31,7 @@ function preparar() {
   if (cableado) return;
   cableado = true;
   document.getElementById('btn-nueva').addEventListener('click', nueva);
+  document.querySelectorAll('[data-guia]').forEach((b) => b.addEventListener('click', () => copiarGuia(b.dataset.guia)));
   document.getElementById('btn-nueva-anim').addEventListener('click', nuevaAnimacion);
   document.getElementById('btn-importar').addEventListener('click', () => E.inputImportar.click());
   E.inputImportar.addEventListener('change', async () => {
@@ -46,6 +47,21 @@ function preparar() {
       aviso(e.message || 'No se pudo importar el archivo.', 'error', 5000);
     }
   });
+}
+
+/** Copia la guía del motor con el encargo delante: se pega en cualquier IA y responde con el guion. */
+async function copiarGuia(carpeta) {
+  try {
+    const r = await fetch(`${carpeta}/GUIA-IA.md`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(String(r.status));
+    const donde = carpeta === 'taller' ? 'YouTube, horizontal, 30 segundos' : 'TikTok, vertical, 30 segundos (cámbialo si quieres)';
+    const pedido = 'Quiero un video para TikTok o YouTube. Con la guía de abajo, escribe el guion completo en JSON y responde solo con un bloque de código JSON válido.\n\nTema: (escribe aquí tu tema)\nPara: ' + donde + '\n\n---\n\n';
+    await copiarTexto(pedido + await r.text());
+    aviso('Guía copiada. Pégala en tu IA y escribe el tema en la línea «Tema».', 'ok', 5000);
+  } catch (e) {
+    console.error(e);
+    aviso('No se pudo copiar la guía. Ábrela desde el motor, en «Guía para la IA».', 'error', 5000);
+  }
 }
 
 async function nueva() {
