@@ -1,7 +1,8 @@
-# Presentaciones — contexto para asistentes de IA
+# Estudio de videos — contexto para asistentes de IA
 
-Página web estática (GitHub Pages) para crear, presentar y animar diapositivas entre varias personas, con
-datos en Firebase (Firestore + Auth anónima). Todo el código, los comentarios y la interfaz están en **español**;
+Página web estática (GitHub Pages) cuyo **objetivo es producir videos para TikTok (9:16) y YouTube (16:9)**.
+Conserva un editor de animaciones y presentaciones entre varias personas, con datos en Firebase (Firestore + Auth anónima);
+las rutas `#presentaciones/…` y las colecciones de la base de datos no se renombran: hay proyectos guardados. Todo el código, los comentarios y la interfaz están en **español**;
 responde en español y de forma organizada.
 
 ## Si la tarea es una ANIMACIÓN o un VIDEO
@@ -11,13 +12,18 @@ hablan, collage de papel rasgado, ciudad isométrica 3D), el flujo voz → trans
 los límites de la página, los errores que ya pasaron y las preferencias de quien usa la página.
 Comprobación rápida de que todo funciona: `python3 herramientas/probar_todo.py`.
 
+**Para explicar un tema** (lo más habitual en TikTok y YouTube), `pizarra/`: un guion JSON, sigue la voz y sale en MP4. Lee solo `pizarra/GUIA-IA.md`.
+**Sin voz grabada** y en estilo de recortes, lo más rápido es `taller/`: escribes un guion JSON y la página lo dibuja
+(sin Python). Lee solo `taller/GUIA-IA.md`. Si hay que sincronizar con un audio, usa los motores de `herramientas/`.
+Para un **video en 3D** (isométrico o con otra perspectiva), `maqueta/`: otro guion JSON, admite audio y sale en MP4. Lee solo `maqueta/GUIA-IA.md`.
+
 ## La página
 
 - **Sin compilación**: módulos ES nativos (`import … from './x.js?v=VERSION'`). Se prueba con
   `python3 -m http.server 8000` en esta carpeta (no con doble clic).
 - **Versión y caché**: cada `import`, `<script>` y `<link>` lleva `?v=VERSION` y `version.js` exporta el mismo valor.
   Si cambias cualquier archivo de la página, sube la versión en TODOS a la vez (fuera de `herramientas/`):
-  `grep -rl "2026.11.29-f" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.11.29-f/NUEVA/g"`.
+  `grep -rl "2026.12.19-a" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.12.19-a/NUEVA/g"`.
   Si mezclas versiones, la página muestra un aviso rojo.
 - Archivos principales: `app.js` (rutas), `editor.js`, `store.js` (Firestore / modo local, importación en tandas),
   `slides.js` (modelo, `sanearImportado`, límites), `sanitize.js` (limpiador de HTML/CSS: la seguridad de la página),

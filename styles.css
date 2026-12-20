@@ -117,6 +117,19 @@ input[type="range"] { width: 100%; accent-color: var(--ac); }
 .lista-top .btn:not(.primario) { background: transparent; color: var(--cab-txt); border-color: var(--cab-borde); }
 .lista-top .btn:not(.primario):hover { background: rgba(255, 255, 255, .1); }
 .lista-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.motores-zona { width: 100%; max-width: 1280px; margin: 0 auto; padding: 28px 24px 8px; }
+.motores-zona h2, .lista-sub { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.motores-zona > p { margin: 4px 0 18px; color: var(--suave); font-size: 15px; }
+.motores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.motor { display: flex; flex-direction: column; background: var(--sup); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; }
+.motor:hover { box-shadow: var(--sombra); }
+.motor-abrir { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 18px 18px 12px; color: inherit; text-decoration: none; }
+.motor-abrir:focus-visible { outline: 2px solid var(--sel); outline-offset: -3px; border-radius: 12px; }
+.motor-icono { font-size: 28px; line-height: 1.2; }
+.motor-abrir b { font-size: 17px; }
+.motor-abrir small { margin-top: auto; padding-top: 8px; color: var(--ac); font-weight: 600; font-size: 13px; }
+.motor > .btn { margin: 0 18px 18px; min-height: 40px; }
+.lista-sub { width: 100%; max-width: 1280px; margin: 24px auto 0; padding: 0 24px; }
 .vacio { padding: 40px 24px; text-align: center; color: var(--suave); }
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, 280px); gap: 20px; justify-content: center; align-content: start; width: 100%; max-width: 1280px; margin: 0 auto; padding: 28px 24px 24px; }
 .version { margin: 0; padding: 0 24px 16px; text-align: center; font-size: 11.5px; color: var(--suave); }

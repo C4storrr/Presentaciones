@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Presentaciones</title>
-  <meta name="app-version" content="2026.11.29-f">
+  <title>Estudio de videos</title>
+  <meta name="description" content="Crea videos para TikTok y YouTube a partir de un guion: pizarra animada, maqueta en miniatura y recortes de papel.">
+  <meta name="app-version" content="2026.12.19-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;600&family=Roboto+Slab:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=2026.11.29-f">
-  <link rel="stylesheet" href="slide.css?v=2026.11.29-f">
-  <link rel="stylesheet" href="styles.css?v=2026.11.29-f">
-  <script defer src="vendor/katex/katex.min.js?v=2026.11.29-f"></script>
-  <script defer src="vendor/katex/mhchem.min.js?v=2026.11.29-f"></script>
-  <script type="module" src="app.js?v=2026.11.29-f"></script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css?v=2026.12.19-a">
+  <link rel="stylesheet" href="slide.css?v=2026.12.19-a">
+  <link rel="stylesheet" href="styles.css?v=2026.12.19-a">
+  <script defer src="vendor/katex/katex.min.js?v=2026.12.19-a"></script>
+  <script defer src="vendor/katex/mhchem.min.js?v=2026.12.19-a"></script>
+  <script type="module" src="app.js?v=2026.12.19-a"></script>
 </head>
 <body>
 
@@ -25,8 +26,8 @@
 <!-- Inicio de sesión (solo si autenticacion = 'google') -->
 <main id="vista-login" class="centrado" hidden>
   <div class="tarjeta-login">
-    <h1>Presentaciones</h1>
-    <p>Inicia sesión para ver y editar las presentaciones compartidas.</p>
+    <h1>Estudio de videos</h1>
+    <p>Inicia sesión para ver y editar los proyectos compartidos.</p>
     <button class="btn primario grande" id="btn-google">Continuar con Google</button>
   </div>
 </main>
@@ -34,14 +35,33 @@
 <!-- Lista -->
 <main id="vista-lista" hidden>
   <header class="lista-top">
-    <h1 id="lista-titulo">Presentaciones</h1>
+    <h1 id="lista-titulo">Estudio de videos</h1>
     <div class="lista-acciones">
-      <button class="btn" id="btn-importar">Importar JSON</button>
-      <button class="btn" id="btn-nueva-anim" title="Crear una animación stop motion de papel recortado">🎞 Nueva animación</button>
-      <button class="btn primario" id="btn-nueva">＋ Nueva presentación</button>
+      <button class="btn" id="btn-importar" title="Abrir una animación o una presentación guardada en .json">Importar JSON</button>
+      <button class="btn" id="btn-nueva-anim" title="Crear una animación stop motion de papel recortado">🎞 Animación a mano</button>
+      <button class="btn" id="btn-nueva">＋ Presentación</button>
     </div>
   </header>
-  <p id="lista-vacia" class="vacio" hidden>Todavía no hay presentaciones. Crea la primera con «Nueva presentación».</p>
+  <section class="motores-zona" aria-labelledby="t-motores">
+    <h2 id="t-motores">Crea un video para TikTok o YouTube</h2>
+    <p>Elige un estilo. Escribe el guion o pídeselo a una IA con la guía, añade tu voz y descarga el video.</p>
+    <div class="motores">
+      <article class="motor">
+        <a class="motor-abrir" href="pizarra/"><span class="motor-icono" aria-hidden="true">✏️</span><b>Pizarra</b><span>Explica algo dibujándolo con tiza, al ritmo de tu voz.</span><small>TikTok · YouTube</small></a>
+        <button class="btn" data-guia="pizarra" title="Copia las instrucciones para que una IA escriba el guion">Copiar guía para la IA</button>
+      </article>
+      <article class="motor">
+        <a class="motor-abrir" href="maqueta/"><span class="motor-icono" aria-hidden="true">🏙</span><b>Maqueta 3D</b><span>Historias, noticias y explicaciones en un mundo de papel en 3D, con giros de cámara y trece perspectivas.</span><small>TikTok · YouTube</small></a>
+        <button class="btn" data-guia="maqueta" title="Copia las instrucciones para que una IA escriba el guion">Copiar guía para la IA</button>
+      </article>
+      <article class="motor">
+        <a class="motor-abrir" href="taller/"><span class="motor-icono" aria-hidden="true">✂</span><b>Taller de recortes</b><span>Personajes de papel recortado que caminan y hablan. El video se descarga desde el editor.</span><small>YouTube</small></a>
+        <button class="btn" data-guia="taller" title="Copia las instrucciones para que una IA escriba el guion">Copiar guía para la IA</button>
+      </article>
+    </div>
+  </section>
+  <h2 class="lista-sub">Proyectos guardados</h2>
+  <p id="lista-vacia" class="vacio" hidden>Todavía no hay proyectos. Aquí aparecen las animaciones a mano, las del taller de recortes y las presentaciones.</p>
   <section id="rejilla" class="rejilla" aria-live="polite"></section>
   <input type="file" id="input-importar" accept="application/json,.json" hidden>
   <p class="version" id="version" title="Versión de la página (útil si algo falla)"></p>
@@ -51,7 +71,7 @@
 <div id="vista-editor" hidden>
   <header class="ed-top">
     <button class="btn-icono" id="btn-volver" aria-label="Volver a la lista" title="Volver a la lista">←</button>
-    <input id="ed-titulo" class="ed-titulo" type="text" maxlength="120" aria-label="Título de la presentación" spellcheck="false">
+    <input id="ed-titulo" class="ed-titulo" type="text" maxlength="120" aria-label="Título del proyecto" spellcheck="false">
     <span id="ed-estado" class="ed-estado" role="status"></span>
     <span class="espacio"></span>
     <div id="ed-presencia" class="presencia" aria-label="Personas conectadas"></div>

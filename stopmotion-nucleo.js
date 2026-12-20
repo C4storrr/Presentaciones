@@ -6,8 +6,8 @@
 // Las funciones `azar01`, `componentesDe` y `motorAnimacion` no usan nada de fuera: se copian tal cual
 // (con .toString()) dentro del HTML animado que se exporta, para que se vea igual que en el editor.
 
-import { nodoDesdeHTML } from './sanitize.js?v=2026.11.29-f';
-import { htmlDeNodo, nuevoId, r1, idsOrdenados, expDe, ANCHO, ALTO, limpiarHtmlElemento } from './slides.js?v=2026.11.29-f';
+import { nodoDesdeHTML } from './sanitize.js?v=2026.12.19-a';
+import { htmlDeNodo, nuevoId, r1, idsOrdenados, expDe, ANCHO, ALTO, limpiarHtmlElemento } from './slides.js?v=2026.12.19-a';
 
 // ═════════════════════════════════════════════════════════════════════════
 //  Funciones autónomas (también van dentro del HTML exportado)
