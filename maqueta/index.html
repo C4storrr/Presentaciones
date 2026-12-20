@@ -33,7 +33,7 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
 </style>
 </head>
 <body>
-<header><a href="../">← Estudio de videos</a><h1>Maqueta 3D</h1><a href="GUIA-IA.md" download>Guía para la IA</a><select id="ejemplos" aria-label="Cargar un ejemplo"></select><button id="b-voz">Añadir voz</button><input id="f-voz" type="file" accept="audio/*,.srt,.vtt" multiple hidden><button id="b-musica">Añadir música</button><input id="f-musica" type="file" accept="audio/*" hidden><button id="foto">Guardar imagen</button>
+<header><a href="../">← Estudio de videos</a><h1>Maqueta 3D</h1><a href="GUIA-IA.md" download>Guía para la IA</a><select id="ejemplos" aria-label="Elegir un guion"></select><button id="b-guion" title="Abre uno o varios guiones guardados en .json. También puedes arrastrarlos a la página">Abrir guion (JSON)</button><input id="f-guion" type="file" accept=".json,.txt,.md,application/json" multiple hidden><button id="b-voz">Añadir voz</button><input id="f-voz" type="file" accept="audio/*,.srt,.vtt" multiple hidden><button id="b-musica">Añadir música</button><input id="f-musica" type="file" accept="audio/*" hidden><button id="foto">Guardar imagen</button>
 <select id="tam" aria-label="Tamaño del video"><option value="1080">1080p</option><option value="720">720p</option></select><button id="bajar" class="pri">Descargar MP4</button></header>
 <main>
   <section>
@@ -46,15 +46,15 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
     <h2>Revisión automática</h2>
     <p id="datos"></p>
     <ul id="avisos" aria-live="polite"></ul>
-    <h2><label for="guion">Guion</label></h2>
+    <div class="fila"><h2><label for="guion">Guion</label></h2><button id="b-guardar" title="Descarga este guion en .json">Guardar guion</button></div>
     <textarea id="guion" spellcheck="false"></textarea>
   </section>
 </main>
-<script src="piezas.js?v=2026.12.19-a"></script>
-<script src="utileria.js?v=2026.12.19-a"></script>
-<script src="voz.js?v=2026.12.19-a"></script>
-<script src="motor.js?v=2026.12.19-a"></script>
-<script src="ejemplo.js?v=2026.12.19-a"></script>
+<script src="piezas.js?v=2026.12.19-c"></script>
+<script src="utileria.js?v=2026.12.19-c"></script>
+<script src="voz.js?v=2026.12.19-c"></script>
+<script src="motor.js?v=2026.12.19-c"></script>
+<script src="ejemplo.js?v=2026.12.19-c"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id), T = window.Maqueta, vista = $('vista'), ctx = vista.getContext('2d');
@@ -92,7 +92,7 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
   const guardar = (blob, ext) => { const a = nodo('a'); a.href = URL.createObjectURL(blob); a.download = (comp.titulo.replace(/[^\p{L}\p{N}]+/gu, '_') || 'maqueta') + ext; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
   $('foto').onclick = () => vista.toBlob((b) => guardar(b, '.png'));
   $('bajar').onclick = async () => {
-    if (exportando) { cancelar = true; return; } parar(); exportando = true; cancelar = false; const C = comp, k = Number($('tam').value) / Math.min(C.fmt.W, C.fmt.H), w = Math.round(C.fmt.W * k / 2) * 2, h = Math.round(C.fmt.H * k / 2) * 2, bloquea = (v) => ['guion', 'ejemplos', 'b-voz', 'b-musica', 'ver', 'foto', 'tam', 'play', 'pos'].forEach((k) => { $(k).disabled = v; }); bloquea(true);
+    if (exportando) { cancelar = true; return; } parar(); exportando = true; cancelar = false; const C = comp, k = Number($('tam').value) / Math.min(C.fmt.W, C.fmt.H), w = Math.round(C.fmt.W * k / 2) * 2, h = Math.round(C.fmt.H * k / 2) * 2, bloquea = (v) => ['guion', 'ejemplos', 'b-guion', 'b-voz', 'b-musica', 'ver', 'foto', 'tam', 'play', 'pos'].forEach((k) => { $(k).disabled = v; }); bloquea(true);
     try { $('bajar').textContent = 'Preparando…'; const b = await T.exportarMP4(motor, C, { w, h, audio: await T.mezclar(C, { voz, musica }), avance: (u) => { $('bajar').textContent = `Cancelar (${Math.round(u * 100)} %)`; }, cancela: () => cancelar }); if (b) guardar(b, '.mp4'); } catch (e) { linea('Video', e.message, 'grave'); } finally { exportando = false; bloquea(false); $('bajar').textContent = 'Descargar MP4'; mostrar(postura); }
   };
   $('play').onclick = () => (jugando ? parar() : jugar()); $('pos').oninput = () => { parar(); mostrar(+$('pos').value); };
@@ -104,6 +104,33 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
   $('ver').onclick = () => { verCortes = !verCortes; $('hoja').classList.toggle('cortes', verCortes); $('ver').setAttribute('aria-pressed', verCortes); $('ver').textContent = verCortes ? 'Ver las escenas' : 'Ver los cortes'; $('t-hoja').textContent = verCortes ? 'Cortes: justo antes y justo después' : 'Escenas'; if (comp) hoja(); };
   const rotulos = () => { $('b-voz').textContent = voz ? 'Quitar la voz' : 'Añadir voz'; $('b-musica').textContent = musica ? 'Quitar la música' : 'Añadir música'; };
   const decodifica = async (f) => { actx = actx || new AudioContext(); try { return await actx.decodeAudioData(await f.arrayBuffer()); } catch (e) { throw new Error('no pude leer ese audio. Prueba con MP3, WAV o M4A.'); } };
+  // abrir un guion: sirve el .json tal cual o la respuesta de una IA con el JSON dentro de un bloque de código
+  function abrirGuiones(L) {
+    const malos = [], nuevos = []; document.querySelectorAll('.de-archivo').forEach((x) => x.remove());
+    for (const { nombre, texto } of L) {
+      const bloque = texto.match(/```[a-z]*\s*\n([\s\S]*?)```/i), s = (bloque ? bloque[1] : texto).trim(); let G;
+      try { G = JSON.parse(s); } catch (e) { malos.push({ nombre, s, error: 'el JSON tiene un error: ' + e.message }); continue; }
+      if (G && Array.isArray(G.diapositivas)) malos.push({ nombre, error: 'es un proyecto del editor, no un guion. Ábrelo en la portada, con «Importar JSON».' });
+      else if (!G || !Array.isArray(G.escenas)) malos.push({ nombre, error: 'no es un guion: le falta la lista "escenas".' });
+      else nuevos.push([G, nombre]);
+    }
+    const roto = !nuevos.length && malos.length === 1 && malos[0].s;
+    if ((nuevos.length || roto) && $('guion').value !== puesto && !confirm('Se perderá el guion que tienes escrito. ¿Abrir el archivo?')) return;
+    for (const [G, nombre] of nuevos) { E.push(G); $('ejemplos').append(new Option('Guion: ' + (typeof G.titulo === 'string' && G.titulo ? G.titulo : nombre.replace(/\.\w+$/, '')), E.length - 1)); }
+    if (nuevos.length) cargar(E.length - nuevos.length);
+    else if (roto) { $('guion').value = roto; postura = 0; aplicar(); }   // se deja a la vista para corregirlo
+    malos.forEach((m) => { if (m.s !== roto || !roto) linea(m.nombre, m.error, 'grave de-archivo'); });
+  }
+  const esGuion = (f) => /\.(json|txt|md)$/i.test(f.name) || f.type === 'application/json';
+  async function recibir(L, como) {
+    const G = L.filter(esGuion); if (G.length) abrirGuiones(await Promise.all(G.map(async (f) => ({ nombre: f.name, texto: await f.text() }))));
+    for (const f of L) if (!esGuion(f)) try { await abrir(f, como); } catch (e) { linea('Archivo', e.message, 'grave'); }
+  }
+  $('b-guion').onclick = () => $('f-guion').click();
+  $('f-guion').onchange = () => { const L = [...$('f-guion').files]; $('f-guion').value = ''; recibir(L); };
+  $('b-guardar').onclick = () => guardar(new Blob([$('guion').value], { type: 'application/json' }), '.json');
+  addEventListener('dragover', (e) => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  addEventListener('drop', (e) => { const L = [...e.dataTransfer.files]; if (!L.length) return; e.preventDefault(); if (!exportando) recibir(L); });
   async function abrir(f, como = 'voz') {   // los archivos se quedan en este equipo
     if (/\.(srt|vtt)$/i.test(f.name)) { const s = T.leerSRT(await f.text()); if (!s.length) throw new Error('no encontré subtítulos en ese archivo.'); let G; try { G = JSON.parse($('guion').value); } catch (e) { throw new Error('corrige primero el guion: el JSON no se puede leer.'); } G[(G.escenas || []).some((e) => e && e.dice) ? 'srt' : 'subtitulos'] = s; $('guion').value = bonito(G); aplicar(); return; }
     const b = await decodifica(f); if (como === 'musica') musica = b; else { voz = b; oido = T.analizarVoz(b); } rotulos(); aplicar();
@@ -113,7 +140,7 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
     $('f-' + k).onchange = async () => { const L = [...$('f-' + k).files]; $('f-' + k).value = ''; for (const f of L) try { await abrir(f, k); } catch (e) { linea('Archivo', e.message, 'grave'); } };
   }
   Promise.race([document.fonts.load('700 27px Poppins', 'Aé'), new Promise((r) => setTimeout(r, 4000))]).catch(() => {}).then(() => { cargar(); document.documentElement.dataset.listo = '1'; });
-  window.MaquetaUI = { mostrar: (s) => { parar(); mostrar(Math.floor(s * comp.ritmo)); }, jugar, parar, aplicar, cargar, abrir, get voz() { return voz; }, get musica() { return musica; }, get oido() { return oido; }, get comp() { return comp; }, get motor() { return motor; }, get postura() { return postura; } };
+  window.MaquetaUI = { mostrar: (s) => { parar(); mostrar(Math.floor(s * comp.ritmo)); }, jugar, parar, aplicar, cargar, abrir, recibir, get voz() { return voz; }, get musica() { return musica; }, get oido() { return oido; }, get comp() { return comp; }, get motor() { return motor; }, get postura() { return postura; } };
 })();
 </script>
 </body>

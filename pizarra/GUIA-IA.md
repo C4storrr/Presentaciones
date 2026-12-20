@@ -3,7 +3,7 @@
 Escribes un **guion JSON**. El motor dibuja y escribe con tiza, trazo a trazo, **en el momento en que la voz nombra cada cosa**, y descarga un **MP4**.
 No se escribe código: se describe qué se dice y qué se dibuja.
 
-1. Abre la Pizarra en Chrome o Edge y pega el guion en el cuadro «Guion».
+1. Abre la Pizarra en Chrome o Edge y pega el guion en el cuadro «Guion», o abre el archivo con «Abrir guion (JSON)».
 2. Corrige lo que diga la **Revisión automática** hasta que ponga «Sin problemas.».
 3. Mira **todas** las miniaturas. La revisión no sabe si un dibujo se entiende: eso se ve.
 4. «Añadir voz» (y, si quieres, «Añadir música»). El dibujo se ajusta solo a tu voz. Después, «Descargar MP4».

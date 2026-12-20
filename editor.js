@@ -1,29 +1,29 @@
 // Editor: lienzo visual tipo Canva + editor de código + colaboración en vivo.
 
-import { S, E } from './estado.js?v=2026.12.19-a';
-import { h, $, $$, aviso, modal, pedir, confirmar, abrirMenu, cerrarMenu, hayModal, copiarTexto, iniciales } from './ui.js?v=2026.12.19-a';
+import { S, E } from './estado.js?v=2026.12.19-c';
+import { h, $, $$, aviso, modal, pedir, confirmar, abrirMenu, cerrarMenu, hayModal, copiarTexto, iniciales } from './ui.js?v=2026.12.19-c';
 import {
   ANCHO, ALTO, LIMITE_BYTES, TEMAS, LAYOUTS, r1, nuevoId, elementoNuevo, htmlImagen, htmlTexto,
   diapositivaDesdeLayout, reconciliar, pintarDiapositiva, aplicarFondo, htmlDeNodo, limpiarHtmlElemento,
   leerCaja, fijarRotacion, idsOrdenados, serializarCodigo, serializarElemento, parsearCodigo, parsearElemento,
   pesoDiapositiva, esEstilo, temaDePres, paletaSegura,
-} from './slides.js?v=2026.12.19-a';
-import { retemarDiapositiva, escalarTextoHtml } from './temas.js?v=2026.12.19-a';
-import { abrirImportador } from './importar.js?v=2026.12.19-a';
-import { abrirPromptIA } from './prompt-ia.js?v=2026.12.19-a';
-import { abrirEditorJson } from './json-editor.js?v=2026.12.19-a';
-import { nodoDesdeHTML } from './sanitize.js?v=2026.12.19-a';
-import { descargarHTML, descargarJSON, imprimir } from './exportar.js?v=2026.12.19-a';
-import { crearEditorCodigo, crearEditorPlano } from './codigo-editor.js?v=2026.12.19-a';
-import { pintarFormula, errorTex, texAHtml, EJEMPLOS, PALETA } from './formula.js?v=2026.12.19-a';
-import { interiorLinea, contraste } from './slides.js?v=2026.12.19-a';
-import { crearBarraTexto } from './formato.js?v=2026.12.19-a';
-import { LENGUAJES, TEMAS_CODIGO, pintarCodigo, textoDeCodigo } from './resaltar.js?v=2026.12.19-a';
-import { agregarFila, quitarFila, agregarColumna, quitarColumna, alternarEncabezado, tieneEncabezado, celdaVecina } from './tabla.js?v=2026.12.19-a';
-import { iniciarPaneles, alternarModoCodigo, pestanaActiva, aplicar as aplicarPaneles } from './paneles.js?v=2026.12.19-a';
-import { crearStopMotion } from './stopmotion.js?v=2026.12.19-a';
-import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.19-a';
-import { visorAbierto } from './stopmotion-visor.js?v=2026.12.19-a';
+} from './slides.js?v=2026.12.19-c';
+import { retemarDiapositiva, escalarTextoHtml } from './temas.js?v=2026.12.19-c';
+import { abrirImportador } from './importar.js?v=2026.12.19-c';
+import { abrirPromptIA } from './prompt-ia.js?v=2026.12.19-c';
+import { abrirEditorJson } from './json-editor.js?v=2026.12.19-c';
+import { nodoDesdeHTML } from './sanitize.js?v=2026.12.19-c';
+import { descargarHTML, descargarJSON, imprimir } from './exportar.js?v=2026.12.19-c';
+import { crearEditorCodigo, crearEditorPlano } from './codigo-editor.js?v=2026.12.19-c';
+import { pintarFormula, errorTex, texAHtml, EJEMPLOS, PALETA } from './formula.js?v=2026.12.19-c';
+import { interiorLinea, contraste } from './slides.js?v=2026.12.19-c';
+import { crearBarraTexto } from './formato.js?v=2026.12.19-c';
+import { LENGUAJES, TEMAS_CODIGO, pintarCodigo, textoDeCodigo } from './resaltar.js?v=2026.12.19-c';
+import { agregarFila, quitarFila, agregarColumna, quitarColumna, alternarEncabezado, tieneEncabezado, celdaVecina } from './tabla.js?v=2026.12.19-c';
+import { iniciarPaneles, alternarModoCodigo, pestanaActiva, aplicar as aplicarPaneles } from './paneles.js?v=2026.12.19-c';
+import { crearStopMotion } from './stopmotion.js?v=2026.12.19-c';
+import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.19-c';
+import { visorAbierto } from './stopmotion-visor.js?v=2026.12.19-c';
 
 let enEditor = false;
 let cableado = false;
