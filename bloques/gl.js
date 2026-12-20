@@ -62,7 +62,7 @@
   };
 
   // ── Obra: donde se apilan las piezas. y es la base en bloque, cil, prisma y cuna; el centro en esf, toro y pieza ──
-  const PAT = { liso: 0, cesped: 1, tablas: 2, ladrillo: 3, cemento: 4, losetas: 5, agua: 6, tejas: 7, tingladillo: 8, balon: 9, rayas: 10, damero: 11, vidrio: 12, parquet: 13, tela: 14, tierra: 15, laja: 16 }, NF = 28;
+  const PAT = { liso: 0, cesped: 1, tablas: 2, ladrillo: 3, cemento: 4, losetas: 5, agua: 6, tejas: 7, tingladillo: 8, balon: 9, rayas: 10, damero: 11, vidrio: 12, parquet: 13, tela: 14, tierra: 15, laja: 16, tejido: 17 }, NF = 28;
   class Monton {
     constructor(n = 16) { this.a = new Float32Array(n * NF); this.n = 0; }
     sitio() { if ((this.n + 1) * NF > this.a.length) { const b = new Float32Array(this.a.length * 2); b.set(this.a); this.a = b; } return this.n++ * NF; }
@@ -126,6 +126,7 @@ void main(){
  else if(pat==14){c*=.9+.2*vn(uv*60.)*lej;}
  else if(pat==15){c*=.75+.3*vn(uv*1.7)+.25*vn(uv*8.)*lej;}
  else if(pat==16){vec2 b=uv/e,i=floor(b),f=fract(b),id=i;float a=9.,d2=9.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 g=vec2(x,y),r=g+.12+.76*vec2(h1(i+g),h1(i+g+17.3))-f;float d=dot(r,r);if(d<a){d2=a;a=d;id=i+g;}else if(d<d2)d2=d;}float q=sqrt(d2)-sqrt(a);c=mix(c*.5,c*(.84+.3*h1(id+3.1))*(.94+.1*vn(uv*9.)),smoothstep(.03,.1+fwidth(q),q));}
+ else if(pat==17){vec2 b=uv/vec2(.034,.03);float k=floor(b.x),s=abs(fract(b.x)-.5),y=fract(b.y+s*1.1+k*.0);c*=mix(1.,.8+.3*smoothstep(.0,.35,.5-s)*(.72+.28*smoothstep(.0,.3,y)),lej*smoothstep(12.,4.,dis));}
  if(f_d.x>-.5){int mo=int(f_d.y+.5);vec2 q=mo==5?vec2(v_q.x,-v_q.z):mo==6?vec2(v_q.z*sign(ln.x),v_q.y):v_q.xy;float mk=mo==1?step(.25,ln.z):mo==2?step(.25,abs(ln.z)):mo==4?step(.25,-ln.z):mo==5?step(.5,ln.y):mo==6?step(.5,abs(ln.x)):mo==7?1.:step(.25,ln.z);if(mo!=1&&mo<5&&ln.z<0.)q.x=-q.x;if(mo==7)q=vec2(atan(v_q.x,v_q.z)/3.14159,v_q.y);q/=f_d.w;vec4 t=texture(u_cap,vec3(q*vec2(.5,-.5)+.5,f_d.x));mk*=step(abs(q.x),1.)*step(abs(q.y),1.);t*=mk;if(t.a>.003)c=mix(c,pow(t.rgb/t.a,vec3(2.2)),t.a);}
  if(!gl_FrontFacing)n=-n;
  vec3 am=mix(u_sue,u_cie,n.y*.5+.5),L=am,E=vec3(0.);float nl=max(dot(n,u_sdir),0.),s=nl>0.?som(u_ss,u_ms*vec4(v_w+n*u_off,1.),.0006):0.;L+=u_scol*nl*s;E+=u_scol*s*pow(max(dot(n,normalize(u_sdir+V)),0.),pw)*bri;
