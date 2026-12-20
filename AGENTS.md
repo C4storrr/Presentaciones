@@ -16,5 +16,8 @@ Para una **historia con personajes de recortes** que hablan (MP4), un guion JSON
 Para una **historia rápida con personajes de bloques** en 3D (estilo videojuego, MP4), un guion JSON:
 [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
 
+Para una **historia con aspecto de juego retro** en 3D (consola de los noventa, MP4), un guion JSON:
+[`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
+
 Para un **video en 3D en MP4** (isométrico o con otra perspectiva, con voz, subtítulos o gráficos), un guion JSON para la maqueta:
 [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md).
