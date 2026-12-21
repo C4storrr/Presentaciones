@@ -12,6 +12,8 @@ hablan, collage de papel rasgado, ciudad isométrica 3D), el flujo voz → trans
 los límites de la página, los errores que ya pasaron y las preferencias de quien usa la página.
 Comprobación rápida de que todo funciona: `python3 herramientas/probar_todo.py`.
 
+**Si te piden una animación o un video, sigue `skills/animar-videos/SKILL.md`**: elige el motor, revisa el guion, te deja ver los cuadros y saca el MP4.
+
 **Para explicar un tema** (lo más habitual en TikTok y YouTube), `pizarra/`: un guion JSON, sigue la voz y sale en MP4. Lee solo `pizarra/GUIA-IA.md`.
 Para **historias, diálogos y chistes** con personajes de recortes, `taller/`: otro guion JSON, admite audio y sale en MP4
 (sin Python). Lee solo `taller/GUIA-IA.md`.
