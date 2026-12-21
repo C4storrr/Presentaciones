@@ -148,7 +148,9 @@ Casi todas aceptan `color`, `w`, `d`, `h`, `escala` y `textura`. Con `letrero` s
 
 **Tiempos.** Donde va un segundo también sirve `"@palabra"` (cuando la voz la dice), `"@palabra#2"` (la segunda vez), `"@palabra.fin+0.3"`, `"#2"` (la segunda línea de `dice`) e `"id.fin"` (cuando ese actor termina de moverse). Úsalos: si cambia la voz, todo sigue en su sitio.
 
-Sonidos: `cursor` `acepta` `cancela` `error` `moneda` `objeto` `mision` `nivel` `guarda` `cura` `magia` `brillo` `arranque` `espada` `metal` `golpe` `disparo` `laser` `explosion` `rayo` `fuego` `salto` `paso` `puerta` `cofre` `llave` `cristal` `chapuzon` `motor` `acelera` `derrape` `bocina` `sirena` `telefono` `codec` `alarma` `estatica` `campana` `latido` `susto` `grunido` `ladrido` `viento` `lluvia` `grillos` `gota` `aplauso` `ciudad` (motor y calle de noche). Los pasos, golpes, menús, cortes y cofres suenan solos.
+### Sonidos
+
+`cursor` `acepta` `cancela` `error` `moneda` `objeto` `mision` `nivel` `guarda` `cura` `magia` `brillo` `arranque` `espada` `metal` `golpe` `disparo` `laser` `explosion` `rayo` `fuego` `salto` `paso` `puerta` `cofre` `llave` `cristal` `chapuzon` `motor` `acelera` `derrape` `bocina` `sirena` `telefono` `codec` `alarma` `estatica` `campana` `latido` `susto` `grunido` `ladrido` `viento` `lluvia` `grillos` `gota` `aplauso` `ciudad` (motor y calle de noche). Los pasos, golpes, menús, cortes y cofres suenan solos.
 
 ## Actores
 

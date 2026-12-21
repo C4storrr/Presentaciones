@@ -197,7 +197,9 @@ Que el corte caiga en la palabra que nombra lo que se va a ver. Entre dos planos
 | `papel` | Cambio de capítulo: una hoja rasgada cruza la pantalla. Acepta `hacia` y `color` |
 | `iris` | Cierre simpático sobre el protagonista (o sobre el foco) |
 
-**Textos**: `texto` (máx. 42 letras), `desde`, `hasta`, `pos` (`arriba`, `centro`, `abajo` o `[x, y]`), `tam`, `color`, `tinta` y `estilo`:
+### Textos
+
+`texto` (máx. 42 letras), `desde`, `hasta`, `pos` (`arriba`, `centro`, `abajo` o `[x, y]`), `tam`, `color`, `tinta` y `estilo`:
 
 - `tira` (por defecto) y `letras` (recortes de colores, para títulos).
 - `rotulo`: nombre y dato, abajo a la izquierda. `{ "estilo": "rotulo", "texto": "Vera", "sub": "vecina", "desde": 0.3 }`
@@ -208,7 +210,9 @@ Que el corte caiga en la palabra que nombra lo que se va a ver. Entre dos planos
 
 `[x, y]` va en 1920×1080, en 1080×1920 (vertical) o en 1080×1080. En vertical deja libres los 280 de arriba y los 670 de abajo: ahí va la interfaz de la aplicación.
 
-**Gráfico** (barras de papel que crecen en la ciudad):
+### Gráficos
+
+Barras de papel que crecen en la ciudad:
 
 ```json
 "grafico": { "x": 0, "y": -1, "alto": 3, "ancho": 1, "hueco": 0.5, "resalta": "papel", "sufijo": " t", "desde": 0.6,
@@ -222,10 +226,14 @@ Deja un suelo despejado de `(ancho + hueco) × barras`. Usa solo datos que te ha
 Otros dos tipos: `"tipo": "linea"` (una línea por dato, con `valores` y `etapas`) y `"tipo": "termometro"`:
 `{ "tipo": "termometro", "x": 0, "y": 2, "alto": 5, "de": 23.8, "a": 24.3, "min": 22, "max": 26, "desde": "@récord", "dur": 1.5 }`. `sufijo` es ` °C` si no pones otro. **`min` y `max` cambian lo que aparenta la diferencia**: no los aprietes para exagerar.
 
-**Trazos** (ruta punteada que se dibuja en el suelo): `"trazos": [{ "ruta": [[-6, 4], [2, 4]], "desde": 0, "dur": 2, "color": "#e8483a" }]`.
+### Trazos
+
+Ruta punteada que se dibuja en el suelo: `"trazos": [{ "ruta": [[-6, 4], [2, 4]], "desde": 0, "dur": 2, "color": "#e8483a" }]`.
 Con `"tipo": "flecha"` es una flecha de papel, que puede ir por el aire (`[x, y, z]`), `hasta` la quita y `"fluye": true` hace que corran muchas: calor que sube, agua, dinero, datos.
 
-**Pantalla partida**: cada parte con su mundo, su cámara y su `calor`. De dos a tres partes. En un video vertical van una encima de otra y en uno horizontal, lado a lado; `"eje": "vertical"` fuerza lado a lado y `"horizontal"`, una encima de otra.
+### Pantalla partida
+
+Cada parte con su mundo, su cámara y su `calor`. De dos a tres partes. En un video vertical van una encima de otra y en uno horizontal, lado a lado; `"eje": "vertical"` fuerza lado a lado y `"horizontal"`, una encima de otra.
 
 ```json
 "divide": { "partes": [
@@ -233,7 +241,9 @@ Con `"tipo": "flecha"` es una flecha de papel, que puede ir por el aire (`[x, y,
   { "titulo": "Ciudad", "mundo": "centro", "camara": { "vista": "perspectiva", "ancho": 15 } } ] }
 ```
 
-**Mapa de calor**: pinta la escena como una cámara térmica. `"calor": { "desde": "@calor", "dur": 0.8, "fuerza": 0.9, "focos": [[0, -4, 12, 1], [8, 6, 6, -1]], "leyenda": true }`.
+### Mapa de calor
+
+Pinta la escena como una cámara térmica. `"calor": { "desde": "@calor", "dur": 0.8, "fuerza": 0.9, "focos": [[0, -4, 12, 1], [8, 6, 6, -1]], "leyenda": true }`.
 Cada foco es `[x, y, radio, −1 (fresco) a 1 (caliente)]`. Ya salen calientes el asfalto y los techos, y frescos los árboles y el agua. Es una ilustración: si no son medidas reales, no lo presentes como tales.
 
 ## Voz, música y subtítulos
