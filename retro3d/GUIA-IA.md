@@ -62,6 +62,7 @@ Todo va en **metros**. Una persona mide 1,75. `x` crece a la derecha, `y` **haci
 | `formato` | `9:16` (TikTok), `16:9` (YouTube), `1:1` |
 | `musica` | `aventura`, `pueblo`, `batalla`, `terror`, `carrera`, `misterio`, `triste`, `fiesta`, `espacio`, `menu`, `victoria`, `noche` (saxo lento de madrugada), o `{ "tema", "vol" }`. Una escena puede cambiarla, o callarla con `"nada"` |
 | `consola` | El aspecto. Ver **La consola** |
+| `acabado` | Luz, sombras y color de película para ambientes nostálgicos: `nostalgia`, `tienda`, `calido`… Ver **Ambientes** |
 | `reparto` | Personajes con nombre, para usarlos en varias escenas con su `id` |
 | `mundos` · `escenas` | Los lugares · la historia |
 | `subtitulado` | `karaoke` (marca la palabra que suena) o `cine`: amarillos, en dos renglones y sin marcar |
@@ -74,7 +75,7 @@ Todo va en **metros**. Una persona mide 1,75. `x` crece a la derecha, `y` **haci
 
 | Clave | Qué hace |
 |---|---|
-| `resolucion` | Píxeles del lado corto: `216` (muy tosco), `270`, `360` o `540` (casi limpio) |
+| `resolucion` | Píxeles del lado corto: `216` (muy tosco), `270`, `360`, `480` o `540` (casi limpio) |
 | `temblor` | Vértices que saltan de píxel en píxel: 0 a 3 |
 | `deforma` | Texturas torcidas sin corrección de perspectiva: 0 a 1 |
 | `tramado` · `colores` | Puntitos entre colores: 0 a 2 · tonos por canal: 4 a 256 |
@@ -131,6 +132,71 @@ Casi todas aceptan `color`, `w`, `d`, `h`, `escala` y `textura`. Con `letrero` s
 - `bokeh`: luces desenfocadas de fondo, repartidas en la caja `w` × `d` × `h`. `n` cuántas, `radio` en metros, `colores` una lista, `largo` 3 para letreros borrosos, `luz` la fuerza. Ponlas a 10–30 m de la cámara.
 - `cabina_auto`: un auto visto **por dentro**, con volante, espejo y taxímetro (`texto`). Quien lo `monta` sí se ve. Es para la cámara montada, abajo.
 
+## Ambientes: noches, cuartos y bodegones
+
+Para esos videos de nostalgia que parecen un juego de 1998 encontrado en un cajón: una tienda sola de madrugada, un cuarto con la tele prendida, un café que humea junto a la ventana. Se piden con **`acabado`**, en el guion o en una escena:
+
+`"acabado": "nostalgia"` o `"acabado": { "base": "tienda", "vineta": 0.6, "grano": 0.3 }`
+
+| `base` | Para qué |
+|---|---|
+| `nostalgia` | Noches violetas: cuartos, computadores, consolas |
+| `tienda` | Azul profundo y vitrinas que brillan |
+| `callejon` | Verdoso y apagado: rejas cerradas, basureros, botellas |
+| `calido` | Naranja y suave, casi pintado: cocinas, fruterías, bodegones |
+| `cinta` | Grabación de video: colores corridos y líneas |
+| `pintado` | Pinceladas y sol fuerte: cocinas de día, recuerdos |
+| `mirilla` · `monitor` | Lente redondo de puerta · pantalla curva con líneas |
+| `pesadilla` · `gris` · `limpio` | Negros cerrados · blanco y negro · solo la luz nueva |
+
+Ajustes (0 a 1, salvo que se diga): `brillo` `contraste` `saturacion` (1 es normal) · `resplandor` · `aberracion` (bordes de color) · `vineta` · `grano` · `cinta` · `mirilla` · `tubo` · `oleo` · `suave` (quita el píxel duro) · `sombras` y `luces` (colores que tiñen lo oscuro y lo claro) · `desenfoque` (el fondo se borra; `enfoque`, a cuántos metros está lo nítido).
+
+Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola pasa sola a 360 píxeles con menos temblor. Sin él, todo se ve como siempre.
+
+**Tres reglas.** 1) Casi todo a oscuras y **una o dos luces** que cuenten algo: la tele, una lámpara, la luna por la persiana. 2) Horas hechas para esto: `noche_azul` `noche_morada` `crepusculo` `atardecer` `gris_frio` `noche_gris` (exterior) y `manana` `cuarto` `cuarto_azul` `cuarto_calido` `oscuro` (interior). 3) Cámara con `ojo` y `mira`, casi quieta, de 3 a 5 segundos, con `"lente": 2.6` a `3`. Si el plano se mueve con `a`, **repite `mira`**: `"a": { "ojo": […], "mira": […] }`.
+
+**Focos.** En `luces` del mundo o de la escena:
+`{ "tipo": "foco", "x": 2, "y": 1.5, "z": 2.5, "hacia": [-1.6, -2.2, 1.3], "angulo": 40, "color": "#8478f0", "fuerza": 2.4, "forma": "persiana" }`
+`forma`: `redondo`, `persiana`, `ventana`, `reja`, `hojas` · `borde` (0 duro, 1 difuso) · `haz` (rayo visible) · `titila` · `radio` (hasta dónde llega) · `"sombra": false`. Hacen sombra los cinco más cercanos.
+
+**Una cosa sobre otra.** `"sobre": "mesa"` apoya la pieza en la que tiene ese `id` (que va **antes** en la lista); `x` e `y` se miden desde su centro: `{ "pieza": "cafe", "sobre": "mesa", "x": -0.1, "y": 0.05 }`. Los objetos tienen su tamaño real: un bodegón se filma a menos de un metro.
+
+**Letra.** `"letra": "maquina"` en el guion o en un texto le pone remates. Botones del mando dentro de un texto: `"PULSA {x} PARA JUGAR"` (`{x}` `{o}` `{a}` triángulo, `{b}` cuadrado).
+
+**Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, para planos cercanos. Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`. No imites a una persona real.
+
+**Esqueleto detallado.** `"raza": "esqueleto", "estilo": "realista"`: cráneo con cuencas, costillas y mandíbula que se mueve al hablar.
+
+**Muñeca.** `"estilo": "muneca"`: ojos enormes y cara de dibujo. `maquillaje`: `arlequin` o `gotico` · `"ropa": "arlequin"` · `"sombrero": "cono"` · `"collar": "gorguera"`. Va mejor con `pelo` `melena` o `largo`. Que sea un personaje tuyo, no uno conocido.
+
+**Franjas de cine.** `"bandas": 0.2` en la escena pone negro arriba y abajo.
+
+### Piezas de ambiente
+
+| | |
+|---|---|
+| De cerca | `botella` `lata` `cajetilla` `radio` `bolsa` `pizza` `revista` (con `letrero` y `color`) · `vaso` `cafetera` (`llena`: 0 a 1) · `cafe` `olla` (`"humo": false` los enfría) · `cenicero` (`n` colillas) `cigarrillo` (`activa`) `vela` `donas` `platos` `tablero` `telefono_fijo` · `fruta` y `cajon_fruta` con `diseno`: `naranja` `manzana` `durazno` `limon` `tomate` `sandia` `mango` `granada` `granada_abierta` `calabacin` |
+| Aparatos | `televisor` `monitor` (con `muestra`, abajo) `teclado` `raton` `torre_pc` `parlante` `reproductor` `videoconsola` `mando` |
+| Cuarto | `escritorio` `cajonera` `mesa_madera` `sillon` `cama_colcha` `repisa` `cortinas` `ventilador_techo` `lampara_mesa` `lampara_techo` `tubo_luz` `persiana` · `poster` con `diseno`: `ovni` `banda` `sol` `luna` `gato` `ojo` `carro` `robot` `playa` `ciudad` · `ventana_noche` con `diseno`: `noche` `ciudad` `luna` `atardecer` `azul` `pisos` `lluvia`, y `"cortina": "encaje"` |
+| Cocina | `cocina` `gabinete` `alacena` `calentador` `mesa_mantel` `florero` `taburete` · `ventana_sol` (entra el sol y dibuja la ventana en el piso) `cortina_viento` (se mueve sola) |
+| Cuarto de los 2000 | `lampara_lava` `cesta_ropa` `ropa_suelta` `cubo_puzle` `reloj_digital` (`texto`) `celular_tapa` `estuche` `tapete` `maceta` `grabadora` (salta al ritmo) `carrusel_discos` (carátulas que pasan; va con el texto `flechas`) |
+| Lavandería y pasillo | `lavadora` (`"activa": false` la apaga) `maquina_snacks` `ventanal` (`"agua": true` le pone gotas) `aviso` (`letrero` con barras entre renglones, `tinta`, `luz`, `"hacia": "derecha"`) `rejilla_aire` `puerta_vieja` (`numero`) `aviso_neon` |
+| Azotea y estación | `aire_exterior` `ventilador_mesa` `caneca_fuego` `tendedero` `techo_zinc` `baranda` `antena_tv` `combi` `viaducto` `paradero` (`letrero` o `diseno`) · como actores con `ruta`: `vagon` (`"frente": "si"` en el primero) y `bus_noche` |
+| Escenario | `bateria` `aplique` `silla_estudio` `pelotas` (malabares: actor en el mismo punto que quien use la acción `malabares`) `mascara` (`abierto`: cuánto abre la boca, `fuerza`: en qué segundo) |
+| Calle | `minimercado` `torre_anuncio` `cortina_local` (local cerrado, con `letrero`) `poste_luz` `telefono_publico` `basurero` `bolsas_basura` `carrito` `jardinera` `toldo` `semaforo_colgante` `valla_publicitaria` `garaje` `bloque_pisos` `cables` · `figura_neon` con `diseno`: `taza` `copa` `flecha` `corazon` `palmera` `estrella` `luna` |
+| Campo | `abeto` `arbol_frondoso` `pasto_alto` `caida_agua` |
+| De videojuego | `burbuja` (`"dentro": "lata"` mete cualquier pieza a girar en una esfera brillante) `marcador` (cono que flota) |
+
+Suelos y texturas con mugre: `losas` `concreto` `asfalto_roto` `tablas` `madera_vieja` `parquet_viejo` `moqueta` `damero` `zigzag` `azulejo_sucio` `granito` `alfombra_hotel`; y para paredes (`textura`), también `papel_rayas` `papel_flores` `panel_madera` `yeso` `ladrillo_viejo` `oxido_fino`. En la pieza `cuarto`, el piso se cambia con `"suelo": "damero"` y su color con `acento`.
+
+### Pantallas
+
+`televisor` y `monitor` aceptan `"muestra"`: `estatica` `barras` `azul` `escritorio` `tubos` `figura` `rebota` `terminal` `arranque` `juego` `carrera` `pelicula` `noticias` `musica` `dibujos` `vigilancia` `cajero` `apagada`. Con `texto` se cambia lo que dicen `rebota`, `arranque`, `noticias`, `escritorio`, `terminal` (renglones separados por `|`)… La pantalla ilumina el cuarto con su propio color; `luz` es la fuerza.
+
+También puede verse **otra escena del guion** dentro de la tele:
+
+`"pantallas": { "la_sala": { "mundo": "sala", "actores": […], "camara": {…}, "dur": 6 } }` y en la pieza `"muestra": "la_sala"`.
+
 ## Escenas
 
 | Clave | Qué es |
@@ -154,7 +220,7 @@ Casi todas aceptan `color`, `w`, `d`, `h`, `escala` y `textura`. Con `letrero` s
 
 ## Actores
 
-Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` `gato` `lobo` `caballo` `cerdo` `gallina` `slime` `fantasma` `murcielago` `arana` `dragon` `dron`) o cualquier pieza del catálogo.
+Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` `gato` `lobo` `caballo` `cerdo` `gallina` `slime` `fantasma` `murcielago` `arana` `dragon` `dron` `rata`) o cualquier pieza del catálogo.
 
 | Clave | Qué es |
 |---|---|
@@ -167,7 +233,7 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 | `monta` | `id` del caballo o vehículo que lleva |
 | `abre` | Cuándo se abre una `puerta` o un `cofre` |
 
-**Acciones**: `quieto` `espera` `habla` `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
+**Acciones**: `quieto` `espera` `habla` `explica` `yo` `malabares` `redobla` (a la batería, con `baqueta` en las dos manos) `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
 
 **Caras**: `normal` `feliz` `triste` `enojo` `susto` `dolor` `dormido` `picaro`. La boca se mueve sola al hablar.
 
@@ -176,10 +242,10 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 | | |
 |---|---|
 | `raza` | `humano` `zombi` `esqueleto` `robot` `duende` `demonio` `maniqui` `conejo` `gato` `oso` `zorro` `perro` `rana` |
-| `ropa` `color` `color2` `pantalon` `botas` | `camiseta` `sudadera` `chaqueta` `traje` `camisa` `rayas` `vestido` `tunica` `armadura` `bata` `tactico` `overol` `abrigo` `uniforme` `ruana` |
+| `ropa` `color` `color2` `pantalon` `botas` | `camiseta` `sudadera` `chaqueta` `traje` `camisa` `rayas` `vestido` `tunica` `armadura` `bata` `tactico` `overol` `abrigo` `uniforme` `ruana` `sin_camisa` |
 | `pelo` `colorPelo` | `corto` `largo` `coleta` `mono` `puas` `afro` `cresta` `melena` `trenzas` `rapado` `calvo` |
-| `sombrero` `colorSombrero` | `gorra` `casco` `sombrero` `capucha` `corona` `gorro` `cuernos` `boina` `mago` `audifonos` `obrero` |
-| Cuerpo | `silueta`: `recta` o `curva` · `complexion`: `delgada`, `fuerte`, `gorda` · `edad`: `nino` · `talla`: 1.1 · `estilo`: `cabezon` (cabeza grande y cuerpo corto) |
+| `sombrero` `colorSombrero` | `gorra` `casco` `sombrero` `capucha` `corona` `gorro` `cuernos` `boina` `mago` `audifonos` `obrero` `cono` |
+| Cuerpo | `silueta`: `recta` o `curva` · `complexion`: `delgada`, `fuerte`, `gorda` · `edad`: `nino` · `talla`: 1.1 · `estilo`: `cabezon` (cabeza grande y cuerpo corto) o `realista` (ver **Ambientes**) |
 | Detalles | `piel` `ojos` `labios` (colores) · `barba` `bigote` `gafas` `cicatriz` `parche` `pestanas` `mochila` `malo` (`true`) · `capa` `bufanda` (color) · `numero` |
 
 ## Cámara
@@ -226,6 +292,10 @@ Con `"hora": "madrugada"`, pon `bokeh` detrás de las ventanas y alguna de las `
 | `mision` `objeto` | Aviso de misión · objeto conseguido, con `icono`: `corazon`, `moneda`, `estrella`, `llave`, `gema`, `reloj`, `calavera` |
 | `menu` | `"opciones": ["Sí", "No"], "elige": 0, "cuando": "@sí"` |
 | `numero` | `"de": 0, "a": 28, "sufijo": " años"`; también `prefijo` y `decimales` |
+| `boton` | Botón gigante que late: `"texto": "{x}", "sub": "PULSA A TIEMPO", "cuando": 2` (el segundo en que lo pulsan) |
+| `ritmo` | Juego musical: `"notas": [[0.8, "b"], [1.3, "a"]]` (segundo y botón); `texto` sale al acertar |
+| `panel` | Ficha con borde de luz: `opciones` como `"GUION - ANA"` y `"resalta": [[0, 0], [1.5, 1]]` (segundo y renglón) |
+| `flechas` | Flechas a los lados, para elegir |
 | `etiqueta` | Cartelito sobre alguien: `"en": "mara"` |
 | `carga` `guardar` | Pantallas completas de carga y de partida guardada |
 

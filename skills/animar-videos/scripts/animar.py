@@ -24,7 +24,7 @@ MOTORES = {  # carpeta: (objeto del motor, objeto de la página, para qué)
     'taller': ('Taller', 'TallerUI', 'historias, diálogos y chistes con recortes de papel'),
     'maqueta': ('Maqueta', 'MaquetaUI', 'ciudades, datos y procesos en una maqueta 3D'),
     'bloques': ('Bloques', 'BloquesUI', 'historias rápidas con personajes de bloques'),
-    'retro3d': ('Retro3D', 'RetroUI', 'aventura, terror o cine con aspecto de consola de 1996'),
+    'retro3d': ('Retro3D', 'RetroUI', 'aventura, terror, cine o ambientes nostálgicos con aspecto de consola de 1996'),
 }
 
 APARTE = {  # secciones que «guia» no enseña hasta que se piden; el resto es lo esencial
@@ -32,7 +32,7 @@ APARTE = {  # secciones que «guia» no enseña hasta que se piden; el resto es 
     'taller': ['Dibujar piezas propias', 'Voz', 'Cómo dirigir'],
     'maqueta': ['Gráficos', 'Trazos', 'Pantalla partida', 'Mapa de calor', 'Voz, música', 'Recetas', 'Cómo dirigir', 'Cómo se filma'],
     'bloques': ['Objetos y público', 'Efectos', 'Voz', 'Cómo se dirige'],
-    'retro3d': ['La consola', 'Mapas', 'Cuartos', 'Sonidos', 'Dentro de un auto', 'Voz', 'Para que el video'],
+    'retro3d': ['La consola', 'Mapas', 'Cuartos', 'Piezas de ambiente', 'Pantallas', 'Sonidos', 'Dentro de un auto', 'Voz', 'Para que el video'],
 }
 
 

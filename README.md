@@ -190,8 +190,9 @@ Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instal
 
 **🎮 Retro 3D** (en la portada, o `retro3d/`) filma historias que parecen un juego de consola de los noventa: pocos píxeles, vértices que tiemblan,
 texturas que se deforman, colores con tramado y niebla corta. Nace del motor de la Maqueta 3D y descarga un **MP4** vertical, horizontal o cuadrado.
-Más de 160 piezas, mazmorras y pasillos dibujados con letras, calles con tráfico, trece razas de personajes, animales y un dragón, 66 acciones,
+Más de 280 piezas, mazmorras y pasillos dibujados con letras, calles con tráfico, trece razas de personajes, personas realistas, animales y un dragón, 70 acciones,
 cajas de diálogo con retrato, menús, marcadores, pantallas de carga y de guardado, cortes de batalla, música y efectos incluidos.
+Con `"acabado"` hace **ambientes nostálgicos**: tiendas de madrugada, cuartos con la tele prendida y bodegones, con focos que dan sombra, vapor, pantallas que se mueven, resplandor y grano.
 Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
 no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
 
@@ -298,7 +299,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
-- `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` (personajes y acciones), `piezas.js` y `maqueta-*.js` (catálogo 3D), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
+- `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` y `rostro.js` (personajes y acciones), `piezas.js`, `ambiente.js`, `escenarios.js` y `maqueta-*.js` (catálogo 3D), `pantallas.js` (lo que se ve en teles y monitores), `acabado.js` (luz por píxel, sombras y color), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios
