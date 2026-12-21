@@ -84,7 +84,7 @@ En metros: `[x, z]` o `[x, y, z]`. `x` crece a la derecha, `z` **hacia la cámar
 | `piscina` | Piscina con trampolín. `"vacia": true`, `"apagado": true` | trampolin, agua, borde, centro |
 | `pizzas` `cumple` | Fiestas en el jardín, con mesa y globos | mesa, centro, frente · mesa, lampara, centro |
 | `cuarto` | `estilo`: dormitorio, musica, karate, yoga, sala, cocina, oficina, juegos. `color`, `piso`, `tapete` | centro, lampara |
-| `salon` `tienda` `escenario` | Interiores. `pizarra`, `letrero` | tablero, centro · mostrador, centro · centro, micro |
+| `salon` `tienda` `escenario` | Interiores. `pizarra` (6 letras se leen enteras), `letrero`. En `salon`, los pupitres tapan a la gente: ponla en `z` −1.9 | tablero, centro · mostrador, centro · centro, micro |
 | `parque` `ciudad` `playa` `bosque` | Exteriores | centro, banca · acera, calle · orilla, centro · centro |
 | `obby` | Plataformas sobre lava (`"lava": false` la quita) | inicio, p1 … p9, meta |
 | `plaza` | Pueblo: alcaldía con cúpula y reloj, fuente, puestos y calle de casas de colores. `hora` (3.5 = tres y media), `corre` (horas por segundo), `letrero`, `color`, `"puestos": false` | centro, fuente, calle, acera, puesto, reloj, ayuntamiento |

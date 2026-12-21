@@ -2,14 +2,16 @@
 """Revisa, fotografía y arma los videos del Estudio. Solo usa Python y un navegador Chrome, Edge o Chromium.
 
   python3 animar.py motores                                  qué motores y ejemplos hay
+  python3 animar.py guia    MOTOR [sección …]                lo esencial para escribir el guion, o solo esas secciones
   python3 animar.py revisar MOTOR guion.json                 revisión automática + hojas de contacto (JPG) + texto para la voz
   python3 animar.py ver     MOTOR guion.json --tiempos 1.5,4 esos segundos, en grande
   python3 animar.py html    MOTOR guion.json                 página única con el video dentro: se abre con doble clic
   python3 animar.py mp4     MOTOR guion.json                 el video terminado
 
 Opciones: --voz audio.mp3   --musica audio.mp3   --salida carpeta   --tam 1080|720   --espera segundos
+          --todo (en «revisar»: todas las escenas; si no, desde la segunda vez solo salen las que cambiaron)
 """
-import argparse, base64, glob, json, os, re, secrets, shlex, shutil, subprocess, sys, tempfile, threading, time
+import argparse, base64, glob, hashlib, json, os, re, secrets, shlex, shutil, subprocess, sys, tempfile, threading, time, unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -25,6 +27,14 @@ MOTORES = {  # carpeta: (objeto del motor, objeto de la página, para qué)
     'retro3d': ('Retro3D', 'RetroUI', 'aventura, terror o cine con aspecto de consola de 1996'),
 }
 
+APARTE = {  # secciones que «guia» no enseña hasta que se piden; el resto es lo esencial
+    'pizarra': ['Cómo hacer un video', 'Voz y música'],
+    'taller': ['Dibujar piezas propias', 'Voz', 'Cómo dirigir'],
+    'maqueta': ['Gráficos', 'Trazos', 'Pantalla partida', 'Mapa de calor', 'Voz, música', 'Recetas', 'Cómo dirigir', 'Cómo se filma'],
+    'bloques': ['Objetos y público', 'Efectos', 'Voz', 'Cómo se dirige'],
+    'retro3d': ['La consola', 'Mapas', 'Cuartos', 'Sonidos', 'Dentro de un auto', 'Voz', 'Para que el video'],
+}
+
 
 def salir(msg, codigo=1):
     print(msg, file=sys.stderr)
@@ -37,6 +47,40 @@ def carpeta_motor(m):
         if (base / m / 'index.html').is_file() and (base / m / 'motor.js').is_file():
             return base / m
     salir(f'No encuentro los archivos del motor «{m}».')
+
+
+def llano(t):
+    return ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))
+
+
+def guia(m, pedidas):
+    p = AQUI / 'references' / f'{m}.md'
+    t = (p if p.is_file() else carpeta_motor(m) / 'GUIA-IA.md').read_text('utf-8')
+    S, codigo = [['', []]], False
+    for l in t.splitlines():
+        if l.startswith('```'): codigo = not codigo
+        if not codigo and re.match(r'###? ', l): S.append([l.lstrip('# '), []])
+        S[-1][1].append(l)
+    S = [(n, '\n'.join(L).strip()) for n, L in S[1:] if n not in ('Cómo trabajar', 'Antes de entregar')]
+    if pedidas:
+        for q in pedidas:
+            R = [c for n, c in S if llano(q) in llano(n)]
+            print('\n\n'.join(R) if R else f'No hay ninguna sección «{q}». Hay: ' + ' · '.join(n for n, _ in S)); print()
+        return
+    aparte = lambda n: any(n.startswith(x) for x in APARTE[m])
+    print('\n\n'.join(c for n, c in S if not aparte(n)))
+    print(f'\nHAY MÁS, pídelo solo si lo usas (guia {m} palabra …): ' + ' · '.join(n for n, _ in S if aparte(n)))
+
+
+def huellas(g, a):
+    """Una huella por escena, contando lo que hereda de las anteriores: así se sabe cuáles cambiaron."""
+    h = lambda v: hashlib.sha1(json.dumps(v, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    audio = [hashlib.sha1(Path(x).read_bytes()).hexdigest() for x in (a.voz, a.musica) if x and Path(x).is_file()]
+    comun, sigue, L = h([{k: v for k, v in g.items() if k not in ('escenas', 'titulo')}, audio]), {}, []
+    for e in g['escenas']:
+        if isinstance(e, dict): sigue.update({k: e[k] for k in ('mundo', 'luz', 'hora', 'pantalla') if k in e})
+        L.append(h([comun, sigue, e]))
+    return L
 
 
 def leer_guion(ruta):
@@ -130,6 +174,11 @@ TRABAJO = r'''<script>(async () => {
         const W = 200, H = Math.round(200 * c.height / c.width), m = document.createElement('canvas'); m.width = W; m.height = H; const g = m.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, W, H);
         const d = g.getImageData(0, Math.round(H * 0.06), W, Math.round(H * 0.6)).data, V = []; for (let k = 0; k < d.length; k += 4) V.push(d[k] * 0.3 + d[k + 1] * 0.59 + d[k + 2] * 0.11);
         const md = [...V].sort((a, b) => a - b)[V.length >> 1]; if (V.filter((v) => Math.abs(v - md) > 32).length / V.length < 0.002) ojo.push('pizarra vacía: ' + L[i][1] + '. Dibuja algo desde el inicio de la escena ("desde": 0).'); });
+      if (O.que === 'revisar') {  // pocas imágenes: las escenas que cambiaron y, si el video es largo, uno o dos cuadros de cada una
+        const num = (r) => +((r.match(/· (\d+)\./) || [])[1] || 0); base.total = L.length;
+        if (O.escenas) { const F = L.filter(([, r]) => !num(r) || O.escenas.includes(num(r))); if (F.length) L = F; }
+        if (!O.todo && L.length > 36) { const m = new Map(); L.forEach((x) => { const k = num(x[1]); m.set(k, [...(m.get(k) || []), x]); }); const uno = m.size > 36; if (m.size > 1) L = [...m.values()].flatMap((v) => v.length < 2 ? v : uno ? [v[v.length >> 1]] : [v[0], v[v.length - 1]]); }
+      }
       const col = O.que === 'ver' ? (alto ? 3 : 2) : alto ? 6 : 3, cw = O.que === 'ver' ? (alto ? 480 : 760) : alto ? 250 : 500, ch = Math.round(cw * C.fmt.H / C.fmt.W), fil = Math.max(1, Math.floor(1500 / (ch + 20))), n = col * fil; let h = 0;
       for (let a = 0; a < L.length; a += n) { const P = L.slice(a, a + n), c = document.createElement('canvas'); c.width = Math.min(col, P.length) * cw; c.height = Math.ceil(P.length / col) * (ch + 20); const g = c.getContext('2d'); g.fillStyle = '#15151c'; g.fillRect(0, 0, c.width, c.height); g.font = '13px sans-serif'; P.forEach(([m, r], i) => { const x = i % col * cw, y = Math.floor(i / col) * (ch + 20); g.drawImage(m, x + 2, y + 18, cw - 4, ch); g.fillStyle = '#f2c765'; g.fillText(r, x + 5, y + 14, cw - 10); }); await manda((O.que === 'ver' ? 'ver-' : 'hoja-') + ++h + '.jpg', await jpg(c)); }
       let voz = ''; if (O.que === 'revisar' && !$('b-texto').disabled) { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s) => { voz = s; } }, configurable: true }); await $('b-texto').onclick(); if (!voz) { voz = $('texto-voz').value; const r = document.querySelector('[name=modo][value=nombres]'); if (r && !$('modos').hidden) { r.checked = true; r.onchange(); voz = $('texto-voz').value; } } }
@@ -159,7 +208,7 @@ def corre(que, m, guion, sal, a):
     clave, listo, R, F = secrets.token_hex(12), threading.Event(), {}, {'p': None}
     ff = os.environ.get('FFMPEG') or shutil.which('ffmpeg')
     voz, mus = (datos_audio(x) if x else None for x in (a.voz, a.musica))
-    opc = {'motor': MOTORES[m][0], 'ui': MOTORES[m][1], 'que': que, 'clave': clave, 'audio': bool(voz or mus), 'tam': a.tam, 'tiempos': a.tiempos or [], 'ffmpeg': bool(ff), 'sinCodificador': a.sin_codificador}
+    opc = {'motor': MOTORES[m][0], 'ui': MOTORES[m][1], 'que': que, 'clave': clave, 'audio': bool(voz or mus), 'tam': a.tam, 'tiempos': a.tiempos or [], 'ffmpeg': bool(ff), 'sinCodificador': a.sin_codificador, 'todo': a.todo, 'escenas': a.escenas}
     html = pagina(m, guion, voz, mus, TRABAJO.replace('__OPC__', incrusta(opc)))[0].encode()
 
     class S(BaseHTTPRequestHandler):
@@ -183,7 +232,9 @@ def corre(que, m, guion, sal, a):
             n = q[2]
             try:
                 if n == 'fin': R.update(json.loads(b))
-                elif n == 'avance': print('  ' + b.decode('utf-8', 'replace')[:8], flush=True)
+                elif n == 'avance':  # una línea cada 25 %: quien lee es una IA y cada línea cuesta
+                    v = int(re.sub(rb'\D', b'', b) or 0) // 25
+                    if v > F.get('v', 0): F['v'] = v; print(f'  {v * 25}%', flush=True)
                 elif n == 'empieza':
                     e = json.loads(b); wav = sal / 'audio.wav'
                     cmd = [ff, '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(e['ritmo']), '-c:v', 'mjpeg', '-i', '-'] + (['-i', str(wav)] if e['audio'] else []) + ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-r', '30'] + (['-c:a', 'aac', '-b:a', '192k', '-shortest'] if e['audio'] else []) + ['-movflags', '+faststart', str(sal / 'video.mp4')]
@@ -238,17 +289,21 @@ def informe(R):
 
 def main():
     A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    A.add_argument('orden', choices=['motores', 'revisar', 'ver', 'html', 'mp4']); A.add_argument('motor', nargs='?', choices=list(MOTORES)); A.add_argument('guion', nargs='?')
+    A.add_argument('orden', choices=['motores', 'guia', 'revisar', 'ver', 'html', 'mp4']); A.add_argument('motor', nargs='?', choices=list(MOTORES)); A.add_argument('guion', nargs='*')
     A.add_argument('--voz'); A.add_argument('--musica'); A.add_argument('--salida'); A.add_argument('--tam', type=int, default=1080, choices=[1080, 720]); A.add_argument('--espera', type=int)
-    A.add_argument('--tiempos', type=lambda s: [float(x) for x in s.split(',') if x.strip()]); A.add_argument('--sin-codificador', action='store_true', help=argparse.SUPPRESS)
-    a = A.parse_args()
+    A.add_argument('--tiempos', type=lambda s: [float(x) for x in s.split(',') if x.strip()]); A.add_argument('--todo', action='store_true'); A.add_argument('--sin-codificador', action='store_true', help=argparse.SUPPRESS)
+    a = A.parse_args(); a.escenas = None
     if a.orden == 'motores':
         for m, (_, _, q) in MOTORES.items():
             print(f'{m}: {q}')
             if not (AQUI / 'assets' / 'ejemplos').is_dir(): print('    ejemplos en', carpeta_motor(m) / 'ejemplo.js')
             for f in sorted((AQUI / 'assets' / 'ejemplos').glob(m + '-*.json')): print(f'    {f.relative_to(AQUI).as_posix()}  ({json.loads(f.read_text("utf-8")).get("titulo")})')
         nav = navegador(); print('Navegador:', nav or 'no hay (solo funcionará «html»)', '\nffmpeg:', shutil.which('ffmpeg') or 'no hay (hace falta solo si el navegador no codifica MP4)'); return
-    if not a.motor or not a.guion: A.error('falta el motor o el guion')
+    if a.orden == 'guia':
+        if not a.motor: A.error('falta el motor')
+        return guia(a.motor, a.guion)
+    if not a.motor or len(a.guion) != 1: A.error('falta el motor o el guion')
+    a.guion = a.guion[0]
     if a.orden == 'ver' and not a.tiempos: A.error('«ver» necesita --tiempos 1.5,4')
     g = leer_guion(a.guion); a.espera = a.espera or (3600 if a.orden == 'mp4' else 420)
     nombre = re.sub(r'[^a-z0-9]+', '-', str(g.get('titulo') or 'video').lower().translate(str.maketrans('áéíóúüñ', 'aeiouun'))).strip('-')[:60] or 'video'
@@ -256,16 +311,26 @@ def main():
     if a.orden == 'html':
         t, _ = pagina(a.motor, g, *(datos_audio(x) if x else None for x in (a.voz, a.musica))); f = sal / f'{nombre}.html'; f.write_text(t, 'utf-8', newline='\n')
         print(f'{f}  ({f.stat().st_size // 1024} KB)'); return
+    memo, H = sal / '.revision.json', huellas(g, a)
+    if a.orden == 'revisar' and not a.todo and memo.is_file():
+        try: V = json.loads(memo.read_text('utf-8'))
+        except ValueError: V = []
+        a.escenas = [i + 1 for i, h in enumerate(H) if h not in V] or None
+        if a.escenas is None and V: print('Nada cambió desde la última revisión: van todas las escenas.')
+        if a.escenas and len(a.escenas) == len(H): a.escenas = None
     for v in sal.glob('hoja-*.jpg' if a.orden == 'revisar' else 'ver-*.jpg'): v.unlink()
     with tempfile.TemporaryDirectory(prefix='animar-sal-') as tmp:
         d = Path(tmp) if a.orden == 'mp4' else sal
         R = corre(a.orden, a.motor, g, d, a)
+        if a.orden == 'revisar' and not R.get('error'): memo.write_text(json.dumps(H), 'utf-8')
         if a.orden != 'ver' or R.get('error'): malos = informe(R)
         if R.get('error'): salir('ERROR: ' + R['error'], 2)
         if a.orden == 'mp4':
             f = sal / f'{nombre}.mp4'; shutil.copyfile(d / 'video.mp4', f); print(f'{f}  ({f.stat().st_size / 1e6:.1f} MB, {R["dur"]:.1f} s, hecho con {R["modo"]})'); return
-    for f in sorted(sal.glob('hoja-*.jpg' if a.orden == 'revisar' else 'ver-*.jpg'), key=lambda f: int(f.stem.split('-')[1])): print('MIRA ESTA IMAGEN:', f)
-    if R.get('voz'): (sal / 'texto-para-la-voz.txt').write_text(R['voz'] + '\n', 'utf-8'); print('Texto para la voz:', sal / 'texto-para-la-voz.txt')
+    F = sorted(sal.glob('hoja-*.jpg' if a.orden == 'revisar' else 'ver-*.jpg'), key=lambda f: int(f.stem.split('-')[1]))
+    print('MIRA:', sal.resolve() / F[0].name if F else 'no salió ninguna imagen', *(f.name for f in F[1:]), sep=' ' if len(F) < 2 else ' · ')
+    if a.escenas: print('Solo las escenas que cambiaron:', ', '.join(map(str, a.escenas)))
+    if R.get('voz'): (sal / 'texto-para-la-voz.txt').write_text(R['voz'] + '\n', 'utf-8')
     if a.orden == 'revisar' and any(x['tipo'] == 'grave' for x in malos): sys.exit(1)
 
 

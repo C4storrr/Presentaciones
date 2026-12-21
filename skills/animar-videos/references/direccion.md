@@ -38,6 +38,8 @@ Vale para los cinco motores. Los nombres exactos de las claves están en la guí
 | La escena abre vacía (pizarra) | Todo espera a una palabra que se dice tarde: el primer elemento, con `"desde": 0`; o `"entra": "sigue"` para no borrar |
 | Escena de solo texto | Parece una diapositiva: que un dibujo muestre la idea y el texto solo la nombre |
 | Dibujos sin color (pizarra) | `color` es la tiza del trazo; el interior se pinta con `relleno` |
+| El subtítulo tapa la boca (bloques) | En planos `cara` y `cerca`, baja los subtítulos: `"subtitulos": { "modo": "grupo", "y": 0.74 }` |
+| Pupitres o muebles delante de los personajes | Acércalos a la pared del fondo. En `salon` (bloques), `z` cerca de −1.9 |
 | Letrero cortado | Texto demasiado largo: dos o tres palabras por letrero |
 | La cámara montada o fija no cambia de tamaño con `ancho` (retro3d) | Con `ojo`, el encuadre se abre o se cierra con `lente` |
 
