@@ -21,3 +21,6 @@ Para una **historia con aspecto de juego retro** en 3D (consola de los noventa, 
 
 Para un **video en 3D en MP4** (isométrico o con otra perspectiva, con voz, subtítulos o gráficos), un guion JSON para la maqueta:
 [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md).
+
+Para hacer cualquiera de estos videos de principio a fin (elegir motor, revisar, mirar los cuadros y sacar el MP4):
+[`skills/animar-videos/SKILL.md`](skills/animar-videos/SKILL.md).

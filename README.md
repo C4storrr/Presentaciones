@@ -16,6 +16,12 @@ corregir lo que diga la revisión automática → «Copiar texto para la voz», 
 La página también conserva su editor de animaciones a mano (stop motion) y de **presentaciones** entre varias personas, con los datos en Firebase.
 Los proyectos que ya había siguen igual, en «Proyectos guardados».
 
+## Skill para Claude
+
+`skills/animar-videos/` enseña a Claude a hacer un video completo con estos motores: elegir el estilo, escribir el guion, revisarlo, mirar los cuadros y sacar el MP4.
+Con Claude Code abierto en este repositorio basta con pedir el video. Para usarlo en cualquier chat de Claude hace falta el paquete `animar-videos.skill`, que lleva los motores dentro.
+El programa `skills/animar-videos/scripts/animar.py` también sirve suelto: `python3 skills/animar-videos/scripts/animar.py motores`. Necesita Python y Chrome, Edge o Chromium.
+
 ## El editor de animaciones y presentaciones
 
 - **Editor visual** tipo Canva: mover, redimensionar, girar, imán de alineación, texto en el lienzo, formas, imágenes, capas.
