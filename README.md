@@ -6,7 +6,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 |---|---|---|---|
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
 | 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
-| 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
+| 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996 o, con `"consola": "ps2"`, de la siguiente: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
@@ -18,7 +18,7 @@ Los proyectos que ya había siguen igual, en «Proyectos guardados».
 
 ## Skill para Claude
 
-`skills/animar-videos/` enseña a Claude a hacer un video completo con estos motores: elegir el estilo, escribir el guion, revisarlo, mirar los cuadros y sacar el MP4.
+`skills/animar-videos/` enseña a Claude a hacer un video completo con estos motores: elegir el estilo, planear el gancho y los golpes, escribir el guion, medir el ritmo, mirar los cuadros y sacar el MP4.
 Con Claude Code abierto en este repositorio basta con pedir el video. Para usarlo en cualquier chat de Claude hace falta el paquete `animar-videos.skill`, que lleva los motores dentro.
 El programa `skills/animar-videos/scripts/animar.py` también sirve suelto: `python3 skills/animar-videos/scripts/animar.py motores`. Necesita Python y Chrome, Edge o Chromium.
 
@@ -192,6 +192,7 @@ Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instal
 texturas que se deforman, colores con tramado y niebla corta. Nace del motor de la Maqueta 3D y descarga un **MP4** vertical, horizontal o cuadrado.
 Más de 280 piezas, mazmorras y pasillos dibujados con letras, calles con tráfico, trece razas de personajes, personas realistas, animales y un dragón, 70 acciones,
 cajas de diálogo con retrato, menús, marcadores, pantallas de carga y de guardado, cortes de batalla, música y efectos incluidos.
+Con `"consola": "ps2"` pasa a la consola siguiente: más píxeles, texturas suaves, personajes redondeados con cara realista, letra limpia y resplandor.
 Con `"acabado"` hace **ambientes nostálgicos**: tiendas de madrugada, cuartos con la tele prendida y bodegones, con focos que dan sombra, vapor, pantallas que se mueven, resplandor y grano.
 Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
 no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).

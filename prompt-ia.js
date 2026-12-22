@@ -2,9 +2,9 @@
 // vigente y lo que la persona quiere, para pegarlas en un asistente de IA. La respuesta (una o varias
 // <section>) se pega luego en «Importar» o en la pestaña Código.
 
-import { h, modal, aviso, copiarTexto } from './ui.js?v=2026.12.22-b';
-import { ENTRADAS, BUCLES } from './sanitize.js?v=2026.12.22-b';
-import { LENGUAJES } from './resaltar.js?v=2026.12.22-b';
+import { h, modal, aviso, copiarTexto } from './ui.js?v=2026.12.22-c';
+import { ENTRADAS, BUCLES } from './sanitize.js?v=2026.12.22-c';
+import { LENGUAJES } from './resaltar.js?v=2026.12.22-c';
 
 const lista = (a) => a.map((x) => `"${x}"`).join(', ');
 

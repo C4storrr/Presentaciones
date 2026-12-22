@@ -61,7 +61,7 @@ Todo va en **metros**. Una persona mide 1,75. `x` crece a la derecha, `y` **haci
 |---|---|
 | `formato` | `9:16` (TikTok), `16:9` (YouTube), `1:1` |
 | `musica` | `aventura`, `pueblo`, `batalla`, `terror`, `carrera`, `misterio`, `triste`, `fiesta`, `espacio`, `menu`, `victoria`, `noche` (saxo lento de madrugada), o `{ "tema", "vol" }`. Una escena puede cambiarla, o callarla con `"nada"` |
-| `consola` | El aspecto. Ver **La consola** |
+| `consola` | El aspecto: nada para PS1, `"ps2"` para PS2 (más realista: texturas suaves, personajes redondeados, letra limpia). Ver **La consola** |
 | `acabado` | Luz, sombras y color de película para ambientes nostálgicos: `nostalgia`, `tienda`, `calido`… Ver **Ambientes** |
 | `reparto` | Personajes con nombre, para usarlos en varias escenas con su `id` |
 | `mundos` · `escenas` | Los lugares · la historia |
@@ -70,6 +70,8 @@ Todo va en **metros**. Una persona mide 1,75. `x` crece a la derecha, `y` **haci
 | `subtitulos` · `srt` · `sonido` | Subtítulos sueltos `[{ "desde", "hasta", "texto" }]` · tiempos de una voz ya hecha · `false` para quitar todos los sonidos |
 
 ### La consola
+
+**PS1 o PS2.** Sin nada, el aspecto tosco de 1996. `"consola": "ps2"` da el de la consola siguiente: 480 píxeles, nada tiembla, texturas suaves sin cuadritos, personajes con el doble de polígonos y la cara `realista`, letra limpia, 30 posturas por segundo y el acabado `ps2` (resplandor y sombras). Para dramas, misterio, deportes o escenas de juego de los años 2000. Se ajusta igual que la otra: `{ "modelo": "ps2", "resolucion": 540 }`; un `acabado` o una `letra` propios mandan sobre los del modo.
 
 `"consola": { "resolucion": 270, "temblor": 1, "deforma": 0.6, "tramado": 1, "colores": 32, "tele": 0, "posturas": 15 }`
 
@@ -81,6 +83,7 @@ Todo va en **metros**. Una persona mide 1,75. `x` crece a la derecha, `y` **haci
 | `tramado` · `colores` | Puntitos entre colores: 0 a 2 · tonos por canal: 4 a 256 |
 | `tele` | Líneas y bordes oscuros de un televisor de tubo: 0 a 1 |
 | `posturas` | Posturas por segundo de los personajes: 6 a 30 |
+| `filtro` · `detalle` · `liso` | Texturas suavizadas (1) o de píxeles (0) · polígonos de los personajes: 1 a 3 · la imagen se amplía suave (1) o con píxeles nítidos (0). El modo `ps2` los pone en 1, 2 y 1 |
 
 ## Mundos
 
@@ -148,6 +151,7 @@ Para esos videos de nostalgia que parecen un juego de 1998 encontrado en un caj�
 | `pintado` | Pinceladas y sol fuerte: cocinas de día, recuerdos |
 | `mirilla` · `monitor` | Lente redondo de puerta · pantalla curva con líneas |
 | `pesadilla` · `gris` · `limpio` | Negros cerrados · blanco y negro · solo la luz nueva |
+| `ps2` | El del modo PS2: resplandor suave y color limpio, de día o de noche |
 
 Ajustes (0 a 1, salvo que se diga): `brillo` `contraste` `saturacion` (1 es normal) · `resplandor` · `aberracion` (bordes de color) · `vineta` · `grano` · `cinta` · `mirilla` · `tubo` · `oleo` · `suave` (quita el píxel duro) · `sombras` y `luces` (colores que tiñen lo oscuro y lo claro) · `desenfoque` (el fondo se borra; `enfoque`, a cuántos metros está lo nítido).
 
@@ -161,9 +165,9 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 
 **Una cosa sobre otra.** `"sobre": "mesa"` apoya la pieza en la que tiene ese `id` (que va **antes** en la lista); `x` e `y` se miden desde su centro: `{ "pieza": "cafe", "sobre": "mesa", "x": -0.1, "y": 0.05 }`. Los objetos tienen su tamaño real: un bodegón se filma a menos de un metro.
 
-**Letra.** `"letra": "maquina"` en el guion o en un texto le pone remates. Botones del mando dentro de un texto: `"PULSA {x} PARA JUGAR"` (`{x}` `{o}` `{a}` triángulo, `{b}` cuadrado).
+**Letra.** `"letra": "maquina"` en el guion o en un texto le pone remates; `"limpia"` es una letra lisa, sin píxeles (la del modo PS2). Botones del mando dentro de un texto: `"PULSA {x} PARA JUGAR"` (`{x}` `{o}` `{a}` triángulo, `{b}` cuadrado).
 
-**Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, como en los juegos de PS1 y PS2, para planos cercanos. Peinados propios: `raya` (raya al lado), `atras` (peinado hacia atrás), `tupe` (copete alto y lados cortos), `flequillo` (partido al medio, cae a los lados de la frente) y `coronilla` (calvo arriba y pelo a los lados; con `"edad": "mayor"` y `"bigote": true` es un señor mayor), además de `corto`, `rapado` y `calvo`. Ropa: `chaqueta` (abierta, con solapas y bolsillos; `color2` es la camiseta de abajo), `cuero` (chaqueta de cuero con brillo y cremallera), `camisa` y `uniforme` (bolsillos con tapa y botones), `tactico` (traje acolchado con correas y cinturón), `chaleco` (sobre camisa: `color` la camisa, `color2` el chaleco y `"letras": "POLICIA"` en el pecho y la espalda); con `pantalon` azul salen vaqueros con costuras. Accesorios: `"cinta": "#262a30"` (cinta en la frente con dos puntas atrás), `"guantes": true` o un color, `"insignia": true`, un color o hasta tres colores (`["#2a52b8", "#f0f0f0", "#c83c32"]`, parche de bandera en la manga). Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`; `apunta` con `"tiene": "pistola"` sujeta el arma con las dos manos. No imites a una persona real ni a un personaje conocido, ni pongas marcas en la ropa.
+**Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, como en los juegos de PS1 y PS2, para planos cercanos. En el modo PS2 es la de todas las personas que no digan otro `estilo`. Peinados propios: `raya` (raya al lado), `atras` (peinado hacia atrás), `tupe` (copete alto y lados cortos), `flequillo` (partido al medio, cae a los lados de la frente) y `coronilla` (calvo arriba y pelo a los lados; con `"edad": "mayor"` y `"bigote": true` es un señor mayor), además de `corto`, `rapado` y `calvo`. Ropa: `chaqueta` (abierta, con solapas y bolsillos; `color2` es la camiseta de abajo), `cuero` (chaqueta de cuero con brillo y cremallera), `camisa` y `uniforme` (bolsillos con tapa y botones), `tactico` (traje acolchado con correas y cinturón), `chaleco` (sobre camisa: `color` la camisa, `color2` el chaleco y `"letras": "POLICIA"` en el pecho y la espalda); con `pantalon` azul salen vaqueros con costuras. Accesorios: `"cinta": "#262a30"` (cinta en la frente con dos puntas atrás), `"guantes": true` o un color, `"insignia": true`, un color o hasta tres colores (`["#2a52b8", "#f0f0f0", "#c83c32"]`, parche de bandera en la manga). Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`; `apunta` con `"tiene": "pistola"` sujeta el arma con las dos manos. No imites a una persona real ni a un personaje conocido, ni pongas marcas en la ropa.
 
 **Personas, no furros.** Los personajes son personas. No hagas animales con cuerpo de persona salvo que lo pidan de forma explícita; un animal de verdad va como animal (ver **Actores**).
 

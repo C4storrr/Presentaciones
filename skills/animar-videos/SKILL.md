@@ -1,11 +1,11 @@
 ---
 name: animar-videos
-description: Crea animaciones y videos terminados (MP4 o página que lo descarga) para TikTok, Reels, Shorts y YouTube con motores incluidos, en 3D por defecto - personajes de bloques, maqueta isométrica y 3D retro tipo PS1; también recortes de papel y pizarra si se piden. Úsalo siempre que alguien pida una animación, un video corto, un video explicativo, una historia o un chiste animado, un guion animado, recrear o imitar la escena de un video, poner voz o subtítulos a una animación, o corregir un guion JSON de estos motores, aunque no nombre el motor ni el formato («hazme un video sobre…», «anima esto», «quiero un tiktok de…»). No es para editar video grabado, hacer diapositivas ni animar la interfaz de una web.
+description: Crea animaciones y videos terminados (MP4, o una página que lo descarga) para TikTok, Reels, Shorts y YouTube con motores incluidos, en 3D por defecto - personajes de bloques, maqueta isométrica y 3D retro tipo PS1 o PS2; también recortes de papel y pizarra si se piden. Planea el gancho y los golpes, mide el ritmo, revisa los cuadros y deja el texto listo para la voz. Úsalo siempre que alguien pida una animación, un video corto o vertical, un reel, un short, un video explicativo, un cuento, una historia, una leyenda o un chiste animado, un video con datos o noticias, un guion animado, recrear o imitar la escena de un video, poner voz o subtítulos a una animación, o corregir un guion JSON de estos motores, aunque no nombre el motor ni el formato («hazme un video sobre…», «anima esto», «quiero un tiktok de…», «make a short about…»). No es para editar video grabado, generar video con modelos de imagen, hacer diapositivas ni animar la interfaz de una web.
 ---
 
 # Animar videos
 
-Escribes un **guion JSON**; el motor dibuja, sincroniza, pone sonido y saca el video. No dibujes a mano en HTML, canvas ni Python: sale peor y no se puede corregir. Lo que decide la calidad es que **mires los cuadros**: la revisión automática no sabe si alguien tapa a otro.
+Escribes un **guion JSON**; el motor dibuja, sincroniza, pone sonido y saca el video. No dibujes a mano en HTML, canvas ni Python: sale peor y no se puede corregir. La calidad depende de dos cosas: **la historia planeada antes** y **que mires los cuadros**. La revisión automática mide el ritmo, pero no sabe si alguien tapa a otro.
 
 Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay tema. Por defecto: vertical, 30 a 45 segundos, en el idioma de quien pide, sin voz grabada.
 
@@ -15,7 +15,7 @@ Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay te
 |---|---|
 | Lo normal: historias, explicaciones con personajes, humor, deportes, baile | `bloques` |
 | Lugares, ciudades, noticias con datos, procesos, «cómo funciona…», vista isométrica | `maqueta` |
-| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 (personas realistas como en los juegos de PS1 y PS2, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
+| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 o, con `"consola": "ps2"`, PS2 (más realista; personas realistas como en los juegos de esas consolas, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
 | **Solo si piden** recortes de papel o estilo stop motion | `taller` |
 | **Solo si piden** pizarra o dibujos con tiza | `pizarra` |
 
@@ -28,33 +28,45 @@ python3 scripts/animar.py guia bloques                    # lo esencial, con un 
 python3 scripts/animar.py guia bloques objetos efectos    # solo las secciones que vayas a usar
 ```
 
-Con eso basta casi siempre. Las claves cambian de un motor a otro (`dura`/`dur`, `mundo`/`fondo`), así que no escribas de memoria. No abras la guía entera ni los ejemplos (`assets/ejemplos/`, o `<motor>/ejemplo.js` en el repositorio): algunos son muy largos y solo valen la pena si algo no te sale. `references/direccion.md`, para recrear la escena de un video o si los cuadros no convencen y no sabes por qué.
+Con eso basta casi siempre. Las claves cambian de un motor a otro (`dura`/`dur`, `mundo`/`fondo`), así que no escribas de memoria. No abras la guía entera ni los ejemplos (`assets/ejemplos/`, o `<motor>/ejemplo.js` en el repositorio): algunos son muy largos y solo valen la pena si algo no te sale. `references/direccion.md`, para recrear la escena de un video, para el ritmo de cada parte o si los cuadros no convencen y no sabes por qué.
 
-## 3. Escribir
+## 3. Planear
 
-Decide en pocas líneas el gancho, qué cambia en cada escena y el final. Escribe `guion.json` en una carpeta nueva, sin copiarlo en el chat.
+Cambiar una frase cuesta poco; rehacer escenas, mucho. Antes del JSON, decide:
 
-- Los dos primeros segundos ya muestran algo raro, una pregunta o un problema; sin saludos.
-- Una idea por escena, unas 2,5 palabras por segundo, algo nuevo cada 2 o 3 segundos, planos de distinto tamaño.
-- Cada `dice`, una frase completa: la voz hace pausa al cambiar de escena.
-- Ata los tiempos a la voz (`"@palabra"`, `id.fin`…): si la voz cambia, todo sigue en su sitio.
-- En vertical cabe poco a lo ancho: junta a la gente. Textos arriba, subtítulos abajo, caras libres.
+1. **La idea en una frase** que quien lo vea pueda repetir. Si no cabe en una, sobra algo: otra idea es otro video.
+2. **El gancho** del primer segundo, de un solo tipo: una pregunta que queda abierta («¿por qué nadie…?»), una promesa («tres trucos para…»), una imagen que no cuadra o una negación («deja de…»). Abre una duda que solo el final responde: no la contestes antes.
+3. **Los golpes**: una línea por escena con el segundo, qué se ve, qué se dice y qué cambia. El problema va rápido, la explicación pausada y el final respira.
+4. **El final** responde al gancho. Si el último cuadro se parece al primero, el video se ve en bucle.
+
+Escribe ese plan en tu respuesta solo si el pedido es vago o dura más de 45 segundos, y sigue sin esperar salvo que pidan aprobarlo antes.
+
+## 4. Escribir
+
+Escribe `guion.json` en una carpeta nueva, sin copiarlo en el chat.
+
+- **El cuadro 1 es la miniatura**: ya muestra lo más llamativo y el gancho escrito, porque casi todos empiezan a verlo sin sonido. Sin saludos, título quieto ni fundido desde negro.
+- Una idea por escena; unas 2,5 palabras por segundo (hasta 3 en historias rápidas). Algo cambia cada 2 a 4 segundos (plano, gesto, objeto o texto) y a intervalos desiguales: un compás fijo aburre.
+- **Dos capas**: `dice` es lo que se oye, en frases completas y escrito como se pronuncia (la voz hace pausa al cambiar de escena). Los carteles muestran solo la cifra, el nombre o la palabra clave, nunca la frase repetida.
+- **La voz manda el reloj**: ata los tiempos a ella (`"@palabra"`, `id.fin`…) y todo sigue en su sitio si cambia. El golpe fuerte va en la pausa justo antes de la frase que lo nombra; debajo de la voz se pierde.
+- **En vertical** cabe poco a lo ancho: junta a la gente. Caras y textos fuera del 6 % de arriba, del 17 % de abajo y del 11 % de la derecha, donde la aplicación pone sus botones. Textos en el tercio alto, subtítulos abajo, caras libres.
 - Datos: solo los que te dieron o comprobaste, con la fuente en pantalla.
 
-## 4. Revisar y mirar
+## 5. Revisar y mirar
 
 ```bash
 python3 scripts/animar.py revisar bloques carpeta/guion.json
 ```
 
-1. Abre las hojas de contacto que indica. ¿Se entiende sin sonido? ¿Nadie tapa a quien habla, ni los subtítulos una boca o una cifra? ¿Algo sale cortado, vacío o repetido? ¿El primer cuadro sirve de miniatura?
-2. Apunta **todos** los fallos y corrígelos juntos con cambios puntuales; no reescribas el archivo entero.
-3. Revisa otra vez: la hoja trae solo las escenas que cambiaron (`--todo` las muestra todas). Dos o tres vueltas es lo normal; para cuando no quede ningún fallo que se note.
-4. Solo si un cuadro se ve dudoso en pequeño: `ver bloques carpeta/guion.json --tiempos 3.2,7.5`.
+1. Lee la línea **RITMO** y sus avisos: cuándo se oye la primera palabra, escenas largas o todas iguales, demasiadas palabras por segundo.
+2. Abre las hojas de contacto que indica. ¿Se entiende sin sonido? ¿Nadie tapa a quien habla, ni los subtítulos una boca o una cifra? ¿Algo sale cortado, vacío o repetido? ¿El primer cuadro sirve de miniatura?
+3. Apunta **todos** los fallos y corrígelos juntos con cambios puntuales; no reescribas el archivo entero.
+4. Revisa otra vez: la hoja trae solo las escenas que cambiaron (`--todo` las muestra todas). Dos o tres vueltas es lo normal; para cuando no quede ningún fallo que se note.
+5. Solo si un cuadro se ve dudoso en pequeño: `ver bloques carpeta/guion.json --tiempos 3.2,7.5`.
 
 Si no puedes abrir imágenes, dilo al entregar.
 
-## 5. Entregar
+## 6. Entregar
 
 ```bash
 python3 scripts/animar.py mp4  bloques carpeta/guion.json    # el video
@@ -65,7 +77,7 @@ Hazlo una sola vez, al final. Sin tarjeta gráfica tarda varios minutos: en segu
 
 **Voz:** se genera **un solo audio** con ese texto, sin cambiar palabras, en cualquier IA de voz, y se carga con «Añadir voz» o te lo devuelven: `--voz voz.mp3` (y `--musica tema.mp3`) en cualquier orden. Con voz los tiempos cambian: revisa otra vez.
 
-Mensaje final breve: qué cuenta, qué decidiste y qué no comprobaste (el sonido no lo oyes).
+Mensaje final breve y con datos, no «se ve bien»: qué cuenta, cuánto dura y cuántas escenas tiene, qué decidiste, qué arregló la revisión, el plano más flojo y qué no comprobaste (el sonido no lo oyes). Si apareció un fallo que no está en «Errores que ya pasaron» de `references/direccion.md`, propón la línea que lo añadiría.
 
 ## Si algo falla
 
