@@ -6,6 +6,7 @@
   const BASE = { brillo: 1, contraste: 1, saturacion: 1, sombras: null, luces: null, resplandor: 0.3, umbral: 0.7, aberracion: 0, vineta: 0, grano: 0, suave: 0, cinta: 0, desenfoque: 0, enfoque: null, mirilla: 0, tubo: 0, oleo: 0 };
   const ACABADOS = {
     limpio: { resplandor: 0.25, vineta: 0.15 },
+    ps2: { resplandor: 0.32, umbral: 0.72, contraste: 1.05, saturacion: 1.06, vineta: 0.2, grano: 0.03 },
     nostalgia: { resplandor: 0.5, contraste: 1.1, saturacion: 1.15, sombras: '#150c30', luces: '#fff0fa', vineta: 0.45, grano: 0.22, aberracion: 0.3 },
     tienda: { resplandor: 0.45, contraste: 1.14, saturacion: 1.28, sombras: '#040a24', luces: '#fff6e0', vineta: 0.3, grano: 0.12, aberracion: 0.15 },
     callejon: { resplandor: 0.35, contraste: 1.14, saturacion: 0.74, sombras: '#0a0f0a', luces: '#f8ffdc', vineta: 0.5, grano: 0.45, aberracion: 0.5 },

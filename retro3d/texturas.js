@@ -176,6 +176,23 @@
 
   // ── Malla: pos3 normal3 color3 uv2 capa modo. Los cuadros grandes se parten, como se hacía para que la luz y la textura aguantaran ──
   const CAMPOS = 13, MODO = { normal: 0, luz: 1, cara: 2, corre: 3, dentro: 4, cae: 5, viento: 6 };   // luz: no recibe sombra. corre: agua. dentro: solo se ve por su lado bueno
+  // ── Más polígonos (modo PS2): cada anillo con k veces más puntos, por una curva que pasa por los suyos, y anillos intermedios donde el tubo se dobla ──
+  const curva = (a, b, c, d, t) => { const t2 = t * t, t3 = t2 * t; return [0, 1, 2].map((i) => 0.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t2 + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t3)); };
+  function afina(R, k) {   // → { R, jm: anillo original de cada anillo nuevo, ka: veces que se multiplicó cada anillo }
+    const n = R[0].length; if (R.some((r) => r.length !== n)) return { R, jm: R.map((_, j) => j), ka: 1 }; const ka = n >= 5 ? k : 1;   // con 4 puntos o menos es una caja: se queda con sus esquinas
+    const A = ka < 2 ? R : R.map((r) => { const o = []; for (let i = 0; i < n; i++) { const a = r[(i - 1 + n) % n], b = r[i], c = r[(i + 1) % n], d = r[(i + 2) % n]; o.push(b); for (let s = 1; s < ka; s++) o.push(curva(a, b, c, d, s / ka)); } return o; });
+    const cen = A.map((r) => r.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map((v) => v / r.length)), di = (a, b) => hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), S = [A[0]], jm = [0];
+    for (let j = 0; j + 1 < A.length; j++) {
+      const L = di(cen[j], cen[j + 1]);
+      if (L > 1e-3) {   // un escalón (anillos casi en el mismo sitio) hace de borde: ahí no se curva
+        const pa = j > 0 && di(cen[j - 1], cen[j]) > 0.3 * L ? A[j - 1] : null, pd = j + 2 < A.length && di(cen[j + 1], cen[j + 2]) > 0.3 * L ? A[j + 2] : null;
+        for (let s = 1; s < k; s++) { S.push(A[j].map((b, i) => { const c = A[j + 1][i], a = pa ? pa[i] : [2 * b[0] - c[0], 2 * b[1] - c[1], 2 * b[2] - c[2]], d = pd ? pd[i] : [2 * c[0] - b[0], 2 * c[1] - b[1], 2 * c[2] - b[2]]; return curva(a, b, c, d, s / k); })); jm.push(j); }
+      }
+      S.push(A[j + 1]); jm.push(j + 1);
+    }
+    return { R: S, jm, ka };
+  }
+
   class Malla {
     constructor(atlas) { this.atlas = atlas; this.v = []; this.t = []; this.s = []; this.luces = []; this.M = null; this.alto = 0; this.focos = []; this.vapores = []; this.vivas = []; }   // v: opaco, t: translúcido, s: suma luz
     en(M, f) { const a = this.M; this.M = a ? por(a, M) : M; f(this); this.M = a; return this; }
@@ -198,6 +215,7 @@
     cubo(cx, cy, z, w, d, h, o) { return this.caja(cx - w / 2, cy - d / 2, z, w, d, h, o); }
     // anillos [[x, y, z]…] del mismo largo unidos en un tubo; la luz es suave alrededor
     tubo(R, o = {}) {
+      const fi = (window.Retro && window.Retro.FINO) || 1; if (fi > 1 && !o.plano && R.length > 1 && R[0].length > 2) { const F = afina(R, fi), ka = F.ka, s0 = o.solo; R = F.R; if (s0) o = { ...o, solo: (i, j) => s0(floor(i / ka), F.jm[j]) }; }
       const m = this.mat(o), D = this.donde(o), n = R[0].length, per = o.per || hypot(...resta(R[0][0], R[0][1])) * n, rep = o.vuelta ? 1 : max(1, round(per / m.e)) * m.f, c2 = o.c2 ? rgb(o.c2) : null; let alt = 0; const A = [0]; for (let j = 1; j < R.length; j++) A.push(alt += hypot(...resta(R[j][0], R[j - 1][0])));
       const cen = R.map((r) => r.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n, s[2] + p[2] / n], [0, 0, 0])), nor = (j, i) => { const p = R[j][i], u = uno(resta(p, cen[j])); if (o.plano) return u; const a = R[min(R.length - 1, j + 1)][i], b = R[max(0, j - 1)][i], ea = hypot(...resta(a, cen[min(R.length - 1, j + 1)])), eb = hypot(...resta(b, cen[max(0, j - 1)])), dz = hypot(...resta(cen[min(R.length - 1, j + 1)], cen[max(0, j - 1)])) || 1e-3, ej = uno(resta(cen[min(R.length - 1, j + 1)], cen[max(0, j - 1)])), k = (eb - ea) / dz; return uno([u[0] + ej[0] * k, u[1] + ej[1] * k, u[2] + ej[2] * k]); };
       for (let j = 0; j + 1 < R.length; j++) for (let i = 0; i < n; i++) { if (o.solo && !o.solo(i, j)) continue; const i1 = (i + 1) % n, f = (J, I, i0) => { const u = o.uvf ? o.uvf(R[J][I], i0 / n, A[J] / (alt || 1), J) : [i0 / n * rep, A[J] / m.e * m.f], c = c2 ? m.c.map((q, k) => lerp(q, c2[k], A[J] / (alt || 1))) : m.c; return [R[J][I], nor(J, I), c, u]; }, a = f(j, i, i), b = f(j, i1, i + 1), c = f(j + 1, i1, i + 1), e = f(j + 1, i, i); for (const v of [a, b, c, a, c, e]) this.vert(D, v[0], v[1], v[2], v[3][0], v[3][1], m.capa, m.modo); }

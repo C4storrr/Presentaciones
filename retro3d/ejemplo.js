@@ -1886,5 +1886,388 @@ window.GUION_EJEMPLOS = [
         "textos": [{"estilo": "redes", "texto": "No se sabe otra.", "desde": 0.2}]
       }
     ]
+  },
+  {
+    "titulo": "La hora dorada",
+    "formato": "9:16",
+    "consola": "ps2",
+    "musica": {
+      "tema": "pueblo",
+      "vol": 0.45
+    },
+    "reparto": {
+      "ramon": {
+        "nombre": "Don Ramón",
+        "edad": "mayor",
+        "pelo": "coronilla",
+        "colorPelo": "#dcd6cc",
+        "bigote": true,
+        "piel": "#c99a78",
+        "ojos": "#4a3a2c",
+        "ropa": "chaleco",
+        "color": "#e8e2d4",
+        "color2": "#5a4a3a",
+        "pantalon": "#3a3630",
+        "botas": "#1c1410"
+      },
+      "ana": {
+        "nombre": "Ana",
+        "silueta": "curva",
+        "pelo": "largo",
+        "colorPelo": "#2e1c14",
+        "piel": "#d8a67e",
+        "ojos": "#3a2a20",
+        "ropa": "chaqueta",
+        "color": "#8a3a30",
+        "color2": "#ece6da",
+        "pantalon": "#2c3448",
+        "botas": "#2a1e18"
+      }
+    },
+    "mundos": {
+      "plaza": {
+        "suelo": "concreto",
+        "hora": "tarde",
+        "niebla": 45,
+        "piezas": [
+          {
+            "pieza": "casa",
+            "x": -7,
+            "y": -7,
+            "color": "#d8b890"
+          },
+          {
+            "pieza": "casa",
+            "x": 1.5,
+            "y": -7.5,
+            "color": "#c8b4a0"
+          },
+          {
+            "pieza": "casa",
+            "x": 10,
+            "y": -7,
+            "color": "#e0c8a8"
+          },
+          {
+            "pieza": "arbol_frondoso",
+            "x": -3.6,
+            "y": -2.4,
+            "alto": 5.2,
+            "semilla": 3
+          },
+          {
+            "pieza": "arbol_frondoso",
+            "x": 5.2,
+            "y": -3.2,
+            "alto": 4.6,
+            "semilla": 8
+          },
+          {
+            "pieza": "farola",
+            "x": -1.5,
+            "y": -0.5
+          },
+          {
+            "pieza": "banco",
+            "x": -2.2,
+            "y": -0.6
+          },
+          {
+            "pieza": "buzon",
+            "x": 2.6,
+            "y": -1.2
+          }
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 3.6,
+        "mundo": "plaza",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "espera"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            1.2,
+            8.5,
+            2.6
+          ],
+          "mira": [
+            0,
+            0,
+            1.3
+          ],
+          "lente": 2.4,
+          "a": {
+            "ojo": [
+              0.8,
+              6,
+              2.1
+            ],
+            "mira": [
+              0,
+              0,
+              1.3
+            ]
+          }
+        },
+        "textos": [
+          {
+            "estilo": "lugar",
+            "texto": "Plaza Mayor",
+            "sub": "6:02 p. m.",
+            "desde": 0.3,
+            "hasta": 3.3
+          }
+        ],
+        "clima": "hojas"
+      },
+      {
+        "dur": 3,
+        "mundo": "plaza",
+        "corte": "seco",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "espera"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            0.55,
+            1.25,
+            1.64
+          ],
+          "mira": [
+            0,
+            0,
+            1.58
+          ],
+          "lente": 2.4,
+          "a": {
+            "ojo": [
+              0.42,
+              0.9,
+              1.65
+            ],
+            "mira": [
+              0,
+              0,
+              1.6
+            ]
+          }
+        },
+        "textos": [
+          {
+            "estilo": "redes",
+            "texto": "Don Ramón espera aquí cada tarde",
+            "desde": 0.2
+          }
+        ],
+        "clima": "hojas"
+      },
+      {
+        "dur": 3.6,
+        "mundo": "plaza",
+        "corte": "seco",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "espera"
+          },
+          {
+            "id": "ana",
+            "ruta": [
+              [
+                4,
+                1.6
+              ],
+              [
+                0.95,
+                0.55
+              ]
+            ],
+            "vel": 1.25,
+            "mira": "ramon"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            0.6,
+            4.8,
+            1.6
+          ],
+          "mira": [
+            0.6,
+            0.2,
+            1.2
+          ],
+          "lente": 2.4
+        },
+        "textos": [
+          {
+            "estilo": "redes",
+            "texto": "Hoy alguien se acercó",
+            "desde": 0.3
+          }
+        ],
+        "clima": "hojas"
+      },
+      {
+        "dur": 2.6,
+        "mundo": "plaza",
+        "corte": "seco",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "espera",
+            "mira": "ana"
+          },
+          {
+            "id": "ana",
+            "x": 0.95,
+            "y": 0.55,
+            "accion": "habla",
+            "cara": "feliz",
+            "mira": "ramon"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            0.15,
+            0.72,
+            1.6
+          ],
+          "mira": [
+            0.95,
+            0.55,
+            1.54
+          ],
+          "lente": 2.4
+        },
+        "textos": [
+          {
+            "estilo": "redes",
+            "texto": "¿A quién espera?",
+            "desde": 0.2
+          }
+        ],
+        "clima": "hojas"
+      },
+      {
+        "dur": 3,
+        "mundo": "plaza",
+        "corte": "seco",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "rie",
+            "cara": "feliz",
+            "mira": "ana"
+          },
+          {
+            "id": "ana",
+            "x": 0.95,
+            "y": 0.55,
+            "accion": "quieto",
+            "mira": "ramon"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            0.75,
+            1.15,
+            1.64
+          ],
+          "mira": [
+            0,
+            0,
+            1.6
+          ],
+          "lente": 2.4
+        },
+        "textos": [
+          {
+            "estilo": "redes",
+            "texto": "A que se ponga el sol.",
+            "desde": 0.2
+          }
+        ],
+        "clima": "hojas"
+      },
+      {
+        "dur": 3.8,
+        "mundo": "plaza",
+        "corte": "seco",
+        "actores": [
+          {
+            "id": "ramon",
+            "x": 0,
+            "y": 0,
+            "giro": 90,
+            "accion": "quieto"
+          },
+          {
+            "id": "ana",
+            "x": 0.85,
+            "y": 0.1,
+            "giro": 90,
+            "accion": "quieto"
+          }
+        ],
+        "camara": {
+          "ojo": [
+            0.4,
+            5,
+            1.6
+          ],
+          "mira": [
+            0.4,
+            0,
+            1.3
+          ],
+          "lente": 2.4,
+          "a": {
+            "ojo": [
+              0.4,
+              7.5,
+              3.4
+            ],
+            "mira": [
+              0.4,
+              0,
+              1.6
+            ]
+          }
+        },
+        "textos": [
+          {
+            "estilo": "redes",
+            "texto": "Hay citas que nunca fallan.",
+            "desde": 0.4
+          }
+        ],
+        "clima": "hojas"
+      }
+    ]
   }
 ];

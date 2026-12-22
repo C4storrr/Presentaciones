@@ -3,7 +3,7 @@
 
   python3 animar.py motores                                  qué motores y ejemplos hay
   python3 animar.py guia    MOTOR [sección …]                lo esencial para escribir el guion, o solo esas secciones
-  python3 animar.py revisar MOTOR guion.json                 revisión automática + hojas de contacto (JPG) + texto para la voz
+  python3 animar.py revisar MOTOR guion.json                 revisión automática + ritmo + hojas de contacto (JPG) + texto para la voz
   python3 animar.py ver     MOTOR guion.json --tiempos 1.5,4 esos segundos, en grande
   python3 animar.py html    MOTOR guion.json                 página única con el video dentro: se abre con doble clic
   python3 animar.py mp4     MOTOR guion.json                 el video terminado
@@ -182,7 +182,9 @@ TRABAJO = r'''<script>(async () => {
       const col = O.que === 'ver' ? (alto ? 3 : 2) : alto ? 6 : 3, cw = O.que === 'ver' ? (alto ? 480 : 760) : alto ? 250 : 500, ch = Math.round(cw * C.fmt.H / C.fmt.W), fil = Math.max(1, Math.floor(1500 / (ch + 20))), n = col * fil; let h = 0;
       for (let a = 0; a < L.length; a += n) { const P = L.slice(a, a + n), c = document.createElement('canvas'); c.width = Math.min(col, P.length) * cw; c.height = Math.ceil(P.length / col) * (ch + 20); const g = c.getContext('2d'); g.fillStyle = '#15151c'; g.fillRect(0, 0, c.width, c.height); g.font = '13px sans-serif'; P.forEach(([m, r], i) => { const x = i % col * cw, y = Math.floor(i / col) * (ch + 20); g.drawImage(m, x + 2, y + 18, cw - 4, ch); g.fillStyle = '#f2c765'; g.fillText(r, x + 5, y + 14, cw - 10); }); await manda((O.que === 'ver' ? 'ver-' : 'hoja-') + ++h + '.jpg', await jpg(c)); }
       let voz = ''; if (O.que === 'revisar' && !$('b-texto').disabled) { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s) => { voz = s; } }, configurable: true }); await $('b-texto').onclick(); if (!voz) { voz = $('texto-voz').value; const r = document.querySelector('[name=modo][value=nombres]'); if (r && !$('modos').hidden) { r.checked = true; r.onchange(); voz = $('texto-voz').value; } } }
-      await manda('fin', JSON.stringify({ ...base, ojo, voz, cuadros: L.length })); return;
+      let ritmo = null; try { ritmo = { esc: (C.escenas || []).map((e) => [+e.ini || 0, +e.dur || 0, Array.isArray(e.planos) ? e.planos.length : 0]), sub: (C.subs || []).map((s) => +s.a).filter((x) => x >= 0).sort((a, b) => a - b).slice(0, 1) };
+        const e0 = (C.escenas || [])[0], p0 = e0 && Array.isArray(e0.pal) && e0.pal[0] ? +e0.pal[0].a : NaN; if (!ritmo.sub.length && p0 >= 0) ritmo.sub = [p0 < (+e0.ini || 0) ? p0 + (+e0.ini || 0) : p0]; } catch (e) {}  // sin subtítulos: la primera palabra de la escena 1
+      await manda('fin', JSON.stringify({ ...base, ojo, voz, ritmo, cuadros: L.length })); return;
     }
     // mp4: primero con el codificador del navegador; si no lo trae, cuadro por cuadro para ffmpeg
     if (base.avisos.some((a) => a.tipo === 'grave')) throw new Error('hay avisos graves: corrígelos antes de exportar.');
@@ -287,6 +289,26 @@ def informe(R):
     return malos
 
 
+def ritmo(R):
+    """Lo que las plataformas premian y el motor no mide: gancho, cortes desiguales y voz que se puede seguir."""
+    r, dur = R.get('ritmo') or {}, R.get('dur') or 0
+    E = [(i + 1, d, p) for i, (_, d, p) in enumerate(r.get('esc') or []) if d > 0]
+    if not E or dur <= 0: return
+    D = [d for _, d, _ in E]; media = sum(D) / len(D)
+    texto = re.sub(r'(?m)^[^\S\n]*[^\s:]{1,20}(?: [^\s:]{1,20})?:[^\S\n]+', '', R.get('voz') or '')  # sin «Nombre:» al inicio de línea
+    pal = len(re.findall(r'\w+', texto)); sub = r.get('sub') or []
+    partes = [f'{dur:.1f} s', f'{len(E)} escenas de {min(D):.1f} a {max(D):.1f} s']
+    if sub: partes.append(f'primera palabra a los {sub[0]:.1f} s')
+    if pal: partes.append(f'{pal / dur:.1f} palabras/s')
+    print('RITMO: ' + ' · '.join(partes))
+    if sub and sub[0] > 1.5: print(f'  [ritmo] la primera palabra se oye a los {sub[0]:.1f} s: el gancho tiene que oírse y leerse en el primer segundo')
+    tope = 8 if R.get('H', 0) > R.get('W', 0) else 12
+    largas = [f'{i} ({d:.1f} s)' for i, d, p in E if d > tope and p < 2]
+    if largas: print(f'  [ritmo] escenas de más de {tope} s: {", ".join(largas[:6])}. Comprueba en la hoja que algo cambie cada 2 a 4 s, o pártelas')
+    if len(D) >= 6 and (sum((d - media) ** 2 for d in D) / len(D)) ** 0.5 < 0.12 * media: print(f'  [ritmo] todas las escenas duran casi lo mismo (unos {media:.1f} s): alterna cortas y largas')
+    if pal / dur > 3.3: print(f'  [ritmo] {pal / dur:.1f} palabras por segundo: cuesta seguir los subtítulos; quita palabras o alarga las escenas')
+
+
 def main():
     A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     A.add_argument('orden', choices=['motores', 'guia', 'revisar', 'ver', 'html', 'mp4']); A.add_argument('motor', nargs='?', choices=list(MOTORES)); A.add_argument('guion', nargs='*')
@@ -325,6 +347,7 @@ def main():
         if a.orden == 'revisar' and not R.get('error'): memo.write_text(json.dumps(H), 'utf-8')
         if a.orden != 'ver' or R.get('error'): malos = informe(R)
         if R.get('error'): salir('ERROR: ' + R['error'], 2)
+        if a.orden == 'revisar': ritmo(R)
         if a.orden == 'mp4':
             f = sal / f'{nombre}.mp4'; shutil.copyfile(d / 'video.mp4', f); print(f'{f}  ({f.stat().st_size / 1e6:.1f} MB, {R["dur"]:.1f} s, hecho con {R["modo"]})'); return
     F = sorted(sal.glob('hoja-*.jpg' if a.orden == 'revisar' else 'ver-*.jpg'), key=lambda f: int(f.stem.split('-')[1]))
