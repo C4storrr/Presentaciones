@@ -165,6 +165,8 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 
 **Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, para planos cercanos. Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`. No imites a una persona real.
 
+**Gato realista.** `"raza": "gato", "estilo": "realista"`: cabeza de gato con pelo, orejas rosadas por dentro, ojos de pupila vertical, nariz rosada, boca en «w» y bigotes; parpadea y abre la boca al hablar. Con `"ropa": "sin_camisa"` el cuerpo también es de pelo. Lleva rayas de atigrado salvo con `"pelaje": "liso"`; `"pelaje": "manchas"` le deja el hocico blanco. Un cajero: `"ropa": "uniforme", "collar": "#e8c030"`.
+
 **Esqueleto detallado.** `"raza": "esqueleto", "estilo": "realista"`: cráneo con cuencas, costillas y mandíbula que se mueve al hablar.
 
 **Muñeca.** `"estilo": "muneca"`: ojos enormes y cara de dibujo. `maquillaje`: `arlequin` o `gotico` · `"ropa": "arlequin"` · `"sombrero": "cono"` · `"collar": "gorguera"`. Va mejor con `pelo` `melena` o `largo`. Que sea un personaje tuyo, no uno conocido.
@@ -181,11 +183,14 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 | Cocina | `cocina` `gabinete` `alacena` `calentador` `mesa_mantel` `florero` `taburete` · `ventana_sol` (entra el sol y dibuja la ventana en el piso) `cortina_viento` (se mueve sola) |
 | Cuarto de los 2000 | `lampara_lava` `cesta_ropa` `ropa_suelta` `cubo_puzle` `reloj_digital` (`texto`) `celular_tapa` `estuche` `tapete` `maceta` `grabadora` (salta al ritmo) `carrusel_discos` (carátulas que pasan; va con el texto `flechas`) |
 | Lavandería y pasillo | `lavadora` (`"activa": false` la apaga) `maquina_snacks` `ventanal` (`"agua": true` le pone gotas) `aviso` (`letrero` con barras entre renglones, `tinta`, `luz`, `"hacia": "derecha"`) `rejilla_aire` `puerta_vieja` (`numero`) `aviso_neon` |
-| Azotea y estación | `aire_exterior` `ventilador_mesa` `caneca_fuego` `tendedero` `techo_zinc` `baranda` `antena_tv` `combi` `viaducto` `paradero` (`letrero` o `diseno`) · como actores con `ruta`: `vagon` (`"frente": "si"` en el primero) y `bus_noche` |
+| Azotea y estación | `aire_exterior` `ventilador_mesa` `caneca_fuego` `tendedero` `techo_zinc` `baranda` `antena_tv` `combi` `viaducto` `paradero` (`letrero` o `diseno`) `interior_bus` (bus por dentro, de noche: asientos que miran a +x en `x` = −3,9 + 0,85·n y `y` = ±0,75, tubos y luces que pasan por la ventana; `letrero`) · como actores con `ruta`: `vagon` (`"frente": "si"` en el primero) y `bus_noche` |
 | Escenario | `bateria` `aplique` `silla_estudio` `pelotas` (malabares: actor en el mismo punto que quien use la acción `malabares`) `mascara` (`abierto`: cuánto abre la boca, `fuerza`: en qué segundo) |
 | Calle | `minimercado` `torre_anuncio` `cortina_local` (local cerrado, con `letrero`) `poste_luz` `telefono_publico` `basurero` `bolsas_basura` `carrito` `jardinera` `toldo` `semaforo_colgante` `valla_publicitaria` `garaje` `bloque_pisos` `cables` · `figura_neon` con `diseno`: `taza` `copa` `flecha` `corazon` `palmera` `estrella` `luna` |
-| Campo | `abeto` `arbol_frondoso` `pasto_alto` `caida_agua` |
-| De videojuego | `burbuja` (`"dentro": "lata"` mete cualquier pieza a girar en una esfera brillante) `marcador` (cono que flota) |
+| Campo | `abeto` `arbol_frondoso` `pasto_alto` `caida_agua` · `prado` (pasto con margaritas para acostarse en él; `color` los pétalos, `acento` el centro, `n` matas) |
+| Navidad y nieve | `muneco_nieve` (`color` la bufanda, `acento` el sombrero) `pala_nieve` `papa_noel` (inflable que brilla; `"activa": false` lo apaga) `reno_luz` (de alambre con luces; `"diseno": "come"` lo agacha) `guirnalda` (`w` largo, `alza` cuánto cuelga, `colores`, `titila`) `corona_navidad` (`z0` altura) `senal_rombo` (`letrero` en dos renglones, `"CRUCE\|DE RENOS"`; `diseno`: `reno` `nino` `pato` `ninguno`) · como actor con `ruta` alta: `trineo` (`n` renos) · `"nieve": true` en **cualquier** pieza le pone nieve encima · `casa` con `"navidad": true` lleva luces en el alero y corona en la puerta; con `"titila": true` las luces parpadean |
+| Sala de los 70 | `tocadiscos` (el disco gira; `color2` el vinilo) `estante_discos` (cubos de discos y carátulas encima) `equipo_sonido` (agujas que bailan) · `tapete` con `"diseno": "estrella"` |
+| Tienda de barrio | `mostrador` (dulces y caja registradora; se le puede poner algo `sobre`) `estante_tienda` (pared de paquetes con precios; `pisos`, `colores`) |
+| De videojuego | `burbuja` (`"dentro": "lata"` mete cualquier pieza a girar en una esfera brillante) `marcador` (cono que flota; con `"diseno": "orbe"`, esfera de luz) |
 
 Suelos y texturas con mugre: `losas` `concreto` `asfalto_roto` `tablas` `madera_vieja` `parquet_viejo` `moqueta` `damero` `zigzag` `azulejo_sucio` `granito` `alfombra_hotel`; y para paredes (`textura`), también `papel_rayas` `papel_flores` `panel_madera` `yeso` `ladrillo_viejo` `oxido_fino`. En la pieza `cuarto`, el piso se cambia con `"suelo": "damero"` y su color con `acento`.
 
@@ -205,7 +210,7 @@ También puede verse **otra escena del guion** dentro de la tele:
 | `dice` | Un texto (narrador, sale en subtítulos) o `[{ "quien": "mara", "texto": "¡Hola!", "cara": "feliz" }]` (sale en una caja de diálogo). Si quien habla no está en la escena, la caja muestra su retrato |
 | `dur` · `cola` | Segundos, si no hay voz · segundos de más al final |
 | `actores` `camara` `textos` `efectos` `hud` | Ver abajo |
-| `corte` | Cómo **entra** esta escena: `fundido`, `blanco`, `pixel`, `espiral`, `batalla`, `persianas`, `iris`, `tiras` |
+| `corte` | Cómo **entra** esta escena: `fundido`, `disuelve` (se mezcla poco a poco con el final de la anterior), `blanco`, `pixel`, `espiral`, `batalla`, `persianas`, `iris`, `tiras` |
 | `fundido` · `filtro` | `entra`, `sale` o `ambos` · `gris`, `sepia`, `rojo`, `azul`, `verde`, `frio`, `calido`, `negativo` |
 | `dialogo` | Color de las cajas: `azul`, `negro`, `gris`, `verde`, `rojo`, `madera`, `morado` |
 | `musica` `sonidos` | Desde aquí · `[{ "tipo": "susto", "en": "@puerta", "vol": 0.8 }]` |
@@ -220,7 +225,7 @@ También puede verse **otra escena del guion** dentro de la tele:
 
 ## Actores
 
-Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` `gato` `lobo` `caballo` `cerdo` `gallina` `slime` `fantasma` `murcielago` `arana` `dragon` `dron` `rata`) o cualquier pieza del catálogo.
+Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` `gato` `lobo` `caballo` `cerdo` `gallina` `slime` `fantasma` `murcielago` `arana` `dragon` `dron` `rata` `ciervo`) o cualquier pieza del catálogo. A los de cuatro patas, `"pelaje": "atigrado"` o `"manchas"` (con `color` y `color2`, la barriga); el `gato` tiene ojos de color (`ojos`) con pupila vertical.
 
 | Clave | Qué es |
 |---|---|
@@ -233,7 +238,7 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 | `monta` | `id` del caballo o vehículo que lleva |
 | `abre` | Cuándo se abre una `puerta` o un `cofre` |
 
-**Acciones**: `quieto` `espera` `habla` `explica` `yo` `malabares` `redobla` (a la batería, con `baqueta` en las dos manos) `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
+**Acciones**: `quieto` `espera` `habla` `explica` `yo` `malabares` `redobla` (a la batería, con `baqueta` en las dos manos) `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sienta_apoya` (sentado, con la cabeza apoyada en la mano) `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
 
 **Caras**: `normal` `feliz` `triste` `enojo` `susto` `dolor` `dormido` `picaro`. La boca se mueve sola al hablar.
 
@@ -244,7 +249,7 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 | `raza` | `humano` `zombi` `esqueleto` `robot` `duende` `demonio` `maniqui` `conejo` `gato` `oso` `zorro` `perro` `rana` |
 | `ropa` `color` `color2` `pantalon` `botas` | `camiseta` `sudadera` `chaqueta` `traje` `camisa` `rayas` `vestido` `tunica` `armadura` `bata` `tactico` `overol` `abrigo` `uniforme` `ruana` `sin_camisa` |
 | `pelo` `colorPelo` | `corto` `largo` `coleta` `mono` `puas` `afro` `cresta` `melena` `trenzas` `rapado` `calvo` |
-| `sombrero` `colorSombrero` | `gorra` `casco` `sombrero` `capucha` `corona` `gorro` `cuernos` `boina` `mago` `audifonos` `obrero` `cono` |
+| `sombrero` `colorSombrero` | `gorra` `casco` `sombrero` `capucha` `corona` `gorro` `cuernos` `boina` `mago` `audifonos` `obrero` `cono` `yelmo` (yelmo cerrado de caballero; con `"ropa": "armadura"` el metal brilla) |
 | Cuerpo | `silueta`: `recta` o `curva` · `complexion`: `delgada`, `fuerte`, `gorda` · `edad`: `nino` · `talla`: 1.1 · `estilo`: `cabezon` (cabeza grande y cuerpo corto) o `realista` (ver **Ambientes**) |
 | Detalles | `piel` `ojos` `labios` (colores) · `barba` `bigote` `gafas` `cicatriz` `parche` `pestanas` `mochila` `malo` (`true`) · `capa` `bufanda` (color) · `numero` |
 
@@ -296,6 +301,8 @@ Con `"hora": "madrugada"`, pon `bokeh` detrás de las ventanas y alguna de las `
 | `ritmo` | Juego musical: `"notas": [[0.8, "b"], [1.3, "a"]]` (segundo y botón); `texto` sale al acertar |
 | `panel` | Ficha con borde de luz: `opciones` como `"GUION - ANA"` y `"resalta": [[0, 0], [1.5, 1]]` (segundo y renglón) |
 | `flechas` | Flechas a los lados, para elegir |
+| `saltar` | «PULSA {x} PARA SALTAR» quieto abajo, como en las escenas de un juego |
+| `redes` | Leyenda de video corto: letras de color (`color`) con borde blanco grueso, al centro; hasta tres renglones |
 | `etiqueta` | Cartelito sobre alguien: `"en": "mara"` |
 | `carga` `guardar` | Pantallas completas de carga y de partida guardada |
 

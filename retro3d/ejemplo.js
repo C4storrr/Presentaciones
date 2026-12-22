@@ -1561,5 +1561,280 @@ window.GUION_EJEMPLOS = [
         "sonidos": [{"tipo": "cursor", "en": 1.2}, {"tipo": "cursor", "en": 2.7}, {"tipo": "cursor", "en": 4.2}, {"tipo": "cursor", "en": 5.7}]
       }
     ]
+  },
+  {
+    "titulo": "Parada nueve",
+    "formato": "9:16",
+    "consola": {"resolucion": 270, "tele": 0.25},
+    "acabado": {"base": "nostalgia", "saturacion": 0.85, "brillo": 1.3},
+    "letra": "maquina",
+    "musica": {"tema": "noche", "vol": 0.4},
+    "reparto": {
+      "lia": {"nombre": "Lía", "estilo": "realista", "silueta": "curva", "pelo": "largo", "colorPelo": "#e6cf86", "piel": "#efc7a6", "ojos": "#5a7a9c", "ropa": "chaqueta", "color": "#6c7c60", "pantalon": "#3a3448", "botas": "#2c2430"}
+    },
+    "mundos": {
+      "esquina": {
+        "suelo": "asfalto_roto", "color": "#4c4a54", "hora": "atardecer",
+        "calles": [{"eje": "x", "en": 5.6, "ancho": 6, "acera": 2.2}],
+        "piezas": [
+          {"pieza": "minimercado", "x": 4.6, "y": -2.6, "w": 7, "d": 5, "h": 3.6, "letrero": "SIEMPRE ABIERTO"},
+          {"pieza": "paradero", "x": -2.4, "y": 1.1, "letrero": "PARADA 9|NOCTURNO"},
+          {"pieza": "poste_luz", "x": 0.5, "y": 2.3, "giro": 180},
+          {"pieza": "cables", "x": 0, "y": 2.4, "w": 30, "h": 6},
+          {"pieza": "marcador", "x": -0.5, "y": 1.7, "diseno": "orbe", "alto": 1.05, "color": "#46f08c"},
+          {"pieza": "bloque_pisos", "x": -15, "y": -20, "h": 14},
+          {"pieza": "arbol_frondoso", "x": 8, "y": -14, "alto": 6, "color": "#5c6a50"}
+        ]
+      },
+      "bus": {
+        "suelo": "nada", "hora": "noche",
+        "piezas": [{"pieza": "interior_bus", "x": 0, "y": 0, "letrero": "PARADA 9"}]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 4.5, "mundo": "esquina",
+        "camara": {"ojo": [3, 11.5, 2.4], "mira": [0.2, 0.6, 1.5], "lente": 2.6, "a": {"ojo": [2.2, 9.8, 2.2], "mira": [0, 0.8, 1.4]}},
+        "textos": [{"estilo": "lugar", "texto": "Parada 9", "sub": "Ruta nocturna, 9:47 p. m.", "desde": 0.6, "hasta": 3.8}, {"estilo": "saltar", "texto": "PULSA {x} PARA SALTAR"}],
+        "sonidos": [{"tipo": "ciudad", "en": 0}]
+      },
+      {
+        "dur": 3, "mundo": "esquina", "corte": "fundido",
+        "camara": {"ojo": [0.4, 3.6, 1.3], "mira": [-0.5, 1.7, 1.15], "lente": 2.4, "a": {"ojo": [0, 3, 1.22], "mira": [-0.5, 1.7, 1.12]}},
+        "efectos": [{"tipo": "brillo", "en": [-0.5, 1.7, 1.15], "desde": 0.9}],
+        "textos": [{"estilo": "saltar", "texto": "PULSA {x} PARA SALTAR"}]
+      },
+      {
+        "dur": 4, "mundo": "bus", "corte": "fundido",
+        "actores": [{"id": "lia", "x": 1.12, "y": 0.98, "giro": 0, "accion": "sienta_apoya", "asiento": 0.51}],
+        "camara": {"ojo": [4.3, -0.5, 1.7], "mira": [-1, 0.75, 1.0], "lente": 2.4},
+        "textos": [{"estilo": "saltar", "texto": "PULSA {x} PARA SALTAR"}],
+        "sonidos": [{"tipo": "motor", "en": 0}]
+      },
+      {
+        "dur": 4.5, "mundo": "bus", "corte": "seco",
+        "actores": [{"id": "lia", "x": 1.12, "y": 0.98, "giro": 0, "accion": "sienta_apoya", "asiento": 0.51, "cara": "triste"}],
+        "camara": {"ojo": [2.3, -0.1, 1.32], "mira": [1.15, 0.92, 1.12], "lente": 2.8, "a": {"ojo": [2.15, 0, 1.3], "mira": [1.15, 0.92, 1.12]}},
+        "textos": [{"estilo": "saltar", "texto": "PULSA {x} PARA SALTAR"}]
+      }
+    ]
+  },
+  {
+    "titulo": "Domingo de vinilos",
+    "formato": "9:16",
+    "acabado": {"base": "nostalgia", "brillo": 1.2},
+    "musica": {"tema": "noche", "vol": 0.5},
+    "mundos": {
+      "sala": {
+        "suelo": "nada", "hora": "interior",
+        "piezas": [
+          {"pieza": "cuarto", "w": 4.6, "d": 4.2, "h": 2.6, "textura": "panel_madera", "color": "#b07a48", "suelo": "moqueta", "acento": "#6a4a30"},
+          {"pieza": "ventana_noche", "x": 1.25, "y": -2.06, "w": 1.1, "h": 1.2, "z0": 1.05, "diseno": "noche", "color": "#7a5a3c"},
+          {"pieza": "tapete", "x": 0, "y": 0.2, "w": 2.4, "d": 1.7, "diseno": "estrella", "color": "#b02818"},
+          {"pieza": "estante_discos", "id": "e", "x": -1.0, "y": -1.88},
+          {"pieza": "tocadiscos", "sobre": "e", "x": -0.22, "y": 0, "color2": "#f080b0"},
+          {"pieza": "equipo_sonido", "sobre": "e", "x": 0.3, "y": 0},
+          {"pieza": "parlante", "x": -1.95, "y": -1.78, "w": 0.42, "d": 0.36, "h": 0.95},
+          {"pieza": "parlante", "x": 0.02, "y": -1.78, "w": 0.42, "d": 0.36, "h": 0.95},
+          {"pieza": "lampara_lava", "x": 1.95, "y": -1.82},
+          {"pieza": "lata", "x": 0.6, "y": 0.55, "color": "#d82828"}
+        ],
+        "luces": [{"tipo": "foco", "x": 0.6, "y": 1.6, "z": 2.4, "hacia": [-1, -3.5, 1], "angulo": 55, "color": "#ffc890", "fuerza": 2.2, "radio": 9}]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 4, "mundo": "sala",
+        "actores": [{"id": "mostaza", "pieza": "gato", "x": -0.35, "y": 0.15, "giro": -114, "pelaje": "atigrado", "color": "#e0883a", "accion": "sienta"}],
+        "camara": {"ojo": [0.3, 1.4, 0.85], "mira": [-0.75, -1.2, 0.6], "lente": 2.2, "a": {"ojo": [0.2, 1.25, 0.82], "mira": [-0.75, -1.2, 0.6]}},
+        "efectos": [{"tipo": "notas", "en": [-1.2, -1.85, 1.15], "desde": 0.4}],
+        "textos": [{"estilo": "redes", "texto": "Mostaza elige el disco del domingo", "desde": 0.5, "hasta": 3.8}]
+      },
+      {
+        "dur": 3, "mundo": "sala", "corte": "disuelve",
+        "camara": {"ojo": [-1.05, -1.2, 1.5], "mira": [-1.2, -1.95, 1.05], "lente": 2, "a": {"ojo": [-1.1, -1.35, 1.42], "mira": [-1.2, -1.95, 1.05]}},
+        "efectos": [{"tipo": "notas", "en": [-1.2, -1.85, 1.15], "desde": 0}]
+      },
+      {
+        "dur": 3, "mundo": "sala", "corte": "disuelve",
+        "actores": [{"id": "mostaza", "pieza": "gato", "x": -0.35, "y": 0.15, "giro": 70, "pelaje": "atigrado", "color": "#e0883a", "accion": "sienta"}],
+        "camara": {"ojo": [-0.1, 0.95, 0.42], "mira": [-0.3, 0.15, 0.3], "lente": 2.4}
+      },
+      {
+        "dur": 3, "mundo": "sala", "corte": "disuelve",
+        "camara": {"ojo": [1.1, -0.5, 1.2], "mira": [1.85, -2, 1.0], "lente": 2.2}
+      },
+      {
+        "dur": 3.5, "mundo": "sala", "corte": "disuelve",
+        "actores": [{"id": "mostaza", "pieza": "gato", "x": 0.1, "y": 0.2, "giro": 150, "pelaje": "atigrado", "color": "#e0883a", "accion": "duerme"}],
+        "camara": {"ojo": [1.3, 1.6, 1.3], "mira": [-0.2, -0.5, 0.35], "lente": 2.2},
+        "efectos": [{"tipo": "notas", "en": [-1.2, -1.85, 1.15], "desde": 0}],
+        "textos": [{"estilo": "redes", "texto": "Lado B: siesta", "desde": 0.5, "pos": [540, 1640]}]
+      }
+    ]
+  },
+  {
+    "titulo": "Cara de lunes",
+    "formato": "9:16",
+    "musica": {"tema": "pueblo", "vol": 0.45},
+    "reparto": {
+      "bigotes": {"nombre": "Bigotes", "raza": "gato", "estilo": "realista", "ropa": "sin_camisa", "piel": "#a89a88", "ojos": "#d8c040", "pantalon": "#5a4a3c", "botas": "#3a2c24", "complexion": "gorda"}
+    },
+    "mundos": {
+      "loma": {
+        "suelo": "pasto", "hora": "dia", "cielo": ["#efe2c0", "#fff6e2"], "niebla": 45,
+        "piezas": [
+          {"pieza": "prado", "x": 0, "y": 0, "w": 12, "d": 12, "color": "#f8f6ee"},
+          {"pieza": "arbol_frondoso", "x": -7, "y": -12, "alto": 6, "semilla": 2},
+          {"pieza": "arbol_frondoso", "x": 6, "y": -15, "alto": 7, "semilla": 5}
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 3.2, "mundo": "loma",
+        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "quieto", "cara": "triste"}],
+        "camara": {"ojo": [0, 3.1, 1.3], "mira": [0, 0, 1.15], "lente": 2.4, "a": {"ojo": [0, 2.5, 1.4], "mira": [0, 0, 1.15]}},
+        "textos": [{"estilo": "redes", "texto": "Yo el lunes a las 7:00", "desde": 0.2}]
+      },
+      {
+        "dur": 3, "mundo": "loma", "corte": "seco",
+        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "habla", "cara": "triste"}],
+        "camara": {"ojo": [0.05, 0.85, 1.74], "mira": [0, 0, 1.68], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "fingiendo que dormí bien", "desde": 0.2}]
+      },
+      {
+        "dur": 3.6, "mundo": "loma", "corte": "blanco",
+        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "baila", "cara": "feliz"}],
+        "camara": {"ojo": [0.4, 3.4, 1.2], "mira": [0, 0, 1.0], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "Yo el viernes a las 5:00", "desde": 0.2}]
+      }
+    ]
+  },
+  {
+    "titulo": "No hay cambio",
+    "formato": "9:16",
+    "acabado": {"base": "tienda", "brillo": 1.25},
+    "musica": "nada",
+    "reparto": {
+      "felix": {"nombre": "Don Félix", "raza": "gato", "estilo": "realista", "ropa": "uniforme", "color": "#c8282c", "collar": "#e8c030", "piel": "#d89048", "ojos": "#c8d040"}
+    },
+    "mundos": {
+      "tienda": {
+        "suelo": "nada", "hora": "noche",
+        "piezas": [
+          {"pieza": "cuarto", "w": 5, "d": 4.4, "h": 2.8, "textura": "yeso", "color": "#e8e4d8", "suelo": "baldosa", "acento": "#c8c4b8"},
+          {"pieza": "estante_tienda", "x": 0, "y": -2.0},
+          {"pieza": "mostrador", "x": 0, "y": 0.35},
+          {"pieza": "tubo_luz", "x": 0, "y": -0.6, "z0": 2.8}
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 3.4, "mundo": "tienda",
+        "actores": [{"id": "felix", "x": 0, "y": -0.65, "giro": 90, "accion": "quieto"}],
+        "camara": {"ojo": [0.3, 3.4, 1.55], "mira": [0, -0.6, 1.25], "lente": 2.4, "a": {"ojo": [0.2, 3, 1.55]}},
+        "textos": [{"estilo": "redes", "texto": "—Buenas, ¿me cobra esto?", "desde": 0.3}],
+        "sonidos": [{"tipo": "cursor", "en": 0.4}]
+      },
+      {
+        "dur": 3, "mundo": "tienda", "corte": "seco",
+        "actores": [{"id": "felix", "x": 0, "y": -0.65, "giro": 90, "accion": "habla"}],
+        "camara": {"ojo": [0.08, 0.55, 1.66], "mira": [0, -0.65, 1.6], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "No hay cambio.", "desde": 0.2}]
+      },
+      {
+        "dur": 3, "mundo": "tienda", "corte": "seco",
+        "actores": [{"id": "felix", "x": 0, "y": -0.65, "giro": 90, "accion": "habla", "cara": "picaro"}],
+        "camara": {"ojo": [0.45, 0.75, 1.62], "mira": [0, -0.65, 1.58], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "Pero hay chicles.", "desde": 0.2}]
+      }
+    ]
+  },
+  {
+    "titulo": "Cinco minutos más",
+    "formato": "9:16",
+    "musica": {"tema": "aventura", "vol": 0.35},
+    "reparto": {
+      "orlando": {"nombre": "Sir Orlando", "estilo": "realista", "ropa": "armadura", "color": "#b8c0cc", "sombrero": "yelmo", "pantalon": "#9aa2ae", "botas": "#5c6470"}
+    },
+    "mundos": {
+      "prado": {
+        "suelo": "pasto", "hora": "tarde",
+        "piezas": [
+          {"pieza": "prado", "x": 0, "y": 0, "w": 14, "d": 14},
+          {"pieza": "pasto_alto", "x": 1.1, "y": 0.9},
+          {"pieza": "pasto_alto", "x": -1.3, "y": -0.8},
+          {"pieza": "pasto_alto", "x": 0.6, "y": -1.2},
+          {"pieza": "escudo", "x": 0.95, "y": -0.45, "giro": 30}
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 5, "mundo": "prado",
+        "actores": [{"id": "orlando", "x": 0, "y": 0, "giro": 90, "accion": "tumbado"}],
+        "camara": {"ojo": [0.15, 0.02, 2.6], "mira": [0, 0, 0], "lente": 2.4, "a": {"ojo": [0.2, 0.03, 4.4]}},
+        "textos": [{"estilo": "redes", "texto": "La misión empezaba a las 8:00", "desde": 0.4}]
+      },
+      {
+        "dur": 3.5, "mundo": "prado", "corte": "seco",
+        "actores": [{"id": "orlando", "x": 0, "y": 0, "giro": 90, "accion": "tumbado", "cara": "dormido"}],
+        "camara": {"ojo": [0.12, -0.72, 1.15], "mira": [-0.05, -0.72, 0], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "Son las 11:40", "desde": 0.3}]
+      }
+    ]
+  },
+  {
+    "titulo": "Calle de los Pinos",
+    "formato": "9:16",
+    "acabado": {"base": "nostalgia", "saturacion": 0.9},
+    "musica": {"tema": "noche", "vol": 0.4},
+    "mundos": {
+      "barrio": {
+        "suelo": "nieve", "hora": "noche", "cielo": {"estrellas": 1, "luna": true},
+        "calles": [{"eje": "x", "en": 5, "ancho": 6, "acera": 1.6}],
+        "piezas": [
+          {"pieza": "casa", "x": -8, "y": -3, "color": "#c8b898", "navidad": true, "titila": true, "nieve": true},
+          {"pieza": "casa", "x": 0, "y": -3.5, "color": "#a8bcc8", "navidad": true, "titila": true, "nieve": true},
+          {"pieza": "casa", "x": 8, "y": -3, "color": "#d8c0a8", "navidad": true, "nieve": true},
+          {"pieza": "abeto", "x": -4, "y": -5, "nieve": true},
+          {"pieza": "abeto", "x": 4.3, "y": -5.5, "nieve": true},
+          {"pieza": "abeto", "x": 12, "y": -4, "nieve": true},
+          {"pieza": "auto", "x": 3.8, "y": 0.2, "giro": 90, "color": "#b8282c", "nieve": true},
+          {"pieza": "muneco_nieve", "x": -2.4, "y": 0.8, "giro": 30},
+          {"pieza": "pala_nieve", "x": -1.6, "y": 1.2},
+          {"pieza": "papa_noel", "x": 1.4, "y": 0.3},
+          {"pieza": "reno_luz", "x": -6, "y": 0.6, "giro": 60},
+          {"pieza": "reno_luz", "x": -4.8, "y": 0, "giro": 20, "diseno": "come"},
+          {"pieza": "senal_rombo", "x": 6.4, "y": 2.4, "giro": 180, "letrero": "CRUCE|DE RENOS"},
+          {"pieza": "poste_luz", "x": -3, "y": 2.4, "giro": 180},
+          {"pieza": "poste_luz", "x": 9, "y": 2.4, "giro": 180}
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 4.5, "mundo": "barrio", "clima": "nieve",
+        "camara": {"ojo": [1.5, 17, 5], "mira": [0, -2, 1.8], "lente": 2.2, "a": {"ojo": [0.8, 15, 4.6], "mira": [0, -2, 1.8]}},
+        "textos": [{"estilo": "lugar", "texto": "Calle de los Pinos", "sub": "24 de diciembre, 11:52 p. m.", "desde": 0.6, "hasta": 4}]
+      },
+      {
+        "dur": 3.5, "mundo": "barrio", "clima": "nieve", "corte": "disuelve",
+        "actores": [{"pieza": "ciervo", "x": 8.2, "y": 1.3, "giro": 200, "accion": "come"}, {"pieza": "ciervo", "x": 9.7, "y": 1, "giro": 150, "accion": "quieto"}],
+        "camara": {"ojo": [5.4, 8.6, 1.5], "mira": [7.9, 1.2, 1.0], "lente": 2.4}
+      },
+      {
+        "dur": 3.5, "mundo": "barrio", "clima": "nieve", "corte": "disuelve",
+        "actores": [{"pieza": "trineo", "ruta": [[-26, -14, 11], [26, -14, 11]], "vel": 12}],
+        "camara": {"ojo": [0, 9, 2], "mira": [0, -6, 9], "lente": 2.2}
+      },
+      {
+        "dur": 4, "mundo": "barrio", "clima": "nieve", "corte": "disuelve",
+        "camara": {"ojo": [-0.6, 4.6, 1.5], "mira": [-0.8, -2, 1.4], "lente": 2.4, "a": {"ojo": [-0.6, 4, 1.5], "mira": [-0.8, -2, 1.4]}},
+        "textos": [{"estilo": "redes", "texto": "Alguien pasó volando. Nadie lo vio.", "desde": 0.6}]
+      }
+    ]
   }
 ];
