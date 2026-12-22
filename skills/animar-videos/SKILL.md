@@ -16,6 +16,7 @@ Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay te
 | Lo normal: historias, explicaciones con personajes, humor, deportes, baile | `bloques` |
 | Lugares, ciudades, noticias con datos, procesos, «cómo funciona…», vista isométrica | `maqueta` |
 | Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 o, con `"consola": "ps2"`, PS2 (más realista; personas realistas como en los juegos de esas consolas, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
+| Mezclar estilos en un video: explicación con reacciones de personajes, «si fuera un videojuego…», pantalla partida con un juego abajo, recuadro con un personaje | `hibrido` (usa los otros motores dentro) |
 | **Solo si piden** recortes de papel o estilo stop motion | `taller` |
 | **Solo si piden** pizarra o dibujos con tiza | `pizarra` |
 
@@ -76,6 +77,7 @@ python3 scripts/animar.py html bloques carpeta/guion.json    # página única: v
 Hazlo una sola vez, al final. Sin tarjeta gráfica tarda varios minutos: en segundo plano, o con `--tam 720`. Entrega el MP4, la página y `texto-para-la-voz.txt`. Si el MP4 no sale, basta la página: se abre en Chrome o Edge y tiene «Descargar MP4».
 
 **Voz:** se genera **un solo audio** con ese texto, sin cambiar palabras, en cualquier IA de voz, y se carga con «Añadir voz» o te lo devuelven: `--voz voz.mp3` (y `--musica tema.mp3`) en cualquier orden. Con voz los tiempos cambian: revisa otra vez.
+Si piden voz y no traen audio, hazla tú: pon en el guion `"voz": { "proveedor": "edge", "narrador": "es-MX-JorgeNeural" }` (y las voces del `reparto`) y corre `python3 scripts/voz.py carpeta/guion.json carpeta/voz`; luego revisa y saca el MP4 con `carpeta/voz/guion-con-voz.json --voz carpeta/voz/voz.wav`. `edge` necesita internet (`pip install edge-tts av numpy`). Sin internet, o si piden una alternativa libre a ElevenLabs: `"proveedor": "pocket"` (voz `lola`; `pip install pocket-tts faster-whisper numpy`, baja ≈700 MB la primera vez). Lo demás, en el inicio de `scripts/voz.py`.
 
 Mensaje final breve y con datos, no «se ve bien»: qué cuenta, cuánto dura y cuántas escenas tiene, qué decidiste, qué arregló la revisión, el plano más flojo y qué no comprobaste (el sonido no lo oyes). Si apareció un fallo que no está en «Errores que ya pasaron» de `references/direccion.md`, propón la línea que lo añadiría.
 

@@ -162,7 +162,7 @@
       const gente = lista(W.gente, donde + ', gente').flatMap((o, i) => repetir(o, `${donde}, gente ${i}`)).map(({ _r, ...o }, i) => actor(o, `${donde}, gente ${i}`, nieve, 1e9)).filter(Boolean);
       return { nombre, suelo: finaliza(S), fijos, calles, trafico, gente, isla, fondo: Array.isArray(W.fondo) && W.fondo.every(colorOk) && W.fondo.length === 2 ? W.fondo : null, nieve };
     }
-    function actor(o0, donde, nieve, durEscena) {
+    function actor(o0, donde, nieve, durEscena, refs = {}) {   // refs: tiempos con palabra o enlace que se resuelven al final
       const base = o0.id && reparto[o0.id] ? reparto[o0.id] : {}, o = { ...base, ...o0 }, i = o.semilla || 1;
       if (!o.pieza) { avisa(donde, 'falta "pieza" (o un "id" que esté en "reparto").', true); return null; }
       for (const k of Object.keys(o)) if (!COMUNES.includes(k) && !DE_ACTOR.includes(k)) avisa(donde, `no conozco «${k}».${parecido(k, [...COMUNES, ...DE_ACTOR])}`);
@@ -173,9 +173,9 @@
       if (o.curva && !CURVAS[o.curva]) avisa(donde, `no conozco la curva «${o.curva}».${parecido(o.curva, Object.keys(CURVAS))}`);
       const acs = (Array.isArray(o.accion) ? o.accion.filter((q) => Array.isArray(q) && typeof q[0] === 'number') : [[0, o.accion || 'quieto']]).sort((p, q) => p[0] - q[0]); if (Array.isArray(o.accion) && acs.length !== o.accion.length) avisa(donde, '"accion" en lista va así: [[0, "habla"], [1.2, "sorpresa"]].', true); for (const [, q] of acs) if (!ACCIONES.includes(q)) avisa(donde, `no conozco la acción «${q}».${parecido(q, ACCIONES)}`);
       if (o.animal != null && !ANIMALES.includes(o.animal)) avisa(donde, `no conozco el animal «${o.animal}».${parecido(o.animal, ANIMALES)}`); if (o.mira === 'fondo' && acs.some((q) => ['habla', 'sorpresa', 'triste'].includes(q[1]))) avisa(donde, 'está de espaldas ("mira": "fondo"), así que no se le verá la cara al hablar o reaccionar.');
-      for (const [k, L] of [['entra', ENTRADAS], ['sale', SALIDAS]]) if (o[k] != null && !L.includes(o[k])) avisa(donde, `«${k}»: no conozco «${o[k]}».${parecido(o[k], L)}`); if (o.sale && o.hasta == null) avisa(donde, '"sale" necesita "hasta": el segundo en que desaparece.');
+      for (const [k, L] of [['entra', ENTRADAS], ['sale', SALIDAS]]) if (o[k] != null && !L.includes(o[k])) avisa(donde, `«${k}»: no conozco «${o[k]}».${parecido(o[k], L)}`); if (o.sale && o.hasta == null && refs.hasta == null) avisa(donde, '"sale" necesita "hasta": el segundo en que desaparece.');
       const dur = o.dur != null ? num(o.dur, 1, donde, 'dur') : o.vel ? C.largo / Math.max(0.01, num(o.vel, 1, donde, 'vel')) : Math.max(0.1, Math.min(durEscena, 1e6) - desde);
-      const a = { ...p, id: o.id, camino: C, desde, dur, curva: CURVAS[o.curva] || (p.c.vehiculo ? CURVAS.igual : CURVAS.suave), accion: acs.length > 1 ? 'varias' : acs.length ? acs[0][1] : 'quieto', acs, entra: ENTRADAS.includes(o.entra) ? o.entra : null, sale: o.hasta != null && SALIDAS.includes(o.sale) ? o.sale : null, mira: o.mira, salto: num(o.salto, 0, donde, 'salto'), sem: [...String(o.id || donde)].reduce((s, c) => s * 31 + c.charCodeAt(0) | 0, 7) & 1023 };
+      const a = { ...p, id: o.id, camino: C, desde, dur, curva: CURVAS[o.curva] || (p.c.vehiculo ? CURVAS.igual : CURVAS.suave), accion: acs.length > 1 ? 'varias' : acs.length ? acs[0][1] : 'quieto', acs, entra: ENTRADAS.includes(o.entra) ? o.entra : null, sale: (o.hasta != null || refs.hasta != null) && SALIDAS.includes(o.sale) ? o.sale : null, mira: o.mira, salto: num(o.salto, 0, donde, 'salto'), sem: [...String(o.id || donde)].reduce((s, c) => s * 31 + c.charCodeAt(0) | 0, 7) & 1023 };
       if (o.lleva) a.lleva = pieza(typeof o.lleva === 'string' ? { pieza: o.lleva } : o.lleva, donde + ', lleva', false, 1);
       if (o.lleva && a.lleva && a.lleva.c.persona) a.lleva = null;
       for (const k of ['toma', 'suelta', 'aparece', 'hasta']) if (o[k] != null) num(o[k], 0, donde, k);
@@ -187,9 +187,9 @@
       let cola = brutos.map((o, k) => ({ o: { ...o, ...(Array.isArray(o.accion) ? { accion: o.accion.map((q) => (Array.isArray(q) && typeof q[0] === 'string' ? [tiempo(q[0], `${dn}, actor ${k + 1}`, 'accion') || 0, q[1]] : q)) } : {}) }, k, donde: `${dn}, actor ${k + 1} (${o.id || o.pieza})` }));
       for (let v = 0; cola.length; v++) { const sig = []; for (const c of cola) {
         if (typeof c.o.desde === 'string') { const r = lee(c.o.desde); if (r.falta && v < brutos.length && brutos.some((b) => b.id === r.falta)) { sig.push(c); continue; } c.o.desde = tiempo(c.o.desde, c.donde, 'desde'); if (c.o.desde === undefined) delete c.o.desde; }
-        const refs = {}, r = c.o._r || 0; delete c.o._r; for (const k of ['toma', 'suelta', 'aparece', 'hasta']) if (typeof c.o[k] === 'string') { refs[k] = c.o[k]; delete c.o[k]; }
+        const refs = {}, r = c.o._r || 0; delete c.o._r; for (const k of ['toma', 'suelta', 'aparece', 'hasta']) if (typeof c.o[k] === 'string') { const q = lee(c.o[k]); if (q.v != null) c.o[k] = q.v; else { refs[k] = c.o[k]; delete c.o[k]; } }   // palabras y actores ya hechos: ahora; lo demás, al final
         if (r) { c.o.desde = (+c.o.desde || 0) + r; if (typeof c.o.aparece === 'number') c.o.aparece += r; else if (c.o.entra && !refs.aparece) c.o.aparece = r; }
-        const a = actor(c.o, c.donde, M.nieve, dur); if (!a) continue; a.refs = refs; a.donde = c.donde; a.r = r; hechos[c.k] = a; const quieto = a.camino.largo < 1e-6, ap = a.o.aparece || 0; if (a.id) tabla.set(a.id, quieto && a.entra ? { inicio: ap, fin: ap + 0.5 } : { inicio: a.desde, fin: a.desde + a.dur });
+        const a = actor(c.o, c.donde, M.nieve, dur, refs); if (!a) continue; a.refs = refs; a.donde = c.donde; a.r = r; hechos[c.k] = a; const quieto = a.camino.largo < 1e-6, ap = a.o.aparece || 0; if (a.id) tabla.set(a.id, quieto && a.entra ? { inicio: ap, fin: ap + 0.5 } : { inicio: a.desde, fin: a.desde + a.dur });
       } cola = sig; }
       for (const a of hechos) if (a) for (const [k, v] of Object.entries(a.refs)) { const s = tiempo(v, a.donde, k); if (s != null) a.o[k] = s + (k === 'aparece' ? a.r : 0); }
       return { actores: hechos.filter(Boolean), T: (v, def, donde, nombre) => num(tiempo(v, donde, nombre), def, donde, nombre) };
@@ -264,6 +264,12 @@
   }
 
   // ── Estado en el instante t ──
+  function cajaLocal(a) {   // las 8 esquinas de la pieza de un actor, en su sistema (ya con su escala), para saber si cabe en el cuadro
+    if (a._caja !== undefined) return a._caja; const e = a.o.escala || 1; let b = null;
+    if (a.c.persona) b = [-0.25, -0.15, 0, 0.25, 0.15, 1.15];
+    else if (a.m && a.m.cuerpo && a.m.cuerpo.n) { const D = a.m.cuerpo.datos; b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (let i = 0; i < D.length; i += CAMPOS) for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], D[i + k]); b[k + 3] = Math.max(b[k + 3], D[i + k]); } if (a.c.ancla === 'esquina') { b[0] -= a.o.w / 2; b[3] -= a.o.w / 2; b[1] -= a.o.d / 2; b[4] -= a.o.d / 2; } if (a.c.plana) { const r = Math.max(abs(b[0]), abs(b[3]), abs(b[1]), abs(b[4])); b[0] = b[1] = -r; b[3] = b[4] = r; } }
+    a._caja = b && b.every(isFinite) ? [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [b[i & 1 ? 3 : 0] * e, b[i & 2 ? 4 : 1] * e, b[i & 4 ? 5 : 2] * e]) : null; return a._caja;
+  }
   function paso(a, t, g) {   // posición y rumbo de un actor
     const u = a.curva(seg(t, a.desde, a.desde + a.dur)), s = u * a.camino.largo, p = a.camino.en(s), m = (a.o.largo || a.c.largo || 0.4) * (a.o.escala || 1) * 0.32, f = a.camino.en(s + m), b = a.camino.en(s - m), dx = f[0] - b[0], dy = f[1] - b[1], quieto = a.camino.largo < 1e-6;
     const mov = !quieto && t > a.desde && t < a.desde + a.dur, z = p[2] + (a.salto ? a.salto * 4 * u * (1 - u) : 0);
@@ -412,6 +418,14 @@
           coches.forEach((b, j) => { if (j <= k || (a.calle && b.calle && a.calle === b.calle)) return; const r2 = r + b.c.ancho * 0.5 * (b.o.escala || 1), B2 = bolas(est[j], b.c.largo * (b.o.escala || 1)); if (abs(est[j].p[2] - q.p[2]) < 0.6 && B.some((p) => B2.some((o) => hypot(p[0] - o[0], p[1] - o[1]) < r2 * 0.92))) { const c = 'v' + k + '-' + j; if (!chq.has(c)) { chq.add(c); avisa(e.dn, `«${quien}» y «${b.id || b.nombre}» chocan a los ${t.toFixed(1)} s.`); } } }); });
       }
       for (const a of e.actores) if (a.c.vehiculo) for (const p of e.planos) { let r = 0; for (let t = p.ini; t < p.fin; t += 0.125) { const C = camara(e, t), q = paso(a, t); if (C.raro && C.desde && t >= (a.aparece || 0) && hypot(...q.p.map((v, k) => v + (k === 2 ? 0.5 : 0) - C.desde[k])) < 0.6 + a.c.largo * 0.5 * (a.o.escala || 1)) r++; } if (r) { avisa(e.dn, `«${a.id || a.nombre}» pasa pegado a la cámara y tapa el plano. Cambia el giro, sube la altura o aleja su ruta.`); break; } }
+      // una pieza que se quiso enseñar (su centro está en el cuadro) queda cortada por el borde durante todo el plano
+      const cuantos = {}; for (const a of e.actores) cuantos[a.nombre] = (cuantos[a.nombre] || 0) + 1;   // de lo que hay muchos (árboles, alfileres, gente) no importa que el borde corte uno
+      for (const a of e.actores) { if (a.c.vehiculo || a.c.aire || cuantos[a.nombre] >= 5) continue; const L = cajaLocal(a); if (!L) continue; for (const p of e.planos) { if (p.fin - p.ini < 0.5) continue; let malos = 0, vistas = 0, grande = 0; const lados = new Set();
+        for (const u of [0.2, 0.5, 0.8]) { const t = lerp(p.ini, p.fin, u); if ((a.o.aparece != null && t < a.o.aparece + 0.5) || (a.o.hasta != null && t > a.o.hasta - 0.4)) continue; const C = camara(e, t), q = paso(a, t), g = a.c.plana ? 0 : (a.o.giro || 0) * RAD, cg = cos(g), sg = sin(g), P = L.map(([x, y, z]) => C.ve([q.p[0] + x * cg - y * sg, q.p[1] + x * sg + y * cg, q.p[2] + z]));
+          if (P.some(([x, y]) => x === 9 && y === 9)) continue; const X = P.map((v) => v[0]), Y = P.map((v) => v[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), sx = x1 - x0, sy = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+          if (abs(cx) > 1 || abs(cy) > 1) continue; vistas++; const sale = { izquierda: -1 - x0, derecha: x1 - 1, arriba: y1 - 1, abajo: -1 - y0 }, mucho = Object.entries(sale).filter(([k, v]) => v > 0.12 * (k === 'arriba' || k === 'abajo' ? sy : sx));
+          if (mucho.length && Math.max(sx, sy) > 0.3) { malos++; mucho.forEach(([k]) => lados.add(k)); if (sx > 2.05 || sy > 2.05) grande++; } }
+        if (vistas >= 2 && malos >= Math.max(2, vistas - 1)) { const L2 = [...lados], quien = a.o.id || a.nombre; avisa(e.dn, `«${quien}» ${grande === malos ? 'no cabe en el cuadro' : 'se sale del cuadro por ' + (L2.length > 1 ? L2.slice(0, -1).join(', ') + ' y ' + L2[L2.length - 1] : L2[0])} en el plano de los ${p.ini.toFixed(1)} s. Aleja la cámara con más "ancho" o cambia su "centro".${K.fmt && K.fmt.alto ? ' En vertical solo se ve el 56 % del "ancho".' : ''}`); break; } } }
       if (prota && fuera > vistos * 0.5) avisa(e.dn, `«${prota.id || prota.nombre}» está fuera de cuadro más de la mitad de la escena.`); if (prota && tapado > vistos * 0.5) avisa(e.dn, `un edificio tapa a «${prota.id || prota.nombre}» más de la mitad de la escena.`);
     }
   }

@@ -2,9 +2,9 @@
 // También guarda el audio elegido durante la sesión (no se sube a la base: solo sirve para
 // ensayar la sincronía y para incluirlo al exportar el video).
 
-import { h, aviso } from './ui.js?v=2026.12.22-c';
-import { pintarDiapositiva, expDe } from './slides.js?v=2026.12.22-c';
-import { motorAnimacion, formatoTiempo } from './stopmotion-nucleo.js?v=2026.12.22-c';
+import { h, aviso } from './ui.js?v=2026.12.22-e';
+import { pintarDiapositiva, expDe } from './slides.js?v=2026.12.22-e';
+import { motorAnimacion, formatoTiempo } from './stopmotion-nucleo.js?v=2026.12.22-e';
 
 // ── Audio de la sesión ──────────────────────────────────────────────────
 
