@@ -299,7 +299,7 @@ Con `"hora": "madrugada"`, pon `bokeh` detrás de las ventanas y alguna de las `
 | `etiqueta` | Cartelito sobre alguien: `"en": "mara"` |
 | `carga` `guardar` | Pantallas completas de carga y de partida guardada |
 
-`pos`: `arriba`, `centro`, `abajo` o `[x, y]` en píxeles del video. `color`: un color, o `fuego` `hielo` `oro` `metal` `sangre` `bosque` `neon`.
+`pos`: `arriba`, `centro`, `abajo` o `[x, y]` en píxeles del video. `color`: un color, o `fuego` `hielo` `oro` `metal` `sangre` `bosque` `neon`. Si un menú, un panel, un cartel o la caja de diálogo tapa una cara, la revisión lo avisa: cambia `pos`, el plano o la altura de la cámara.
 
 `"hud": { "nombre": "MARA", "vida": [[0, 100], ["@golpe", 40]], "energia": 60, "corazones": 3, "puntos": 1200, "cuenta": 8, "icono": "llave", "tiempo": 61, "vuelta": "2/3", "puesto": "1°", "jefe": { "nombre": "EL GUARDIÁN", "vida": 80 } }`. Pon solo lo que haga falta.
 

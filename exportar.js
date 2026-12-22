@@ -1,14 +1,14 @@
 // Exportar: HTML autónomo, copia de seguridad JSON e impresión / PDF.
 
-import { S } from './estado.js?v=2026.12.21-c';
-import { aviso, descargar, nombreArchivo, h, $ } from './ui.js?v=2026.12.21-c';
-import { htmlAutonomo, pintarDiapositiva } from './slides.js?v=2026.12.21-c';
+import { S } from './estado.js?v=2026.12.21-d';
+import { aviso, descargar, nombreArchivo, h, $ } from './ui.js?v=2026.12.21-d';
+import { htmlAutonomo, pintarDiapositiva } from './slides.js?v=2026.12.21-d';
 
 let cssCache = null;
 
 export async function cssDiapositiva() {
   if (cssCache) return cssCache;
-  const r = await fetch('slide.css?v=2026.12.21-c');
+  const r = await fetch('slide.css?v=2026.12.21-d');
   cssCache = await r.text();
   return cssCache;
 }
@@ -27,7 +27,7 @@ let katexCache = null;
 /** CSS de KaTeX con las fuentes incrustadas, para que las fórmulas se vean sin conexión. */
 export async function cssKatex() {
   if (katexCache) return katexCache;
-  let css = await (await fetch('vendor/katex/katex.min.css?v=2026.12.21-c')).text();
+  let css = await (await fetch('vendor/katex/katex.min.css?v=2026.12.21-d')).text();
   const re = /url\((fonts\/[^)]+\.woff2)\)/g;
   const urls = [...new Set([...css.matchAll(re)].map((m) => m[1]))];
   const datos = {};

@@ -81,7 +81,7 @@
 
   // ── Diálogo: caja con nombre, retrato y letras que salen al ritmo de la voz ──
   function pintaDialogo(g, d, f, t) {   // d: { quien, color, pal: [{ w, a, b }], ini, fin, tema, retrato }
-    const { W, alto, H } = f, k = 3, mx = min(W - 36, 640), X = round((W - mx) / 2), n = alto ? 4 : 3, h = n * 30 + 26, Y = alto ? 606 - h : H - h - 24, q = clamp((t - d.ini) / 0.14) * clamp((d.fin - t) / 0.1 + 0.2), re = d.retrato ? 96 : 0; if (t < d.ini - 1e-6 || t >= d.fin) return;
+    const { W, alto, H } = f, k = 3, mx = min(W - 36, 640), X = round((W - mx) / 2), n = alto ? 4 : 3, h = n * 30 + 26, Y = alto ? 650 - h : H - h - 24, q = clamp((t - d.ini) / 0.14) * clamp((d.fin - t) / 0.1 + 0.2), re = d.retrato ? 96 : 0; if (t < d.ini - 1e-6 || t >= d.fin) return;
     g.save(); g.translate(0, Y + h / 2); g.scale(1, max(0.04, q)); g.translate(0, -(Y + h / 2)); marco(g, X, Y, mx, h, d.tema || 'azul');
     if (d.quien) { const w = ancho(d.quien, k) + 24; marco(g, X + 12, Y - 30, w, 32, d.tema || 'azul', 2); texto(g, d.quien, X + 24, Y - 24, k, d.color || '#ffd34d'); } if (d.retrato) { rect(g, X + 12, Y + 14, 84, 84, '#e9e9f0'); g.imageSmoothingEnabled = false; g.drawImage(d.retrato, 0, 0, d.retrato.width, d.retrato.height, X + 15, Y + 17, 78, 78); }
     const pag = []; let L = [], l = '', li = []; const an = mx - 32 - re; for (const p of d.pal) { const s = l ? l + ' ' + p.w : p.w; if (l && ancho(s, k) > an) { L.push(li); li = [p]; l = p.w; if (L.length === n) { pag.push(L); L = []; } } else { li.push(p); l = s; } } L.push(li); pag.push(L); let P = pag[0]; for (const q2 of pag) if (q2[0][0] && t >= q2[0][0].a - 0.06) P = q2;
