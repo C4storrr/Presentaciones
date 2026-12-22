@@ -15,7 +15,7 @@ Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay te
 |---|---|
 | Lo normal: historias, explicaciones con personajes, humor, deportes, baile | `bloques` |
 | Lugares, ciudades, noticias con datos, procesos, «cómo funciona…», vista isométrica | `maqueta` |
-| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones) | `retro3d` |
+| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 (gatos y otros animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
 | **Solo si piden** recortes de papel o estilo stop motion | `taller` |
 | **Solo si piden** pizarra o dibujos con tiza | `pizarra` |
 
