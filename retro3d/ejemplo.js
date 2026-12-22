@@ -1678,7 +1678,7 @@ window.GUION_EJEMPLOS = [
     "formato": "9:16",
     "musica": {"tema": "pueblo", "vol": 0.45},
     "reparto": {
-      "bigotes": {"nombre": "Bigotes", "raza": "gato", "estilo": "realista", "ropa": "sin_camisa", "piel": "#a89a88", "ojos": "#d8c040", "pantalon": "#5a4a3c", "botas": "#3a2c24", "complexion": "gorda"}
+      "rogelio": {"nombre": "Rogelio", "estilo": "realista", "pelo": "raya", "colorPelo": "#3a2a20", "bigote": true, "piel": "#dcae8c", "ojos": "#4a3a2c", "ropa": "camisa", "color": "#dfe6ee", "pantalon": "#3a3c44", "botas": "#2a2420", "complexion": "gorda"}
     },
     "mundos": {
       "loma": {
@@ -1693,19 +1693,19 @@ window.GUION_EJEMPLOS = [
     "escenas": [
       {
         "dur": 3.2, "mundo": "loma",
-        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "quieto", "cara": "triste"}],
+        "actores": [{"id": "rogelio", "x": 0, "y": 0, "giro": 90, "accion": "quieto", "cara": "triste"}],
         "camara": {"ojo": [0, 3.1, 1.3], "mira": [0, 0, 1.15], "lente": 2.4, "a": {"ojo": [0, 2.5, 1.4], "mira": [0, 0, 1.15]}},
         "textos": [{"estilo": "redes", "texto": "Yo el lunes a las 7:00", "desde": 0.2}]
       },
       {
         "dur": 3, "mundo": "loma", "corte": "seco",
-        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "habla", "cara": "triste"}],
-        "camara": {"ojo": [0.05, 0.85, 1.74], "mira": [0, 0, 1.68], "lente": 2.4},
+        "actores": [{"id": "rogelio", "x": 0, "y": 0, "giro": 90, "accion": "habla", "cara": "triste"}],
+        "camara": {"ojo": [0.1, 0.7, 1.64], "mira": [0, 0, 1.6], "lente": 2.4},
         "textos": [{"estilo": "redes", "texto": "fingiendo que dormí bien", "desde": 0.2}]
       },
       {
         "dur": 3.6, "mundo": "loma", "corte": "blanco",
-        "actores": [{"id": "bigotes", "x": 0, "y": 0, "giro": 90, "accion": "baila", "cara": "feliz"}],
+        "actores": [{"id": "rogelio", "x": 0, "y": 0, "giro": 90, "accion": "baila", "cara": "feliz"}],
         "camara": {"ojo": [0.4, 3.4, 1.2], "mira": [0, 0, 1.0], "lente": 2.4},
         "textos": [{"estilo": "redes", "texto": "Yo el viernes a las 5:00", "desde": 0.2}]
       }
@@ -1717,7 +1717,7 @@ window.GUION_EJEMPLOS = [
     "acabado": {"base": "tienda", "brillo": 1.25},
     "musica": "nada",
     "reparto": {
-      "felix": {"nombre": "Don Félix", "raza": "gato", "estilo": "realista", "ropa": "uniforme", "color": "#c8282c", "collar": "#e8c030", "piel": "#d89048", "ojos": "#c8d040"}
+      "felix": {"nombre": "Don Félix", "estilo": "realista", "edad": "mayor", "pelo": "coronilla", "colorPelo": "#e0dcd4", "bigote": true, "piel": "#d0a080", "ojos": "#4a3a2c", "ropa": "uniforme", "color": "#c8282c", "pantalon": "#2a2c34", "insignia": "#e8c030"}
     },
     "mundos": {
       "tienda": {
@@ -1834,6 +1834,56 @@ window.GUION_EJEMPLOS = [
         "dur": 4, "mundo": "barrio", "clima": "nieve", "corte": "disuelve",
         "camara": {"ojo": [-0.6, 4.6, 1.5], "mira": [-0.8, -2, 1.4], "lente": 2.4, "a": {"ojo": [-0.6, 4, 1.5], "mira": [-0.8, -2, 1.4]}},
         "textos": [{"estilo": "redes", "texto": "Alguien pasó volando. Nadie lo vio.", "desde": 0.6}]
+      }
+    ]
+  },
+  {
+    "titulo": "El organillero",
+    "formato": "9:16",
+    "acabado": {"base": "nostalgia", "saturacion": 0.95},
+    "musica": {"tema": "pueblo", "vol": 0.5},
+    "reparto": {
+      "tito": {"nombre": "Don Tito", "estilo": "realista", "edad": "mayor", "pelo": "coronilla", "colorPelo": "#e8e4dc", "bigote": true, "piel": "#d4a482", "ojos": "#4a3a2c", "ropa": "uniforme", "color": "#e2d6b8", "pantalon": "#6a4a32", "botas": "#1a1a1a", "insignia": ["#f0c020", "#2a52b8", "#c83c32"]},
+      "luis": {"nombre": "Luis", "estilo": "realista", "pelo": "atras", "colorPelo": "#4a3424", "piel": "#e0b898", "ojos": "#4a3a2c", "ropa": "cuero", "color": "#4c3022", "color2": "#8a8c90", "pantalon": "#3c4a64"}
+    },
+    "mundos": {
+      "plaza": {
+        "suelo": "concreto", "hora": "dia", "cielo": ["#f2d9a8", "#fff4dc"], "niebla": 40,
+        "piezas": [
+          {"pieza": "casa", "x": -7, "y": -7, "color": "#d8b890"},
+          {"pieza": "casa", "x": 1.5, "y": -7.5, "color": "#b8c8b0"},
+          {"pieza": "casa", "x": 10, "y": -7, "color": "#e0c8a8"},
+          {"pieza": "arbol_frondoso", "x": -3.4, "y": -2.6, "alto": 5, "semilla": 3},
+          {"pieza": "poste_luz", "x": 3.2, "y": -1.6},
+          {"pieza": "organillo", "x": -0.62, "y": 0.02}
+        ]
+      }
+    },
+    "escenas": [
+      {
+        "dur": 4, "mundo": "plaza",
+        "actores": [{"id": "tito", "x": 0, "y": 0, "giro": 90, "accion": "manivela"}],
+        "camara": {"ojo": [0.8, 6.4, 2.0], "mira": [-0.2, 0, 1.1], "lente": 2.4, "a": {"ojo": [0.5, 4.8, 1.8], "mira": [-0.2, 0, 1.15]}},
+        "textos": [{"estilo": "lugar", "texto": "Plaza del Reloj", "sub": "domingo, 4:10 p. m.", "desde": 0.5, "hasta": 3.6}]
+      },
+      {
+        "dur": 3.5, "mundo": "plaza", "corte": "seco",
+        "actores": [{"id": "tito", "x": 0, "y": 0, "giro": 90, "accion": "manivela"}],
+        "camara": {"ojo": [0.45, 0.95, 1.68], "mira": [0, 0, 1.62], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "40 años tocando la misma canción", "desde": 0.2}]
+      },
+      {
+        "dur": 4, "mundo": "plaza", "corte": "seco",
+        "actores": [{"id": "tito", "x": 0, "y": 0, "giro": 90, "accion": "manivela"}, {"id": "luis", "ruta": [[3.2, 1.3], [1.3, 0.9]], "vel": 1.2}],
+        "camara": {"ojo": [0.9, 4.6, 1.55], "mira": [0.5, 0.3, 1.15], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "Hoy alguien por fin le pidió otra", "desde": 0.3}],
+        "sonidos": [{"tipo": "moneda", "en": 3.2}]
+      },
+      {
+        "dur": 3, "mundo": "plaza", "corte": "seco",
+        "actores": [{"id": "tito", "x": 0, "y": 0, "giro": 90, "accion": "habla", "cara": "feliz"}],
+        "camara": {"ojo": [0.45, 0.95, 1.68], "mira": [0, 0, 1.62], "lente": 2.4},
+        "textos": [{"estilo": "redes", "texto": "No se sabe otra.", "desde": 0.2}]
       }
     ]
   }

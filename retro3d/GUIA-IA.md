@@ -163,9 +163,9 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 
 **Letra.** `"letra": "maquina"` en el guion o en un texto le pone remates. Botones del mando dentro de un texto: `"PULSA {x} PARA JUGAR"` (`{x}` `{o}` `{a}` triángulo, `{b}` cuadrado).
 
-**Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, para planos cercanos. Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`. No imites a una persona real.
+**Persona realista.** `"estilo": "realista"` en el reparto: cara, manos y ropa con detalle, como en los juegos de PS1 y PS2, para planos cercanos. Peinados propios: `raya` (raya al lado), `atras` (peinado hacia atrás), `tupe` (copete alto y lados cortos), `flequillo` (partido al medio, cae a los lados de la frente) y `coronilla` (calvo arriba y pelo a los lados; con `"edad": "mayor"` y `"bigote": true` es un señor mayor), además de `corto`, `rapado` y `calvo`. Ropa: `chaqueta` (abierta, con solapas y bolsillos; `color2` es la camiseta de abajo), `cuero` (chaqueta de cuero con brillo y cremallera), `camisa` y `uniforme` (bolsillos con tapa y botones), `tactico` (traje acolchado con correas y cinturón), `chaleco` (sobre camisa: `color` la camisa, `color2` el chaleco y `"letras": "POLICIA"` en el pecho y la espalda); con `pantalon` azul salen vaqueros con costuras. Accesorios: `"cinta": "#262a30"` (cinta en la frente con dos puntas atrás), `"guantes": true` o un color, `"insignia": true`, un color o hasta tres colores (`["#2a52b8", "#f0f0f0", "#c83c32"]`, parche de bandera en la manga). Además acepta `"barba": "corta"`, `"edad": "mayor"`, `"ropa": "sin_camisa"` y `"collar": "#d8d4c8"`. Acciones para quien habla a cámara: `explica` y `yo`; `apunta` con `"tiene": "pistola"` sujeta el arma con las dos manos. No imites a una persona real ni a un personaje conocido, ni pongas marcas en la ropa.
 
-**Gato realista.** `"raza": "gato", "estilo": "realista"`: cabeza de gato con pelo, orejas rosadas por dentro, ojos de pupila vertical, nariz rosada, boca en «w» y bigotes; parpadea y abre la boca al hablar. Con `"ropa": "sin_camisa"` el cuerpo también es de pelo. Lleva rayas de atigrado salvo con `"pelaje": "liso"`; `"pelaje": "manchas"` le deja el hocico blanco. Un cajero: `"ropa": "uniforme", "collar": "#e8c030"`.
+**Personas, no furros.** Los personajes son personas. No hagas animales con cuerpo de persona salvo que lo pidan de forma explícita; un animal de verdad va como animal (ver **Actores**).
 
 **Esqueleto detallado.** `"raza": "esqueleto", "estilo": "realista"`: cráneo con cuencas, costillas y mandíbula que se mueve al hablar.
 
@@ -189,6 +189,7 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 | Campo | `abeto` `arbol_frondoso` `pasto_alto` `caida_agua` · `prado` (pasto con margaritas para acostarse en él; `color` los pétalos, `acento` el centro, `n` matas) |
 | Navidad y nieve | `muneco_nieve` (`color` la bufanda, `acento` el sombrero) `pala_nieve` `papa_noel` (inflable que brilla; `"activa": false` lo apaga) `reno_luz` (de alambre con luces; `"diseno": "come"` lo agacha) `guirnalda` (`w` largo, `alza` cuánto cuelga, `colores`, `titila`) `corona_navidad` (`z0` altura) `senal_rombo` (`letrero` en dos renglones, `"CRUCE\|DE RENOS"`; `diseno`: `reno` `nino` `pato` `ninguno`) · como actor con `ruta` alta: `trineo` (`n` renos) · `"nieve": true` en **cualquier** pieza le pone nieve encima · `casa` con `"navidad": true` lleva luces en el alero y corona en la puerta; con `"titila": true` las luces parpadean |
 | Sala de los 70 | `tocadiscos` (el disco gira; `color2` el vinilo) `estante_discos` (cubos de discos y carátulas encima) `equipo_sonido` (agujas que bailan) · `tapete` con `"diseno": "estrella"` |
+| Calle | `organillo` (de manivela sobre un palo, con tubos, fleco y pajarito; `color` la caja, `acento` el fleco, `color2` el pajarito; la manivela queda a su derecha: pon a quien toca a ese lado, con `"accion": "manivela"`) |
 | Tienda de barrio | `mostrador` (dulces y caja registradora; se le puede poner algo `sobre`) `estante_tienda` (pared de paquetes con precios; `pisos`, `colores`) |
 | De videojuego | `burbuja` (`"dentro": "lata"` mete cualquier pieza a girar en una esfera brillante) `marcador` (cono que flota; con `"diseno": "orbe"`, esfera de luz) |
 
@@ -238,7 +239,7 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 | `monta` | `id` del caballo o vehículo que lleva |
 | `abre` | Cuándo se abre una `puerta` o un `cofre` |
 
-**Acciones**: `quieto` `espera` `habla` `explica` `yo` `malabares` `redobla` (a la batería, con `baqueta` en las dos manos) `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sienta_apoya` (sentado, con la cabeza apoyada en la mano) `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
+**Acciones**: `quieto` `espera` `habla` `explica` `yo` `malabares` `redobla` (a la batería, con `baqueta` en las dos manos) `saluda` `senala` `senalaArriba` `cruza` `piensa` `celebra` `victoria` `triste` `llora` `miedo` `sorpresa` `enojo` `rie` `asiente` `niega` `busca` `encoge` `descansa` · `guardia` `ataca` `golpea` `patea` `bloquea` `recibe` `cae` `levanta` `apunta` `conjura` `lanza` `transforma` · `salta` `agacha` `arrodilla` `reza` `sienta` `sienta_apoya` (sentado, con la cabeza apoyada en la mano) `sientaSuelo` `tumbado` `duerme` `sube` `vuela` `nada` `flota` `tambalea` · `juega` `maneja` `teclea` `manivela` `abre` `recoge` `empuja` `muestra` `alza` `carga` `telefono` `mira_telefono` `linterna` · `baila` `baila_robot` `baila_giro` `baila_puños` `brazos_arriba` `pose_t`. Caminar y correr salen solos con `ruta`. Los animales saben menos: `salta`, `ataca`, `cae`, `duerme`, `come`, `celebra`.
 
 **Caras**: `normal` `feliz` `triste` `enojo` `susto` `dolor` `dormido` `picaro`. La boca se mueve sola al hablar.
 
@@ -246,12 +247,12 @@ Un actor es un `id` del `reparto`, o una `pieza`: `persona`, un animal (`perro` 
 
 | | |
 |---|---|
-| `raza` | `humano` `zombi` `esqueleto` `robot` `duende` `demonio` `maniqui` `conejo` `gato` `oso` `zorro` `perro` `rana` |
-| `ropa` `color` `color2` `pantalon` `botas` | `camiseta` `sudadera` `chaqueta` `traje` `camisa` `rayas` `vestido` `tunica` `armadura` `bata` `tactico` `overol` `abrigo` `uniforme` `ruana` `sin_camisa` |
-| `pelo` `colorPelo` | `corto` `largo` `coleta` `mono` `puas` `afro` `cresta` `melena` `trenzas` `rapado` `calvo` |
+| `raza` | `humano` `zombi` `esqueleto` `robot` `duende` `demonio` `maniqui` |
+| `ropa` `color` `color2` `pantalon` `botas` | `camiseta` `sudadera` `chaqueta` `traje` `camisa` `rayas` `vestido` `tunica` `armadura` `bata` `tactico` `overol` `abrigo` `uniforme` `ruana` `sin_camisa` `cuero` `chaleco` |
+| `pelo` `colorPelo` | `corto` `largo` `coleta` `mono` `puas` `afro` `cresta` `melena` `trenzas` `rapado` `calvo` · con `realista` también `raya` `atras` `tupe` `flequillo` `coronilla` |
 | `sombrero` `colorSombrero` | `gorra` `casco` `sombrero` `capucha` `corona` `gorro` `cuernos` `boina` `mago` `audifonos` `obrero` `cono` `yelmo` (yelmo cerrado de caballero; con `"ropa": "armadura"` el metal brilla) |
 | Cuerpo | `silueta`: `recta` o `curva` · `complexion`: `delgada`, `fuerte`, `gorda` · `edad`: `nino` · `talla`: 1.1 · `estilo`: `cabezon` (cabeza grande y cuerpo corto) o `realista` (ver **Ambientes**) |
-| Detalles | `piel` `ojos` `labios` (colores) · `barba` `bigote` `gafas` `cicatriz` `parche` `pestanas` `mochila` `malo` (`true`) · `capa` `bufanda` (color) · `numero` |
+| Detalles | `piel` `ojos` `labios` (colores) · `barba` `bigote` `gafas` `cicatriz` `parche` `pestanas` `mochila` `malo` (`true`) · `capa` `bufanda` (color) · `numero` · con `realista`: `cinta` `guantes` `insignia` `letras` |
 
 ## Cámara
 

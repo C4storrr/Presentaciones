@@ -20,8 +20,10 @@
   const ruido = (x, y, p, s) => { const u = x / L * p, v = y / L * p, i = floor(u), j = floor(v), f = u - i, g = v - j, q = (a, b) => h2(((i + a) % p + p) % p, ((j + b) % p + p) % p, s), a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g); return lerp(lerp(q(0, 0), q(1, 0), a), lerp(q(0, 1), q(1, 1), a), b); };
   const nube = (x, y, s) => ruido(x, y, 4, s) * 0.5 + ruido(x, y, 8, s + 1) * 0.3 + ruido(x, y, 16, s + 2) * 0.2, g3 = (v) => [v, v, v];
   const junta = (x, y, w, h, corre = 0, g = 1) => { const f = floor(y / h), X = (x + (f % 2) * corre) % w; return [X < g || y % h < g, floor((x + (f % 2) * corre) / w) % floor(L / w), f, X, y % h]; };
+  const an = (x, y, cx, cy, s) => { const u = x / N * cx, v = y / N * cy, i = floor(u), j = floor(v), f = u - i, g = v - j, q = (a, b) => h2(((i + a) % cx + cx) % cx, ((j + b) % cy + cy) % cy, s), A = f * f * (3 - 2 * f), B = g * g * (3 - 2 * g); return lerp(lerp(q(0, 0), q(1, 0), A), lerp(q(0, 1), q(1, 1), A), B); };   // ruido estirado: mechones
   const T = {   // cada una: (x, y) → [r, g, b, a]; e = metros que cubre la textura
     liso: { e: 2, f: (x, y) => g3(0.9 + (h2(x, y, 1) - 0.5) * 0.06 + (nube(x, y, 3) - 0.5) * 0.1) },
+    pelo: { e: 0.16, fino: 1, f: (x, y) => { const a = an(x, y, 32, 2, 81), b = an(x, y, 64, 3, 82), c = an(x, y, 16, 1, 83); return g3(0.62 + 0.2 * a + 0.12 * b + 0.12 * c + 0.05 * cos((y / N + 0.05 * c) * TAU * 2)); } },
     tela: { e: 0.5, f: (x, y) => g3(0.86 + ((x + y) % 2) * 0.07 + (h2(x, y, 2) - 0.5) * 0.06) },
     pasto: { e: 2.5, f: (x, y) => { const v = 0.62 + nube(x, y, 11) * 0.34 + (h2(x, y >> 1, 4) > 0.82 ? 0.2 : 0) - (h2(x, y >> 1, 5) > 0.85 ? 0.16 : 0); return [v * 0.97, v * 1.04, v * 0.8]; } },
     tierra: { e: 2.5, f: (x, y) => { const v = 0.68 + nube(x, y, 21) * 0.34 - (h2(x, y, 6) > 0.95 ? 0.22 : 0) + (h2(x, y, 8) > 0.96 ? 0.15 : 0); return [v, v * 0.96, v * 0.9]; } },
