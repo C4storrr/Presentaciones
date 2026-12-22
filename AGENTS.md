@@ -19,6 +19,9 @@ Para una **historia rápida con personajes de bloques** en 3D (estilo videojuego
 Para una **historia con aspecto de juego retro** en 3D (consola de los noventa, MP4), un guion JSON:
 [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
 
+Para **mezclar varios motores en un video** (pantalla partida, recuadro, cortes entre mundos), un guion JSON:
+[`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md).
+
 Para un **video en 3D en MP4** (isométrico o con otra perspectiva, con voz, subtítulos o gráficos), un guion JSON para la maqueta:
 [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md).
 

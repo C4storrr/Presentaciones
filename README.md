@@ -7,6 +7,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
 | 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
 | 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996 o, con `"consola": "ps2"`, de la siguiente: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
+| 🧩 **Híbrido** (`hibrido/`) | Un video con varios motores: cada escena con el suyo, pantalla partida o recuadro con otro motor, cortes entre mundos y subtítulos comunes | 9:16, 16:9, 1:1 | [`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
@@ -21,6 +22,20 @@ Los proyectos que ya había siguen igual, en «Proyectos guardados».
 `skills/animar-videos/` enseña a Claude a hacer un video completo con estos motores: elegir el estilo, planear el gancho y los golpes, escribir el guion, medir el ritmo, mirar los cuadros y sacar el MP4.
 Con Claude Code abierto en este repositorio basta con pedir el video. Para usarlo en cualquier chat de Claude hace falta el paquete `animar-videos.skill`, que lleva los motores dentro.
 El programa `skills/animar-videos/scripts/animar.py` también sirve suelto: `python3 skills/animar-videos/scripts/animar.py motores`. Necesita Python y Chrome, Edge o Chromium.
+
+## Voz automática
+
+`skills/animar-videos/scripts/voz.py` lee el guion de cualquier motor (`dice`, `reparto`, `narrador`) y deja `voz.wav`, `voz.srt` y `guion-con-voz.json` con el tiempo de cada palabra,
+listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`: `python3 skills/animar-videos/scripts/voz.py guion.json salida/`. El proveedor va en el guion, `"voz": { "proveedor": "pocket", "narrador": "lola" }`:
+
+| Proveedor | Cómo es | Qué necesita |
+|---|---|---|
+| `edge` (por defecto) | Voces neuronales de Microsoft, latinas y de España | Internet · `pip install edge-tts av numpy` |
+| `pocket` | **Alternativa libre a ElevenLabs**: [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) de Kyutai (código MIT, modelo CC-BY 4.0). Voz natural en tu computador, sin tarjeta gráfica y a la velocidad del tiempo real. En español, `lola`; las del catálogo en inglés (`george`, `michael`…) también leen español. Copia una voz desde un audio de 5 a 20 s si aceptas las condiciones del modelo en Hugging Face e inicias sesión (`hf auth login`). Los tiempos de las palabras los saca Whisper | `pip install pocket-tts faster-whisper numpy`; la primera vez baja el modelo (≈220 MB) y Whisper (≈460 MB) |
+| `elevenlabs` | La más expresiva | Clave en `ELEVENLABS_API_KEY` (de pago, con plan gratis) |
+| `kokoro` | En el computador, más robótica | `pip install kokoro-onnx numpy` y `--modelo` |
+
+Solo se copian voces de quien dio permiso. Cada frase queda guardada: si cambias una, solo se rehace esa.
 
 ## El editor de animaciones y presentaciones
 
@@ -176,6 +191,7 @@ cuadro por cuadro: «Para el editor» y luego **Importar JSON**. No hay que inst
 **🏙 Maqueta 3D** (en la portada, o `maqueta/`) construye un mundo de papel en 3D a partir de un guion JSON, lo filma como una miniatura
 y descarga un **MP4** (horizontal, vertical o cuadrado). Trece perspectivas (isométrica, caballera, cenital, a pie de calle, planeta…), giros y cambios de plano
 que siguen la voz, pantalla partida, mapa de calor, gráficos, subtítulos, efectos de sonido y música que baja cuando hablas.
+La revisión avisa si una pieza que se quiere enseñar queda cortada por el borde del cuadro, y las piezas pueden irse (`hasta` y `sale`) en una palabra de la voz.
 Funciona en Chrome o Edge, no hay que instalar nada y no escribe en la base de datos. El video no se guarda en la lista de presentaciones.
 Guía para la IA: [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md). De dónde salen las ideas: [`maqueta/FUENTES.md`](maqueta/FUENTES.md).
 
@@ -196,6 +212,13 @@ Con `"consola": "ps2"` pasa a la consola siguiente: más píxeles, texturas suav
 Con `"acabado"` hace **ambientes nostálgicos**: tiendas de madrugada, cuartos con la tele prendida y bodegones, con focos que dan sombra, vapor, pantallas que se mueven, resplandor y grano.
 Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
 no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
+
+## Híbrido (varios motores en un video)
+
+**🧩 Híbrido** (en la portada, o `hibrido/`) junta los motores en un solo video: cada escena dice si la filma la maqueta, los bloques, el retro o el taller.
+La voz marca el tiempo de todas; el híbrido pone los cortes entre motores (papel rasgado, píxeles, tele que se apaga, zoom, barrido, fundidos), la **pantalla partida** o un **recuadro** con otro motor al lado
+(por ejemplo, un juego retro abajo mientras la maqueta explica arriba), subtítulos iguales en todo el video y la mezcla del sonido de cada motor con la voz y la música. Descarga un **MP4**.
+Guía para la IA: [`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md).
 
 ## Herramientas para crear animaciones con IA
 
@@ -301,6 +324,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
 - `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` y `rostro.js` (personajes y acciones), `piezas.js`, `ambiente.js`, `escenarios.js` y `maqueta-*.js` (catálogo 3D), `pantallas.js` (lo que se ve en teles y monitores), `acabado.js` (luz por píxel, sombras y color), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
+- `hibrido/` — híbrido: `motor.js` (reparte el guion entre los motores, cortes, pantalla partida, subtítulos y sonido) e `index.html`, que carga los cuatro motores; la guía y el ejemplo.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 
 ## Si algo se ve raro después de subir cambios

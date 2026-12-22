@@ -51,7 +51,7 @@ No se escribe código ni se dibuja: solo se describe qué hay, quién se mueve y
 
 | Clave | Qué hace |
 |---|---|
-| `formato` | `"16:9"` (por defecto), `"9:16"` para el teléfono, `"1:1"`. En vertical cabe la mitad de ancho: acerca la cámara |
+| `formato` | `"16:9"` (por defecto), `"9:16"` para el teléfono, `"1:1"`. En vertical la cámara ve solo el 56 % de su `ancho`: para que algo quepa entero, pon un `ancho` de casi el doble de lo que mide |
 | `estilo` | `maqueta` (por defecto), `linea` (dibujo a tinta; solo los actores tienen color), `plano` (azul de arquitecto). También por escena |
 | `bpm` | Pulsos por minuto de la música. Entonces una escena puede usar `"pulsos": 4` en vez de `dur`, y los cortes caen en el ritmo. Con 72, 80, 90, 120 o 144 son exactos |
 | `srt` | El contenido de un `.srt` de la voz: marca cuándo se dice cada `dice` (al cargar el archivo se pone solo) |
@@ -116,7 +116,7 @@ Todas aceptan `x, y, z, giro, escala, color, semilla, id, nieve`.
 | `accion` | Personas quietas: `saluda`, `habla`, `salta`, `celebra`, `sorpresa`, `senala`, `triste`, `sostiene` (brazos arriba, aguantando algo pesado). O en lista: `[[0, "quieto"], [0.8, "sorpresa"], [1.4, "habla"]]`. Al moverse caminan solas |
 | `mira` | `izquierda`, `derecha`, `fondo` (de espaldas: no se le ve la cara; no la uses si habla) |
 | `lleva`, `toma`, `suelta` | Pieza en las manos o en el techo; segundo en que la recibe y en que la suelta |
-| `aparece`, `hasta` | Segundos en que entra y sale de escena |
+| `aparece`, `hasta` | Cuándo entra y cuándo se va: segundos, una palabra (`"@ignorarlos"`) o el tiempo de otro actor |
 | `entra`, `sale` | Cómo aparece: `cae`, `brota`, `salta`. Cómo se va (necesita `hasta`): `encoge`, `sube` |
 
 **Tiempos enlazados.** En vez de calcular segundos, usa el tiempo de otro actor: `"desde": "lia.fin+0.2"`, `"toma": "lia.fin"`, `"golpe": "caja.fin"`.
@@ -297,6 +297,7 @@ Cada foco es `[x, y, radio, −1 (fresco) a 1 (caliente)]`. Ya salen calientes e
 - La revisión dice «Sin problemas.», con la voz definitiva cargada.
 - Cada cifra está en una fuente que puedes nombrar, y sale en pantalla. Si dos fuentes no coinciden, o un dato es de otro año, dilo.
 - Ningún subtítulo tapa una cara ni una cifra (en vertical van hacia los 1.240 de alto).
+- Nada de lo que se quiere enseñar queda cortado por el borde. La revisión avisa cuando una pieza con el centro en el cuadro se sale de él casi todo un plano (no mira lo que se repite cinco veces o más, como árboles o alfileres).
 - En cada miniatura se entiende quién es el protagonista y nada lo tapa.
 - En «Ver los cortes», el paso de un plano al otro se entiende y los textos no se quedan a medias.
 - El primer cuadro ya tiene imagen (será la miniatura del video) y el último texto dura al menos 2 segundos.
