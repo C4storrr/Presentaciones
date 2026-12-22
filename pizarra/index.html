@@ -59,10 +59,10 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
   <textarea id="texto-voz" readonly aria-label="Texto para la voz"></textarea>
   <div class="fila"><button id="cerrar-voz">Cerrar</button><button id="copiar-voz" class="pri">Copiar</button></div>
 </dialog>
-<script src="trazos.js?v=2026.12.21-c"></script>
-<script src="mp4.js?v=2026.12.21-c"></script>
-<script src="motor.js?v=2026.12.21-c"></script>
-<script src="ejemplo.js?v=2026.12.21-c"></script>
+<script src="trazos.js?v=2026.12.21-d"></script>
+<script src="mp4.js?v=2026.12.21-d"></script>
+<script src="motor.js?v=2026.12.21-d"></script>
+<script src="ejemplo.js?v=2026.12.21-d"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id), T = window.Pizarra, vista = $('vista'), ctx = vista.getContext('2d');
@@ -71,7 +71,7 @@ textarea { width:100%; height:min(62vh,640px); resize:vertical; background:var(-
   const linea = (donde, texto, cls) => { const li = nodo('li', '', cls); if (donde) li.append(nodo('b', donde + ': ')); li.append(texto); $('avisos').append(li); };
   const total = () => Math.max(1, Math.round(comp.dur * comp.ritmo)), seg = (p) => (p + 0.01) / comp.ritmo;
   function mostrar(p) { if (!comp || exportando) return; postura = Math.max(0, Math.min(total() - 1, p)); motor.pintar(ctx, comp, seg(postura), vista.width, vista.height); $('pos').value = postura; $('tiempo').textContent = `${(postura / comp.ritmo).toFixed(1)} / ${comp.dur.toFixed(1)} s`; }
-  function bucle() { if (!jugando) return; const p = p0 + Math.floor((performance.now() - t0) * comp.ritmo / 1000); if (p >= total()) { mostrar(total() - 1); parar(); return; } if (p !== postura) { perdidas += Math.max(0, p - postura - 1); if (perdidas > 8 && !chica) { chica = true; medida(); } mostrar(p); } requestAnimationFrame(bucle); }   // equipo lento: vista previa más pequeña (el MP4 no cambia)
+  function bucle() { if (!jugando) return; const p = p0 + Math.floor((performance.now() - t0) * comp.ritmo / 1000); if (p >= total()) { mostrar(total() - 1); parar(); return; } if (p !== postura) { perdidas += Math.min(2, Math.max(0, p - postura - 1)); if (perdidas > 8 && !chica) { chica = true; medida(); } mostrar(p); } requestAnimationFrame(bucle); }   // equipo lento: vista previa más pequeña (el MP4 no cambia)
   let chica = false; const medida = () => { const { W, H } = comp.fmt, k = (chica ? 540 : 720) / Math.min(W, H), w = Math.round(W * k / 2) * 2, h = Math.round(H * k / 2) * 2; if (vista.width !== w || vista.height !== h) { vista.width = w; vista.height = h; } };
   const callar = () => { if (fuente) { try { fuente.stop(); } catch (e) { /* ya había terminado */ } fuente = null; } };
   function parar() { callar(); jugando = false; $('play').textContent = 'Reproducir'; }
