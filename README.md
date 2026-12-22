@@ -182,8 +182,8 @@ Guía para la IA: [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md). De dónde salen la
 ## Bloques 3D (guion → video)
 
 **🧱 Bloques 3D** (en la portada, o `bloques/`) filma historias con personajes de bloques en un mundo 3D con luces y sombras, y descarga un **MP4** vertical, horizontal o cuadrado.
-Treinta y dos mundos (barrio, plaza de pueblo, cancha, hospital, noticiero, tarima con pantalla gigante, cuartos…), más de 120 objetos, 82 acciones, 18 bailes, bebés que se cargan en brazos, público, efectos (premios, confeti, lluvia…), filtros como el sepia para los recuerdos, ropa y peinados a elegir, cámara en movimiento, música y efectos incluidos,
-y subtítulos palabra por palabra. Los cortes, las bocas y los textos siguen tu voz; también acepta un `.srt`.
+Treinta y tres mundos (barrio, plaza de pueblo, cancha, hospital, noticiero, tarima con pantalla gigante, fachadas de tiendas y de la escuela, cuartos…), más de 130 objetos, 82 acciones, 18 bailes, bebés que se cargan en brazos, público, efectos (premios, confeti, lluvia, golpes, explosiones, rayos de poder…), estatuas de piedra, oro o bronce, alas, nombres sobre la cabeza, «+$» que suben, un botón de seguir con cursor, filtros como el sepia para los recuerdos, ropa y peinados a elegir, cámara en movimiento, música y efectos incluidos,
+y subtítulos palabra por palabra que resaltan solos la palabra clave. Los cortes, las bocas y los textos siguen tu voz; también acepta un `.srt`.
 Funciona en Chrome o Edge con aceleración gráfica (WebGL 2), no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md).
 
 ## Retro 3D (guion → video)

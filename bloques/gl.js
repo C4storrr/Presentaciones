@@ -76,6 +76,7 @@
     con(x, y, z, ry, fn, s = 1) { this.entra(x, y, z, ry, s); fn(this); return this.sale(); }
     // o: r redondeo, k punta (1 recto, 0 cono), pat patrón, esc tamaño del patrón, emi luz propia, bri brillo, alfa, capa dibujo, modo dónde va el dibujo, zoom, rx ry rz
     pieza(malla, x, y, z, w, h, d, c, o = {}) {
+      if (this.mat) { const M = this.mat; c = M.tono(color(c)); if (Array.isArray(o.capa)) { const [k, f] = o.capa; o = { ...o, bri: M.o.bri, capa: [k + '|' + M.n, (g, L) => { f(g, L); tine(g, L, M.tono); }] }; } else o = o.capa ? { ...o, bri: M.o.bri } : { ...o, ...M.o }; }
       let m = mul(this.m, T(x, y, z)); if (o.ry) m = mul(m, RY(o.ry)); if (o.rz) m = mul(m, RZ(o.rz)); if (o.rx) m = mul(m, RX(o.rx));
       const al = o.alfa == null ? 1 : o.alfa, q = color(c); let M = this.L[malla], i; if (al < 1 || o.pat === 'agua') { M = new Monton(1); i = M.sitio(); this.V.push({ malla, a: M.a, p: [m[3], m[7], m[11]], r: max(w, h, d) / 2 }); } else { if (!M) M = this.L[malla] = new Monton(this.fija ? 64 : 16); i = M.sitio(); }
       const a = M.a; for (let k = 0; k < 12; k++) a[i + k] = m[k]; i += 12; let capa = -1; if (o.capa) { capa = typeof o.capa === 'number' ? o.capa : this.motor.capa(o.capa[0], o.capa[1], this.fija); if (this.fija && typeof o.capa !== 'number') this.claves.push(o.capa[0]); }
@@ -152,6 +153,8 @@ void main(){vec3 c=texture(u_a,v).rgb;float l=max(c.r,max(c.g,c.b));c*=mix(textu
  float d=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))-.5;o=vec4(c+d/255.,1.);}`;
 
   // ── El que dibuja ──
+  // tiñe una capa ya pintada (cara, corbata…) con el material de una estatua: cada píxel según lo claro que era
+  function tine(g, L, f) { const d = g.getImageData(0, 0, L, L), p = d.data, lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, srgb = (v) => { v = Math.max(0, Math.min(1, v)); return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055); }; for (let i = 0; i < p.length; i += 4) if (p[i + 3]) { const q = f([lin(p[i]), lin(p[i + 1]), lin(p[i + 2])]); p[i] = srgb(q[0]); p[i + 1] = srgb(q[1]); p[i + 2] = srgb(q[2]); } g.putImageData(d, 0, 0); }
   const LADO = 512, CAPAS = 72, NIV = 10, SOM = 2048, ATR = [[2, 4, 0], [3, 4, 4], [4, 4, 8], [5, 4, 12], [6, 4, 16], [7, 4, 20], [8, 4, 24]];
   class Pintor {
     constructor() {
