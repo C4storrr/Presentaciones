@@ -40,7 +40,8 @@ Personajes, ropa y textos siempre **propios**: no copies marcas, logotipos ni pe
 | `formato` | `vertical` (TikTok), `horizontal` (YouTube), `cuadrado` |
 | `narrador` | Quién cuenta la historia cuando `dice` es un texto suelto. Si sale en pantalla, mueve la boca |
 | `musica` | `fiesta`, `juego`, `suave`, `misterio`, `heroica`, `triste`, `urbano` (para bailar, 96 pulsos por minuto), o `{ "tema": "fiesta", "vol": 0.7 }`. Una escena puede cambiarla desde ahí, o callarla con `false` |
-| `subtitulos` | `palabra` (una a la vez), `grupo` (de dos o tres, para historias contadas con calma), `bloque` (dos renglones en mayúsculas, quietos mientras se dicen), `frase` (varias, la que suena resaltada) o `nada`; también `{ "modo", "y": 0.6, "tamano": 1, "color", "resalta", "mayusculas": true, "colores": { "canción": "#ff5a72" } }`. `colores` pinta las palabras clave |
+| `subtitulos` | `palabra` (una a la vez), `grupo` (de dos o tres, para historias contadas con calma), `bloque` (dos renglones en mayúsculas, quietos mientras se dicen), `frase` (varias, la que suena resaltada) o `nada`; también `{ "modo", "y": 0.6, "tamano": 1, "color", "resalta", "mayusculas": true, "colores": { "canción": "#ff5a72" } }`. `colores` pinta las palabras que digas; `"claves": true` (o un color, o `{ "color", "cada": 7 }`) resalta sola la palabra más importante de cada frase, como en los videos de historias |
+| `nombres` | `true` o `["ana", "leo"]`: el nombre de cada uno, pequeño, sobre su cabeza (el `nombre` del reparto). Una escena lo cambia con su propia clave `nombres` |
 | `reparto` · `escenas` | Personajes · la historia |
 | `bpm` | Ritmo de los bailes y de las luces (126 si no dices nada; 96 con `urbano`) |
 
@@ -62,7 +63,7 @@ Una escena es **un plano**. Este estilo corta cada 1 a 2,5 segundos, así que un
 | `ventanas` | `apagadas`, `encendidas`, `gente` (siluetas) o `{ "modo": "gente", "desde": 0.3, "hasta": 1.5 }`: se van encendiendo |
 | `trafico` | `false`, o cuántos carros (1 = normal) |
 | `gente` | `true` llena de invitados las fiestas del mundo; `false` las vacía. Con `"luz": "fiesta"` salen solas |
-| `textos` | `[{ "texto": "DÍA 1", "estilo": "titulo", "desde": 0, "dura": 1 }]`. Estilos: `titulo`, `cartel` (grande), `nota` (pequeño, para fuentes), `grito` (calcomanía que tiembla), `rotulo` (placa de color `fondo`; `"MES\n6"` pone el primer renglón pequeño: sirve de contador). Con `"sobre": "leo"` va encima de su cabeza y lo sigue |
+| `textos` | `[{ "texto": "DÍA 1", "estilo": "titulo", "desde": 0, "dura": 1 }]`. Estilos: `titulo`, `cartel` (grande), `nota` (pequeño, para fuentes), `grito` (calcomanía que tiembla), `rotulo` (placa de color `fondo`; `"MES\n6"` pone el primer renglón pequeño: sirve de contador). Con `"sobre": "leo"` va encima de su cabeza y lo sigue. `sube`: «+$10» que sale de `sobre` y sube (verde, 1,3 s, suena caja). `boton`: botón rojo que un cursor pulsa a la mitad; `texto2` es lo que dice después y `"cursor": false` quita el cursor |
 | `suena` | `["golpe", { "tipo": "campana", "desde": "@hora", "vol": 0.8 }]` |
 | `efectos` | Lo que pasa en el aire o sobre alguien: premio, destello, humo, signos, confeti, lluvia… (ver **Efectos**) |
 | `filtro` | Cambia toda la imagen: `recuerdo` (sepia), `blanco_y_negro`, `sueno`, `pesadilla`, `frio`, `calido`, `cinta` (video viejo). Solo vale en esa escena |
@@ -104,9 +105,10 @@ En metros: `[x, z]` o `[x, y, z]`. `x` crece a la derecha, `z` **hacia la cámar
 | `cuarto_bebe` | Cuarto infantil con cuna, oso y cuadros de cohete y luna | centro, cuna, ventana |
 | `garaje` | Patio de fiesta con radio, carro y regalos. `"carro": false`, `"radio": false` | centro, radio, carro, afuera |
 | `estudio` | Fondo liso de un `color`, para explicar cosas | centro |
+| `fachada` | Calle frente a un local con letrero, toldo y vitrina. `estilo`: escuela (ladrillo y bandera), panaderia, floreria, peluqueria, correo, comida, tienda, cafe. `letrero`, `color`, `color2`, `abre` o `abierta` | centro, acera, puerta, vitrina, calle (escuela: escalera, bandera) |
 
 **Luz:** `dia`, `pastel` (cielo durazno de cuento), `tarde` (cielo lila), `atardecer`, `ocaso`, `noche`, `fiesta` (foco de colores al ritmo), `nublado`, `terror`, `interior`, `interior_noche`, `disco`.
-A mano: `{ "tipo": "noche", "sol": [giro, alto], "astro": [giro, alto], "brillo": 1.2, "color": "#ff66cc" }`. `astro` es la luna que se ve; `sol`, de dónde viene la luz. De día hay nubes; `"nubes": false` las quita. Giro 0 = desde la cámara, 180 = desde el fondo.
+A mano: `{ "tipo": "noche", "sol": [giro, alto], "astro": [giro, alto], "brillo": 1.2, "color": "#ff66cc" }`. `astro` es la luna que se ve; `sol`, de dónde viene la luz. De día hay nubes; `"nubes": false` las quita. Giro 0 = desde la cámara, 180 = desde el fondo. `"niebla": 0.4` (de 0 a 1) pone bruma de puerto: lo lejano se pierde.
 
 ## Actores
 
@@ -117,7 +119,7 @@ A mano: `{ "tipo": "noche", "sol": [giro, alto], "astro": [giro, alto], "brillo"
 - `pasos`: lo que cambia durante el plano. `[{ "desde": "@entonces", "accion": "festeja", "cara": "risa" }, { "desde": 1.2, "hasta": [4, 1] }]`.
 - `tiene`: un objeto en la mano (`"balon"` o `{ "tipo": "vaso", "color": "#…" }`); `mano`: derecha, izquierda, ambas. Se suelta con `false`.
 - `sentado`: `true` (silla), `"suelo"` o la altura del asiento.
-- `fiesta`: `true` o un color, para ponerle gorrito. `talla`: 0.7 = niño, 2 = gigante. `aparece`, `quita`.
+- `fiesta`: `true` o un color, para ponerle gorrito. `talla`: 0.7 = niño, 2 = gigante, hasta 8 (un monumento). `aparece`, `quita`.
 - `sombrero`, `gafas`, `chupete`: en el actor o en un paso, se los pone o se los quita (`"fedora"`, `{ "tipo": "copa", "color": "#…" }`, `"anchas"` o `false`). Con `se_pone`, cambia las gafas a los 0,5 s; con `se_quita`, a los 0,3 s.
 - `en_brazos`: `"mama"`. Ese personaje lo carga contra el pecho y lo lleva a donde vaya; no hace falta `en`. Sirve para bebés y niños. En un paso, `"en_brazos": false` lo baja a su `en`.
 - **Bebé en la silla alta:** objeto `silla_bebe` en `[0, 0, -0.2]` y el bebé en `[0, 0, -0.22]` con `"sentado": 1.1`.
@@ -145,7 +147,8 @@ Lo que no pongas se elige solo, siempre igual para el mismo nombre.
 - `pelo` `{ "tipo", "color" }`: corto, hongo, rizado, mono, chongos, largo, cola, trenzas, puntas, afro, flequillo, abuela, mohicano, rapado, calvo.
 - `sombrero` `{ "tipo", "color", "emblema" }`: gorro, gorra, fiesta, copa, corona, vaquero, casco, audifonos, lazo, chef, bruja, paja, grado, fedora, soldado, boina, animal (gorro tejido con `"animal"`: rana, gato, oso, conejo o pollito). `alto`: 2 hace una chistera gigante (`copa`). Emblemas: estrella, corazon, rayo, flecha.
 - `banda`: un texto corto (`"ALCALDESA"`) o `{ "texto", "color", "color2", "tinta" }`, cruzada en el pecho y con medalla.
-- `gafas`: cuadradas, redondas, sol, anchas. `cristal`: color de los vidrios. `rasgos`: `["rubor", "pecas", "barba", "pestanas", "bigote", "barbon"]`. `cabeza`: 1.3 = cabezón. `nombre`: con tilde, para el texto de la voz.
+- `gafas`: cuadradas, redondas, sol, anchas. `cristal`: color de los vidrios. `rasgos`: `["rubor", "pecas", "barba", "pestanas", "bigote", "barbon"]`. `cabeza`: 1.3 = cabezón. `nombre`: con tilde, para el texto de la voz y para `nombres`.
+- `alas`: `angel`, `murcielago`, `hada` o `{ "tipo", "color" }`; aletean solas. `material`: `piedra`, `oro`, `bronce` o `sombra` (silueta negra) vuelve estatua a todo el personaje, cara y ropa incluidas. Con `talla` 4 a 6 es un monumento.
 
 ## Objetos y público
 
@@ -154,12 +157,12 @@ Algunos cambian: `"abierto": true` (cofre), `"abierta": true` (puerta), `"abre":
 
 - **Foto que se retrata sola:** `{ "tipo": "foto", "de": "leo" }`. `de` es un personaje, una lista, o el **nombre de una escena** (sale ese momento del video). `mundo`, `cara` y `accion` dicen cómo posa; `texto` es lo escrito detrás, y `"vuelta": true` la muestra por ese lado.
 - **Frasco que se llena:** `{ "tipo": "frasco", "de": "moneda", "lleno": [0.2, 0.9], "texto": "Viaje" }`. `lleno` es un número de 0 a 1, o de dónde a dónde se llena durante la escena. `de`: moneda, estrella, corazon, canica.
-- **Pantallas:** objeto `pantalla` (`ancho`, `alto`) o la clave `pantalla` de la escena. `modo`: `texto` (con `texto2` pequeño encima), `barras` (ecualizador), `votos` (`"datos": [["SÍ", 1], ["NO", 99]]`, y `"lleno": [0, 1]` para que el conteo suba), `corazon`, `ecografia`.
+- **Pantallas:** objeto `pantalla` (`ancho`, `alto`) o la clave `pantalla` de la escena. `modo`: `texto` (con `texto2` pequeño encima), `barras` (ecualizador), `votos` (`"datos": [["SÍ", 1], ["NO", 99]]`, y `"lleno": [0, 1]` para que el conteo suba), `corazon`, `ecografia`, `medidor` (aguja de verde a rojo: `texto` "PELIGRO", `lleno` de 0 a 1 o `[0.2, 0.95]`; pasado 0,82 tiembla).
 - **Noticias:** `periodico` (`"de": "leo"` pone su foto; `texto` titular, `texto2` nombre del diario), `telefono` gigante (`texto` con hasta seis renglones), `camara_tv`, `micro_tv` (`texto`), `podio` (`texto`).
 - **Bebé y casa:** biberon, chupete, osito, pelota_playa, bloques_letras (`texto`), silla_bebe, cuna, librero, taza, radio (`volumen`), audifonos, torta (`"texto": "1"`, el número), camilla, ecografia, cruz, arco_flores, camiseta (`texto`), esponja, prueba (`n`: rayas), diploma (`texto`), cartel (`texto`, `texto2`).
 - **En la mano:** balon, pelota, libro, cuaderno, celular, camara, vaso, helado, hamburguesa, papas, pizza, pastel, pocion, espada, escudo, varita, bandera, flor, microfono, guitarra, electrica, trofeo, medalla, billete, moneda, gema, corazon, regalo, caja, carton, cofre, letrero, globo, foto, carta (con `texto`), frasco, llave, lupa, caja_abierta.
 - **Muebles:** mesa, mesa_redonda, silla, sofa, cama, escritorio, televisor, computador, nevera, lampara, planta, parlante, pedestal, puerta, tapete, pecera, reloj (con `hora` y `corre`).
-- **Calle:** carro, bus, bicicleta, patineta, farol, semaforo, hidrante, buzon, basurero, cono, banca, arbol, pino, palma, arbusto, roca, fogata, carpa, sombrilla, flotador, canasta, marcador, cohete, ovni, camion (con `texto`), puesto (con `texto`), fuente, valla (con `ancho`).
+- **Calle:** carro, bus, bicicleta, patineta, farol, semaforo, hidrante, buzon, basurero, cono, banca, arbol, pino, palma, arbusto, roca, fogata, carpa, sombrilla, flotador, canasta, marcador, cohete, ovni, camion (con `texto`), puesto (con `texto`), fuente, valla (con `ancho`), bote, faro (`"luz": true`), avion (con `hasta` cruza el cielo), engrane (`vel`, `n` dientes), casilleros (`n`), parrilla (`n` carnes), ojos (saltones: pégalos delante de una roca u objeto; roca de escala 1.3 en `[0, 0]` → ojos en `[0, 0.62, 0.78]`).
 - **Adornos y signos:** letrero y pancarta (con `texto`), globos, banderines, bombillos (con `ancho` y `alto`), estrella, rayo, flecha, bloque, esfera, cilindro, rampa (con `ancho`, `alto`, `fondo`).
 - **Vivos:** perro, gato, pato, fantasma, dinosaurio.
 
@@ -173,6 +176,7 @@ Algunos cambian: `"abierto": true` (cofre), `"abierta": true` (puerta), `"abre":
 - `destello`: brillo corto sobre `a`. `humo`: nube que tapa un cambio (un actor que `aparece` o se transforma).
 - Signos sobre la cabeza: `exclamacion`, `pregunta`, `amor`, `musica`, `sueno`.
 - Ambiente, toda la escena: `confeti`, `nieve`, `lluvia`, `hojas`, `petalos`, `polvo`, `chispas`, `burbujas`, `corazones`. `cuantos` (hasta 500), `color`.
+- Acción: `impacto` (destello, onda y escombros en `a`), `explosion` (bola de fuego, humo y escombros, en `a` o en un punto), `poder` (rayo de energía del pecho de `a` hacia `hacia`; `color`). `"suelo": true` saca el impacto del suelo, a los pies: pisadas de un gigante.
 - Para todos: `desde`, `dura`, `vol`.
 
 ## Cámara
@@ -187,7 +191,7 @@ Algunos cambian: `"abierto": true` (cofre), `"abierta": true` (puerta), `"abre":
 - `distancia`: 0.8 más cerca, 1.5 más lejos. `lente`: 25 = teleobjetivo, 70 = gran angular. `encuadre`: `[x, y]` mueve al personaje en el cuadro.
 - A mano, para planos exactos: `{ "ojo": [0, 2, 8], "ojo2": [0, 2, 6], "mira": [0, 1, 0], "mira2": …, "lente": 48 }`. La cámara va de `ojo` a `ojo2`; `lente2` cambia el zoom y `rueda` la inclina (grados).
 
-**Sonidos:** rebote, red, chapuzon, golpe, saco, pop, viento, brillo, moneda, salto, error, campana, bocina, silbato, raya, explosion, puerta, paso, papel, aplauso, multitud, grillos, latido, rasgueo, llanto, foto, redoble, noticias. El rebote, la red, el chapuzón, los golpes de karate y la guitarra suenan solos.
+**Sonidos:** rebote, red, chapuzon, golpe, saco, pop, viento, brillo, moneda, salto, error, campana, bocina, silbato, raya, explosion, puerta, paso, papel, aplauso, multitud, grillos, latido, rasgueo, llanto, foto, redoble, noticias, caja, clic, zas, poder. El rebote, la red, el chapuzón, los golpes de karate y la guitarra suenan solos.
 
 ## Voz
 
@@ -210,5 +214,6 @@ Algunos cambian: `"abierto": true` (cofre), `"abierta": true` (puerta), `"abre":
 - **Cambia la luz para contar el tiempo**: noche, día, atardecer, en planos de medio segundo.
 - **Antes del giro, calla la música** (`"musica": false`) y deja un segundo de silencio con caras.
 - **El último plano recuerda al primero**, pero algo cambió.
+- **Historias de pueblo en primera persona**: `subtitulos` `palabra` con `claves`, `nombres` al presentar a cada uno, un `sube` («+$1») cada vez que alguien gana, un `medidor` para el miedo y un `boton` «SEGUIR» → «SIGUIENDO» al final.
 - **Contrasta**: la ropa del protagonista no debe parecerse al fondo.
 - En temas con datos, usa cifras reales y pon la fuente en un texto `nota`.
