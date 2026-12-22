@@ -32,6 +32,17 @@
     ninguno: () => {},
   };
   pon({
+    organillo: { def: { w: 0.6, d: 0.36, h: 1.3 }, hace(m, o) {   // organillo de manivela sobre un palo: tubos al frente, fleco y pajarito de juguete; sin letreros. La manivela queda a +x
+      const { w, d, h } = o, c = col(o, '#7a2c22'), a = COLOR.test(o.acento || '') ? o.acento : '#e8c040', hb = 0.4, z0 = max(0.3, h - hb - 0.03), md = { t: 'madera', c }, oc = oscuro(c, 0.22);
+      m.cil(0, 0, 0, 0.16, 0.12, 0.04, 10, { c: '#2c2420' }); m.cil(0, 0, 0.04, 0.022, 0.022, z0 - 0.06, 8, { c: '#3a2a20' });
+      m.cubo(0, 0, z0, w, d, hb, md); m.cubo(0, 0, z0 + hb, w + 0.03, d + 0.03, 0.03, { ...md, c: oc }); m.cubo(0, 0, z0 - 0.025, w + 0.02, d + 0.02, 0.025, { ...md, c: oc });
+      m.cubo(0, d / 2 + 0.003, z0 + 0.05, w - 0.08, 0.006, hb - 0.1, { c: '#1c1410' }); for (const s of [-1, 1]) m.cubo(s * (w / 2 - 0.025), d / 2 + 0.005, z0 + 0.04, 0.022, 0.01, hb - 0.08, { c: a, brillo: 0.6 });
+      for (let i = 0; i < 9; i++) { const x = (i - 4) * (w - 0.16) / 8, hp = 0.12 + 0.14 * (1 - abs(i - 4) / 4); m.cil(x, d / 2 + 0.018, z0 + 0.07, 0.013, 0.013, hp, 8, { c: '#d8b860', brillo: 0.9 }); m.cubo(x, d / 2 + 0.03, z0 + 0.09, 0.012, 0.004, 0.008, { c: '#1c1410' }); }
+      for (let i = 0; i < 14; i++) m.cubo(-w / 2 + 0.03 + i * (w - 0.06) / 13, d / 2 + 0.014, z0 - 0.085, 0.022, 0.008, 0.06, { c: i % 2 ? a : claro(c, 0.08) });
+      const y0 = z0 + hb * 0.55, k = { c: '#c8ccd4', brillo: 1 }; barra(m, [w / 2, 0, y0], [w / 2 + 0.07, 0, y0], 0.008, k); barra(m, [w / 2 + 0.07, 0, y0], [w / 2 + 0.07, 0, y0 - 0.11], 0.007, k); barra(m, [w / 2 + 0.07, 0, y0 - 0.11], [w / 2 + 0.14, 0, y0 - 0.11], 0.012, { c: '#3a2418' }, 6);
+      const p = [w * 0.18, 0, z0 + hb + 0.03], az = COLOR.test(o.color2 || '') ? o.color2 : '#58a8d8'; m.cil(p[0], p[1], p[2], 0.01, 0.01, 0.03, 6, { c: '#3a2a20' }); m.bola(p[0], p[1], p[2] + 0.06, 0.036, 0.03, { c: az, lados: 6, pisos: 4 }); m.bola(p[0] + 0.032, p[1], p[2] + 0.096, 0.021, 0.021, { c: az, lados: 6, pisos: 3 });
+      m.cubo(p[0] + 0.058, p[1], p[2] + 0.09, 0.018, 0.008, 0.008, { c: '#e8a030' }); m.cubo(p[0] - 0.05, p[1], p[2] + 0.06, 0.045, 0.03, 0.008, { c: oscuro(az, 0.3) }); for (const s of [-1, 1]) m.cubo(p[0] + 0.04, p[1] + s * 0.013, p[2] + 0.1, 0.005, 0.004, 0.006, { c: '#101010' });
+    } },
     muneco_nieve: { def: { w: 0.9, d: 0.9, h: 1.7 }, hace(m, o) {
       const k = o.h / 1.7, c = col(o, '#c8282c'), go = o.acento || '#1c1c22', N = { t: 'nieve', c: '#f2f6fc', lados: 10, pisos: 7 }, ca = { c: '#18161a' }, pa = { c: '#5c3c22' };
       for (const [z, r, rz] of [[0.36, 0.4, 0.36], [0.94, 0.3, 0.27], [1.36, 0.21, 0.2]]) m.bola(0, 0, z * k, r * k, rz * k, N);

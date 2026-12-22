@@ -15,11 +15,11 @@ Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay te
 |---|---|
 | Lo normal: historias, explicaciones con personajes, humor, deportes, baile | `bloques` |
 | Lugares, ciudades, noticias con datos, procesos, «cómo funciona…», vista isométrica | `maqueta` |
-| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 (gatos y otros animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
+| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 (personas realistas como en los juegos de PS1 y PS2, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
 | **Solo si piden** recortes de papel o estilo stop motion | `taller` |
 | **Solo si piden** pizarra o dibujos con tiza | `pizarra` |
 
-Si nombran una serie o un juego, usa el motor de técnica parecida, con personajes, textos y logotipos propios.
+Si nombran una serie o un juego, usa el motor de técnica parecida, con personajes, textos y logotipos propios. Los personajes son personas: no hagas animales con cuerpo de persona (furros) salvo que lo pidan de forma explícita.
 
 ## 2. Leer lo justo
 
