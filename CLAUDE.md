@@ -19,6 +19,7 @@ Para **historias, diálogos y chistes** con personajes de recortes, `taller/`: o
 (sin Python). Lee solo `taller/GUIA-IA.md`.
 Para una **historia rápida con personajes de bloques** (estilo videojuego), `bloques/`: otro guion JSON, admite audio y sale en MP4. Lee solo `bloques/GUIA-IA.md`.
 Para una **historia con aspecto de juego retro** (consola de los noventa), `retro3d/`: otro guion JSON, admite audio y sale en MP4. Lee solo `retro3d/GUIA-IA.md`.
+Para una **escena realista con lenguaje de cine** (plano y contraplano, eje de 180°, paneo, grúa, foco), `cine/`: usa el núcleo de `retro3d/` y trae editor de código. Lee solo `cine/GUIA-IA.md`.
 Para un **video en 3D** (isométrico o con otra perspectiva), `maqueta/`: otro guion JSON, admite audio y sale en MP4. Lee solo `maqueta/GUIA-IA.md`.
 Para **mezclar motores en un video** (pantalla partida, una reacción de bloques en medio de una explicación, un momento retro), `hibrido/`: lee `hibrido/GUIA-IA.md` y, de cada motor que uses, solo lo que necesites.
 

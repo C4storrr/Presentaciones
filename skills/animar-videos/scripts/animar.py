@@ -25,6 +25,7 @@ MOTORES = {  # carpeta: (objeto del motor, objeto de la página, para qué)
     'maqueta': ('Maqueta', 'MaquetaUI', 'ciudades, datos y procesos en una maqueta 3D'),
     'bloques': ('Bloques', 'BloquesUI', 'historias rápidas con personajes de bloques'),
     'retro3d': ('Retro3D', 'RetroUI', 'aventura, terror, cine o ambientes nostálgicos con aspecto de consola de 1996'),
+    'cine': ('Cine3D', 'CineUI', 'cine realista: tomas con nombre, plano y contraplano con el eje de 180°, paneo, grúa, cambio de foco, luz y personas realistas'),
     'hibrido': ('Hibrido', 'HibridoUI', 'mezclar motores en un video: cada escena con el suyo, pantalla partida o recuadro'),
 }
 
@@ -34,6 +35,7 @@ APARTE = {  # secciones que «guia» no enseña hasta que se piden; el resto es 
     'maqueta': ['Gráficos', 'Trazos', 'Pantalla partida', 'Mapa de calor', 'Voz, música', 'Recetas', 'Cómo dirigir', 'Cómo se filma'],
     'bloques': ['Objetos y público', 'Efectos', 'Voz', 'Cómo se dirige'],
     'retro3d': ['La consola', 'Mapas', 'Cuartos', 'Piezas de ambiente', 'Pantallas', 'Sonidos', 'Dentro de un auto', 'Voz', 'Para que el video'],
+    'cine': ['La luz realista', 'El editor de código', 'Voz', 'Errores que ya pasaron'],
     'hibrido': ['Sonido', 'Errores que ya pasaron'],
 }
 

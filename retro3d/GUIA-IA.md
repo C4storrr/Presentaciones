@@ -226,6 +226,8 @@ También puede verse **otra escena del guion** dentro de la tele:
 
 `"pantallas": { "la_sala": { "mundo": "sala", "actores": […], "camara": {…}, "dur": 6 } }` y en la pieza `"muestra": "la_sala"`.
 
+
+**Lenguaje de cine** (`lenguaje.js`, el mismo del motor Cine 3D): `"toma": "dos"` / `{ "tipo": "hombro", "de": "ana", "hacia": "luis" }` (también `establecimiento`, `contraplano`, `primer_plano`, `reaccion`, `perfil`, `subjetivo`, `nuca`), `"eje": ["ana", "luis"]` (regla de los 180°), `"camara": "cobertura"` (plano y contraplano frase a frase), `"en": 3` (corta en esa frase), `"mueve": "empuje"` (`travelling`, `grua`, `arco`…), `"paneo": 30`, `"tilt": 10`, `"estilo": "mano"`, cortes `encadenado` y `fundido_negro`. Detalles en `../cine/GUIA-IA.md`. `"consola": "cine"` da la imagen realista.
 ## Escenas
 
 | Clave | Qué es |
