@@ -35,6 +35,7 @@ listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`:
 | `elevenlabs` | La más expresiva | Clave en `ELEVENLABS_API_KEY` (de pago, con plan gratis) |
 | `kokoro` | En el computador, más robótica | `pip install kokoro-onnx numpy` y `--modelo` |
 
+Cada personaje del `reparto` puede usar otro proveedor: `"voz": { "id": "es-CO-SalomeNeural", "proveedor": "edge" }`.
 Solo se copian voces de quien dio permiso. Cada frase queda guardada: si cambias una, solo se rehace esa.
 
 ## El editor de animaciones y presentaciones
@@ -211,7 +212,7 @@ cajas de diálogo con retrato, menús, marcadores, pantallas de carga y de guard
 Con `"consola": "ps2"` pasa a la consola siguiente: más píxeles, texturas suaves, personajes redondeados con cara realista, letra limpia y resplandor.
 Con `"acabado"` hace **ambientes nostálgicos**: tiendas de madrugada, cuartos con la tele prendida y bodegones, con focos que dan sombra, vapor, pantallas que se mueven, resplandor y grano.
 Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
-no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md).
+no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md). Sabe los encuadres del cine: pantalla ancha (`"bandas": 2.39`), lente en milímetros (`mm`), ángulos (`picado`, `cenital`, `holandes`…), grúa, travelling y cambio de foco.
 
 ## Híbrido (varios motores en un video)
 

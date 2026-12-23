@@ -15,7 +15,7 @@ Si falta algo en el pedido, elige y dilo al entregar; pregunta solo si no hay te
 |---|---|
 | Lo normal: historias, explicaciones con personajes, humor, deportes, baile | `bloques` |
 | Lugares, ciudades, noticias con datos, procesos, «cómo funciona…», vista isométrica | `maqueta` |
-| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine, interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 o, con `"consola": "ps2"`, PS2 (más realista; personas realistas como en los juegos de esas consolas, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
+| Aventura, terror, nostalgia, batallas, menús de juego, planos de cine (`"bandas": 2.39`, lente `mm`, `angulo`, cambio de `foco`), interiores de auto, ambientes de noche (cuartos, tiendas, bodegones), clips cortos estilo PS1 o, con `"consola": "ps2"`, PS2 (más realista; personas realistas como en los juegos de esas consolas, animales, caballeros, navidad con nieve, «PULSA ⊗ PARA SALTAR», leyendas de redes) | `retro3d` |
 | Mezclar estilos en un video: explicación con reacciones de personajes, «si fuera un videojuego…», pantalla partida con un juego abajo, recuadro con un personaje | `hibrido` (usa los otros motores dentro) |
 | **Solo si piden** recortes de papel o estilo stop motion | `taller` |
 | **Solo si piden** pizarra o dibujos con tiza | `pizarra` |

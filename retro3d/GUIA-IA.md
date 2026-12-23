@@ -175,7 +175,26 @@ Con `acabado`, la luz se calcula por píxel, los focos hacen sombra y la consola
 
 **Muñeca.** `"estilo": "muneca"`: ojos enormes y cara de dibujo. `maquillaje`: `arlequin` o `gotico` · `"ropa": "arlequin"` · `"sombrero": "cono"` · `"collar": "gorguera"`. Va mejor con `pelo` `melena` o `largo`. Que sea un personaje tuyo, no uno conocido.
 
-**Franjas de cine.** `"bandas": 0.2` en la escena pone negro arriba y abajo.
+**Encuadres de cine.** Para que parezca una película y no un juego:
+
+- **Pantalla ancha**: `"bandas": 2.39` (en el guion para todo el video, o en una escena) deja la imagen en proporción de cine con negro arriba y abajo; también `1.85`, `2` o `"2.39:1"`. Un número menor que 1 es la parte del alto que se tapa (`0.2`). En vertical, la cámara encuadra la franja que se ve y el subtítulo cae en la banda de abajo.
+- **Lente en milímetros**: `"mm": 24` en la cámara, como en una cámara de cine: 14–18 gran angular (salas enormes, grúas), 24–35 normal ancho (pasillos, planos de situación), 50 como el ojo, 85–135 tele (primeros planos, fondo borroso y aplastado).
+- **Ángulo**: `"angulo"`: `normal`, `picado`, `picado_alto`, `aereo`, `cenital` (desde arriba, para insertos), `contrapicado`, `nadir` (desde el suelo) u `holandes` (cámara ladeada, inquietud). `altura` e `inclina` mandan si también están.
+- **Tamaños de plano**: además de los de siempre, `gran_general`, `general`, `conjunto`, `americano` (de rodillas arriba), `medio_corto`, `primer_plano`, `primerisimo` y `macro`.
+- **Movimientos**: `empuje` (acercamiento lento de dolly), `retroceso`, `travelling` (de lado), `grua` (sube y se abre), `grua_baja`, `arco` (rodea un poco), `dolly_zoom` (el vértigo).
+- **Foco**: `"foco"` es a qué distancia enfoca (metros) o a quién (`id` de un actor o `[x, y, z]`). En `a`, el foco pasa de uno a otro: `{ "foco": 2.5, "a": { "desde": 0.7, "hasta": 2, "foco": "sombra" } }` es el cambio de foco del cartel a la figura del fondo. Con `foco` el fondo se borra aunque el `acabado` no pida `desenfoque`.
+
+Planos típicos, con `ojo` y `mira` para dejarlos quietos y medidos:
+
+| Plano | Cómo |
+|---|---|
+| Situación de noche | `mm` 24–28, `ojo` lejos y a la altura de los ojos, `a` con el `ojo` 3 m más cerca (empuje lento) |
+| Simetría de pasillo | `ojo` y `mira` en el eje del pasillo (misma `x`), `mm` 24, sin `mano` |
+| Inserto cenital | `"angulo": "cenital"`, `ancho` 3–5, `"movimiento": { "tipo": "arco", "cuanto": 12 }` |
+| Marco dentro del marco | La cámara en un cuarto oscuro y una abertura de una celda hacia una sala con luz; alguien cruza al fondo |
+| Grúa sobre una sala | `mm` 18, `ojo` alto y lejos mirando al suelo, `a` más adelante y más bajo |
+| Figura pequeña | `mm` 20–24, la persona de espaldas, centrada, delante de la luz |
+| Primer plano de una mano | `ojo` casi paralelo a la pared, a un palmo, `mm` 30, `foco` a la distancia de la mano |
 
 ### Piezas de ambiente
 
@@ -265,11 +284,12 @@ Un objeto, o **una lista para cortar dentro de la escena**: `[{ "sigue": "mara",
 | Clave | Qué es |
 |---|---|
 | `sigue` · `centro` | Uno o varios `id` · `[x, y, z]`, un `id` o una marca |
-| `plano` | `panorama` 70 m, `ciudad` 40, `barrio` 24, `calle` 14, `sala` 8,5, `entero` 5, `medio` 2,9, `cerca` 1,9, `detalle` 1; o `ancho` en metros (el lado largo de la imagen) |
+| `plano` | `panorama` 70 m, `ciudad` 40, `barrio` 24, `calle` 14, `sala` 8,5, `entero` 5, `medio` 2,9, `cerca` 1,9, `detalle` 1 (y los de cine: ver **Encuadres de cine**); o `ancho` en metros (el lado largo de la imagen) |
 | `giro` `altura` | De dónde mira: giro 0 de frente, 90 desde la derecha · 0 a ras, 88 desde arriba, negativa desde abajo |
 | `vista` | Fijas: `frontal` `esquina` `lateral` `aerea` `cenital` `peaton` `contrapicado` `isometrica` `tactica` `plataformas`. Pegadas a quien sigues: `frente` `trescuartos` `perfil` `tercera` `hombro` `carrera` `heroe` `primera` |
-| `movimiento` | `acerca` `aleja` `orbita` `vuelta` `sube` `baja` `desliza` `avanza` `vertigo`, o `{ "tipo": "orbita", "cuanto": 40 }` |
+| `movimiento` | `acerca` `aleja` `orbita` `vuelta` `sube` `baja` `desliza` `avanza` `vertigo`, los de cine `empuje` `retroceso` `travelling` `grua` `grua_baja` `arco` `dolly_zoom`, o `{ "tipo": "orbita", "cuanto": 40 }` |
 | `a` | A dónde llega: `{ "ancho": 4, "giro": 60 }`, o una lista de paradas |
+| `mm` · `angulo` · `foco` | Lente de cine en milímetros · `picado`, `cenital`, `contrapicado`, `holandes`… · a qué distancia o a quién enfoca (ver **Encuadres de cine**) |
 | `ojo` `mira` | Cámara fija en un punto que mira a alguien, como las de seguridad |
 | `monta` | `id` de un vehículo: la cámara va subida en él, y `ojo` y `centro` se miden **desde el vehículo** (`x` hacia delante, `y` a su derecha, `z` arriba). El encuadre se abre o se cierra con `lente` |
 | `mano` `golpe` `lente` `inclina` `corte` | Temblor de mano (0 a 3) · sacudidas `[0.5, "@cae"]` · perspectiva (0 plana, 1.8 normal, 3 exagerada) · grados · transición de ese plano |

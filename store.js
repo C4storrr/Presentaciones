@@ -7,7 +7,7 @@
 //   presentaciones/{pid}/diapositivas/{sid}   { orden, bg, notas, el: { <id>: { z, h } } }
 //   presentaciones/{pid}/presencia/{uid}      { nombre, color, diap, sel, ts }
 
-import { firebaseConfig, opciones } from './firebase-config.js?v=2026.12.22-e';
+import { firebaseConfig, opciones } from './firebase-config.js?v=2026.12.22-f';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
 const COLORES = [210, 150, 28, 280, 340, 190, 100, 250, 12, 170];

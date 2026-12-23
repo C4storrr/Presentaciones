@@ -11,7 +11,8 @@ Proveedores ("voz": { "proveedor": … }):
 
 En el guion (opcional):
   "voz": { "proveedor": "pocket", "narrador": "lola", "velocidad": 1.1, "pronuncia": { "PK": "pe ka" } }
-  "reparto": { "rosa": { "voz": "voces/rosa.wav" }, "luis": { "voz": { "id": "es-MX-JorgeNeural", "velocidad": 1.05 } } }
+  "reparto": { "rosa": { "voz": "lola" }, "luis": { "voz": { "id": "es-MX-JorgeNeural", "proveedor": "edge", "velocidad": 1.05 } } }
+  (cada voz del reparto puede ser de otro proveedor)
   "narrador": "rosa"   (quien narra, si es del reparto)
 Con pocket, una voz es «lola» (español) o la ruta de un audio de 5 a 20 s de alguien que dio permiso;
 "modelo": "spanish_24l" suena mejor y tarda más.
@@ -122,7 +123,10 @@ class VozEdge:
     ayuda = 'Por ejemplo: es-MX-JorgeNeural, es-MX-DaliaNeural, es-CO-GonzaloNeural, es-CO-SalomeNeural, es-US-AlonsoNeural, es-US-PalomaNeural.'
 
     def __init__(self):
-        import asyncio, io, ssl, av, edge_tts, edge_tts.communicate as EC, edge_tts.voices as EV
+        try:
+            import asyncio, io, ssl, av, edge_tts, edge_tts.communicate as EC, edge_tts.voices as EV
+        except ImportError:
+            raise SystemExit('Faltan las voces de Microsoft: pip install edge-tts av numpy')
         EC.SSL_CTX = EV.SSL_CTX = ssl.create_default_context()   # certificados de Windows, con verificación
         self.asyncio, self.io, self.av, self.et = asyncio, io, av, edge_tts
         self.voices = {v['ShortName'] for v in self._reintenta(lambda: edge_tts.list_voices())}
@@ -204,6 +208,17 @@ def estira(x, v):
     return (y / np.maximum(peso, 1e-3))[:n]
 
 
+def nivela(x, db=-18.5):
+    """Sube o baja una frase hasta db dBFS al hablar; un limitador suave cuida los picos (Pocket sale bajo)."""
+    e = np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(2400) / 2400, 'same')); hab = e > 0.1 * e.max()
+    if not hab.any():
+        return x
+    x = (x * np.float32(10 ** (db / 20) / max(1e-6, float(np.sqrt(np.mean(x[hab].astype(np.float64) ** 2)))))).astype(np.float32)
+    m = np.abs(x) > 0.85
+    x[m] = np.sign(x[m]) * (0.85 + 0.1 * np.tanh((np.abs(x[m]) - 0.85) / 0.1))
+    return x
+
+
 def bordes(audio):
     """Dónde empieza y termina el sonido (para no cortar la última sílaba)."""
     e = np.sqrt(np.convolve(audio.astype(np.float64) ** 2, np.ones(240) / 240, 'same'))
@@ -269,6 +284,7 @@ class VozPocket:
 
     def frase(self, palabras, dichas, voz, velocidad, cache):
         texto = ' '.join(partes(p)[0] + d + partes(p)[2] for p, d in zip(palabras, dichas))
+        texto = re.sub(r'\s*(…|\.\.\.)', '.', texto)   # con «…» Pocket sigue murmurando sílabas sin sentido; el subtítulo conserva los puntos suspensivos
         r = self.ruta(voz); huella = voz if r is None else hashlib.sha1(r.read_bytes()).hexdigest()[:12]
         clave = hashlib.sha1(json.dumps(['pocket', self.modelo, huella, round(velocidad, 3), texto], ensure_ascii=False).encode()).hexdigest()[:16]
         f = cache / f'{clave}.npz'
@@ -300,12 +316,13 @@ class VozPocket:
             c = np.concatenate([[0], np.cumsum(sil)]) / sum(sil) * (s1 - s0) + s0
             T, modo = [(float(c[i]), float(c[i + 1])) for i in range(len(dichas))], 'sílabas'
             print(f'aviso: Whisper no entendió «{texto}»; tiempos repartidos por sílabas. Escúchala.')
-        x0, x1 = max(0.0, min(T[0][0] - ANTES, s0 - 0.02)), min(len(audio) / SR, max(T[-1][1] + 0.12, s1 + 0.05))
+        fin = T[-1][1] + 0.12 if modo == 'whisper' and s1 > T[-1][1] + 0.4 else max(T[-1][1] + 0.12, s1 + 0.05)   # sonido largo tras la última palabra: es murmullo y se corta
+        x0, x1 = max(0.0, min(T[0][0] - ANTES, s0 - 0.02)), min(len(audio) / SR, fin)
         trozo = audio[int(x0 * SR):int(x1 * SR)].copy()
-        n = min(len(trozo) // 4, int(0.006 * SR))
+        n = min(len(trozo) // 4, int(0.03 * SR if fin < s1 else 0.006 * SR))
         if n:
             trozo[:n] *= np.linspace(0, 1, n); trozo[-n:] *= np.linspace(1, 0, n)
-        return trozo, [(float(a) - x0, float(b) - x0) for a, b in T], modo, clave
+        return nivela(trozo), [(float(a) - x0, float(b) - x0) for a, b in T], modo, clave
 
 
 def clave_eleven():
@@ -440,29 +457,39 @@ def main():
     V = G.get('voz') or {}
     reparto = G.get('reparto') or {}
     prov = V.get('proveedor', 'edge')
-    if prov not in ('kokoro', 'edge', 'elevenlabs', 'pocket'):
-        raise SystemExit(f'No conozco el proveedor de voz «{prov}»: edge (voces de Microsoft), pocket (libre, en el computador), elevenlabs (con tu clave) o kokoro.')
-    vel0 = a.velocidad or float(V.get('velocidad', {'edge': 1.1, 'pocket': 1.0}.get(prov, 1.15)))
     pron = {norma(k): v for k, v in (V.get('pronuncia') or {}).items()}
+    vel_de = lambda p: a.velocidad or float(V.get('velocidad', {'edge': 1.1, 'pocket': 1.0}.get(p, 1.15)))
 
     def voz_de(quien):
+        """(voz, velocidad, proveedor) de alguien del reparto: cada voz puede ser de otro proveedor."""
         v = (reparto.get(quien) or {}).get('voz') if quien else None
         if isinstance(v, dict):
-            return v.get('id'), float(v.get('velocidad', vel0))
-        return (v, vel0) if v else (None, vel0)
+            p = v.get('proveedor', prov)
+            return v.get('id'), float(v.get('velocidad', vel_de(p))), p
+        return v or None, vel_de(prov), prov
 
     narr = G.get('narrador')
-    vn, veln = voz_de(narr)
-    narrador = (vn or V.get('narrador') or {'edge': 'es-MX-JorgeNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(prov), veln)
+    vn, veln, pn = voz_de(narr)
+    narrador = (vn or V.get('narrador') or {'edge': 'es-MX-JorgeNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(pn), veln, pn)
     if not narrador[0]:
         raise SystemExit('Falta la voz del narrador: "voz": { "narrador": "…" } (nombre o id de una voz de tu cuenta).')
-    if prov == 'kokoro' and not a.modelo:
-        raise SystemExit('Con Kokoro hace falta --modelo: la carpeta del modelo y las voces.')
-    motor = VozEdge() if prov == 'edge' else VozEleven(V.get('modelo')) if prov == 'elevenlabs' else \
-        VozPocket(V.get('modelo') or 'spanish', a.oido, Path(a.guion).resolve().parent) if prov == 'pocket' else Voz(a.modelo, V.get('acento', 'es-419'))
-    for q, (v, _) in [(None, narrador)] + [(k, voz_de(k)) for k in reparto]:
-        if v and not (motor.id_de(v) if prov == 'elevenlabs' else v in motor.voices):
-            raise SystemExit(f'No conozco la voz «{v}» ({q or "narrador"}). {motor.ayuda}')
+    motores = {}
+
+    def motor_de(p):
+        if p not in ('kokoro', 'edge', 'elevenlabs', 'pocket'):
+            raise SystemExit(f'No conozco el proveedor de voz «{p}»: edge (voces de Microsoft), pocket (libre, en el computador), elevenlabs (con tu clave) o kokoro.')
+        if p not in motores:
+            if p == 'kokoro' and not a.modelo:
+                raise SystemExit('Con Kokoro hace falta --modelo: la carpeta del modelo y las voces.')
+            mod = V.get('modelo') if p == prov else None
+            motores[p] = VozEdge() if p == 'edge' else VozEleven(mod) if p == 'elevenlabs' else \
+                VozPocket(mod or 'spanish', a.oido, Path(a.guion).resolve().parent) if p == 'pocket' else Voz(a.modelo, V.get('acento', 'es-419'))
+        return motores[p]
+
+    for q, (v, _, p) in [(None, narrador)] + [(k, voz_de(k)) for k in reparto]:
+        m = motor_de(p)
+        if v and not (m.id_de(v) if p == 'elevenlabs' else v in m.voices):
+            raise SystemExit(f'No conozco la voz «{v}» ({q or "narrador"}) en {p}. {m.ayuda}')
 
     sal = Path(a.salida); cache = sal / 'cache'; cache.mkdir(parents=True, exist_ok=True)
     pedazos, srt, informe, t = [], [], [], 0.0
@@ -472,31 +499,27 @@ def main():
         if isinstance(d, str) and d.strip():
             dichos.append((e, narr, d, esc.get('como')))
         elif isinstance(d, list):
-            dichos += [(e, x.get('quien') or narr, x.get('di') or '', x.get('como')) for x in d if isinstance(x, dict) and (x.get('di') or '').strip()]
+            dichos += [(e, x.get('quien') or narr, x.get('di') or x.get('texto') or '', x.get('como')) for x in d if isinstance(x, dict) and (x.get('di') or x.get('texto') or '').strip()]   # «di» en bloques, «texto» en retro3d
     for i, (e, quien, texto, como) in enumerate(dichos):
-        v, vel = voz_de(quien) if quien and quien != narr else (None, None)
-        v, vel = (v, vel) if v else narrador
+        v, vel, pv = voz_de(quien) if quien and quien != narr else (None, None, None)
+        v, vel, pv = (v, vel, pv) if v else narrador
         for oracion in [o for o in re.split(r'(?<=[.!?…])\s+', texto.strip()) if o]:
             palabras = [w for w in oracion.split() if norma(w)]
             if not palabras:
                 continue
             dichas = [pron.get(norma(w), partes(w)[1]) for w in palabras]
-            audio, T, modo, clave = motor.frase(palabras, dichas, v, vel, cache, como) if prov == 'elevenlabs' else motor.frase(palabras, dichas, v, vel, cache)
+            m = motores[pv]
+            audio, T, modo, clave = m.frase(palabras, dichas, v, vel, cache, como) if pv == 'elevenlabs' else m.frase(palabras, dichas, v, vel, cache)
             for w, (x, y) in zip(palabras, T):
                 srt.append((t + x, t + y, w))
             hablado = T[-1][1] - T[0][0]
-            informe.append({'escena': e + 1, 'quien': quien or 'narrador', 'voz': v, 'velocidad': vel, 'texto': oracion, 'desde': round(t, 3), 'dura': round(len(audio) / SR, 3), 'palabras_min': round(len(palabras) / hablado * 60) if hablado > 0 else None, 'fonemas': modo, 'cache': clave})
+            informe.append({'escena': e + 1, 'quien': quien or 'narrador', 'proveedor': pv, 'voz': v, 'velocidad': vel, 'texto': oracion, 'desde': round(t, 3), 'dura': round(len(audio) / SR, 3), 'palabras_min': round(len(palabras) / hablado * 60) if hablado > 0 else None, 'fonemas': modo, 'cache': clave})
             pedazos.append(audio); t += len(audio) / SR
             p = PAUSA.get(final(oracion), 0.12)
             pedazos.append(np.zeros(int(p * SR), np.float32)); t += p
     if not pedazos:
         raise SystemExit('Ninguna escena tiene "dice": no hay nada que decir.')
     voz = np.concatenate(pedazos[:-1])
-    if prov == 'pocket':   # Pocket sale bajo: la voz sube hasta ≈ −18,5 dBFS al hablar y un limitador suave cuida los picos
-        e = np.sqrt(np.convolve(voz.astype(np.float64) ** 2, np.ones(2400) / 2400, 'same')); hab = e > 0.1 * e.max()
-        voz = voz * np.float32(10 ** (-18.5 / 20) / max(1e-6, float(np.sqrt(np.mean(voz[hab].astype(np.float64) ** 2)))))
-        m = np.abs(voz) > 0.85
-        voz[m] = np.sign(voz[m]) * (0.85 + 0.1 * np.tanh((np.abs(voz[m]) - 0.85) / 0.1))
     pico = float(np.abs(voz).max()) or 1
     voz = voz * min(1.0, 0.95 / pico)
     with wave.open(str(sal / 'voz.wav'), 'wb') as f:
@@ -517,9 +540,9 @@ def main():
     hablado = sum(b - a for a, b, _ in srt)
     voces = sorted({(x['quien'], x['voz']) for x in informe})
     print(f'VOZ: {len(voz) / SR:.1f} s · {len(dichos)} frases · {len(srt)} palabras · {len(srt) / (len(voz) / SR) * 60:.0f} palabras/min contando pausas · voces: ' + ', '.join(f'{q}={v}' for q, v in voces))
-    if prov == 'elevenlabs':
-        print(f'ElevenLabs ({motor.modelo}): {motor.gastado} caracteres gastados en esta pasada; lo demás salió de la caché.')
-    if prov == 'kokoro':
+    if 'elevenlabs' in motores:
+        print(f'ElevenLabs ({motores["elevenlabs"].modelo}): {motores["elevenlabs"].gastado} caracteres gastados en esta pasada; lo demás salió de la caché.')
+    if 'kokoro' in motores:
         print('fonemas por frase entera en', sum(x['fonemas'] == 'frase' for x in informe), 'de', len(informe))
     print('en caché:', len(list(cache.glob('*.npz'))), 'frases')
 
