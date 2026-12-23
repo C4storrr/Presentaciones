@@ -6,6 +6,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 |---|---|---|---|
 | ✏️ **Pizarra** (`pizarra/`) | Explicar algo dibujándolo con tiza, al ritmo de la voz | 9:16, 16:9, 1:1 | [`pizarra/GUIA-IA.md`](pizarra/GUIA-IA.md) |
 | 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
+| 🎬 **Cine 3D** (`cine/`) | Escenas realistas con lenguaje de cine: tomas con nombre, plano y contraplano, eje de 180°, paneo, grúa y foco; editor de código en la página | 16:9, 9:16 | [`cine/GUIA-IA.md`](cine/GUIA-IA.md) |
 | 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996 o, con `"consola": "ps2"`, de la siguiente: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
 | 🧩 **Híbrido** (`hibrido/`) | Un video con varios motores: cada escena con el suyo, pantalla partida o recuadro con otro motor, cortes entre mundos y subtítulos comunes | 9:16, 16:9, 1:1 | [`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
@@ -214,6 +215,17 @@ Con `"acabado"` hace **ambientes nostálgicos**: tiendas de madrugada, cuartos c
 Las escenas, las bocas y los diálogos siguen tu voz; también acepta un `.srt`. Funciona en Chrome o Edge con aceleración gráfica (WebGL 2),
 no hay que instalar nada y no escribe en la base de datos. Guía para la IA: [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md). Sabe los encuadres del cine: pantalla ancha (`"bandas": 2.39`), lente en milímetros (`mm`), ángulos (`picado`, `cenital`, `holandes`…), grúa, travelling y cambio de foco.
 
+## Cine 3D (guion → video, con editor de código)
+
+**🎬 Cine 3D** (en la portada, o `cine/`) es el motor realista: usa todo el núcleo de Retro 3D (mundos, más de 280 piezas, personas realistas, acciones, voz, sonido y MP4)
+con la consola `cine`: 720 píxeles de alto o más, texturas filtradas, personas con más polígonos, sombras suaves, luz con caída física, oclusión ambiental,
+antialiasing y curva de tonos de cine (ACES). Habla **lenguaje de cine**: tomas con nombre (`establecimiento`, `dos`, `hombro`, `contraplano`, `primer_plano`,
+`reaccion`, `perfil`, `subjetivo`), eje de acción con la regla de los 180°, plano y contraplano automáticos frase a frase (`"camara": "cobertura"`), cortes que caen
+en una frase (`"en": 3`), paneo y tilt de verdad, empuje, travelling, grúa y arco, estilos de cámara (trípode, steadicam, en mano) y cortes de montaje
+(`encadenado`, `fundido_negro`). Los diálogos salen como subtítulos de cine. El guion se escribe en un **editor de código** con colores, números de línea,
+autocompletado según dónde está el cursor, la línea del error marcada, la lista de escenas (un clic lleva la vista previa a esa escena), fragmentos para insertar
+y atajos (Ctrl+S, Ctrl+Enter, Ctrl+D, Alt+↑↓, Ctrl+Z). Guía para la IA: [`cine/GUIA-IA.md`](cine/GUIA-IA.md). Las claves de lenguaje de cine también funcionan en Retro 3D.
+
 ## Híbrido (varios motores en un video)
 
 **🧩 Híbrido** (en la portada, o `hibrido/`) junta los motores en un solo video: cada escena dice si la filma la maqueta, los bloques, el retro o el taller.
@@ -324,6 +336,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
+- `cine/` — Cine 3D: `motor.js` (valores realistas sobre el núcleo de `retro3d/`), `editor.js` (editor de código), `ejemplo.js`; el lenguaje de cine está en `retro3d/lenguaje.js` y la luz realista en `retro3d/acabado.js`.
 - `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` y `rostro.js` (personajes y acciones), `piezas.js`, `ambiente.js`, `escenarios.js` y `maqueta-*.js` (catálogo 3D), `pantallas.js` (lo que se ve en teles y monitores), `acabado.js` (luz por píxel, sombras y color), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `hibrido/` — híbrido: `motor.js` (reparte el guion entre los motores, cortes, pantalla partida, subtítulos y sonido) e `index.html`, que carga los cuatro motores; la guía y el ejemplo.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
