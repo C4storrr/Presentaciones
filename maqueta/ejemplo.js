@@ -1,4 +1,4 @@
-// Ejemplos con personajes, rótulos, barrio y datos inventados. El último, el de Bogotá, usa datos reales con su fuente en pantalla. El último, el de Bogotá, usa datos reales con su fuente en pantalla. El último, el de Bogotá, usa datos reales con su fuente en pantalla. El último, el de Bogotá, usa datos reales con su fuente en pantalla.
+// Ejemplos con personajes, rótulos, barrio y datos inventados. El último, el de Bogotá, usa datos reales con su fuente en pantalla.
 window.GUION_EJEMPLOS = [{
   titulo: 'Pan para la abuela', bpm: 120,
   reparto: {

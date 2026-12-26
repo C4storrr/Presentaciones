@@ -161,7 +161,8 @@
   const mezclaP = (a, b, k) => { if (k >= 1) return b; const r = { ...b }; for (const q of Object.keys(b)) { if (Array.isArray(b[q])) r[q] = b[q].map((v, i) => lerp(a[q] ? a[q][i] : v, v, k)); else if (typeof b[q] === 'number' && q !== 'fijo' && q !== 'boca' && q !== 'yaw') r[q] = lerp(a[q] == null ? b[q] : a[q], b[q], k); } if (a.fijo !== b.fijo) { const z = (p) => (p.fijo < 0 ? 0.93 : p.fijo); r.fijo = lerp(z(a), z(b), k); r.roce = k; } return r; };
 
   // e: { acc, ta, prev, tp, s, vel, cara, boca, parpadea, tiene, tieneI, t, rasgo } · pon(malla, matriz, extra)
-  function dibuja(F, M, e, pon) {
+  function dibuja(F, M, e, pon) { return F.humano && window.RetroHumano ? window.RetroHumano.dibuja(F, M, e, pon, dibujaBase) : dibujaBase(F, M, e, pon); }
+  function dibujaBase(F, M, e, pon) {
     const { K, partes: X, o } = F, da = (n, t) => { if (e.s != null && e.anda && (n === 'camina' || n === 'corre')) return marcha(e.s / K.talla, e.vel > 2.6, o); const q = (A[n] || A.quieto)(t, o); if (!e.anda || ENTERAS.has(n)) return q; const m = marcha(e.s / K.talla, e.vel > 2.6, o); return { ...q, md: m.md, mi: m.mi, salto: m.salto, fijo: -1, yaw: 0, tp: q.tp + m.tp * 0.5 }; }; let p = da(e.acc, e.ta); if (e.prev && e.ta < 0.2) p = mezclaP(da(e.prev, e.tp), p, suave(e.ta / 0.2)); if (e.retoca) p = e.retoca(p);
     const giros = cadena(rotZ(p.yaw), rotY(-p.inc), rotX(p.lad)), pierna = (q, s) => { const m = cadena(tras(0, s * K.piernas, 0), rotY(q[0]), rotX(s * q[1])), c = cadena(m, tras(0, 0, -K.muslo), rotY(-q[2])), f = cadena(c, tras(0, 0, -K.canilla), rotY(q[2] - q[0] * (p.inc ? 0 : 1) + q[3] * 0.4 - (p.inc ? q[2] : 0))); return [m, c, f]; }, pd = pierna(p.md, 1), pi = pierna(p.mi, -1);
     const bajo = (f) => min(aplica(por(giros, f), [-0.07, 0, -K.suela])[2], aplica(por(giros, f), [0.16, 0, -K.suela])[2]); let z; const auto = -min(bajo(pd[2]), bajo(pi[2])); if (p.fijo >= 0) { z = p.fijo * K.cadera / 0.93 + (p.fijo < 0.6 && p.fijo > 0.35 && (e.acc === 'sienta' || e.acc === 'sienta_apoya' || e.acc === 'redobla' || e.acc === 'teclea' || e.acc === 'maneja') ? (e.asiento || 0.45) / K.talla - 0.5 * K.cadera / 0.93 + 0.09 : 0); if (p.roce != null && p.roce < 1) z = lerp(auto, z, p.roce); } else z = auto; z += p.salto;
@@ -237,5 +238,5 @@
     else { const z = 1.6 + sin(t * 2) * 0.07; pon(X.cuerpo, cadena(M1, tras(0, 0, z), rotY(mov ? -0.16 : 0))); for (let i = 0; i < 4; i++) pon(X.ala, cadena(M1, tras(0, 0, z), rotZ((i + 0.5) * PI / 2))); top(1.8); }
   }
   void cache; void hypot;
-  window.RetroFiguras = { persona, bicho, dibuja, dibujaBicho, capaCara, anillo, ACCIONES: Object.keys(A), CARAS, ROPAS, PELOS, SOMBREROS, RAZAS, BICHOS };
+  window.RetroFiguras = { persona, bicho, dibuja, dibujaBase, dibujaBicho, capaCara, anillo, ACCIONES: Object.keys(A), CARAS, ROPAS, PELOS, SOMBREROS, RAZAS, BICHOS };
 })();

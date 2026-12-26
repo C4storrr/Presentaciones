@@ -4,16 +4,19 @@ uso: python voz.py guion.json salida/ [--velocidad 1.1] [--oido carpeta-whisper]
 
 Proveedores ("voz": { "proveedor": … }):
   edge        (por defecto) voces neuronales de Microsoft, con internet.      pip install edge-tts av numpy
+              Las más naturales: en-US-AndrewMultilingualNeural (hombre) y en-US-EmmaMultilingualNeural (mujer);
+              hablan español aunque el nombre diga en-US.
   pocket      Pocket TTS de Kyutai: libre, en el computador y sin tarjeta gráfica; copia una voz
               desde un audio corto. Los tiempos los saca Whisper.            pip install pocket-tts faster-whisper numpy
   elevenlabs  la más expresiva, de pago; clave en ELEVENLABS_API_KEY.         pip install av numpy
   kokoro      en el computador, más robótica; necesita --modelo.             pip install kokoro-onnx numpy
 
 En el guion (opcional):
-  "voz": { "proveedor": "pocket", "narrador": "lola", "velocidad": 1.1, "pronuncia": { "PK": "pe ka" } }
+  "voz": { "proveedor": "edge", "narrador": "en-US-AndrewMultilingualNeural", "pronuncia": { "PK": "pe ka" } }
   "reparto": { "rosa": { "voz": "lola" }, "luis": { "voz": { "id": "es-MX-JorgeNeural", "proveedor": "edge", "velocidad": 1.05 } } }
   (cada voz del reparto puede ser de otro proveedor)
   "narrador": "rosa"   (quien narra, si es del reparto)
+La velocidad de edge es natural hasta 1,3; por defecto 1,25, el ritmo de los videos cortos. La de pocket estira el sonido y deja un timbre metálico: déjala en 1.
 Con pocket, una voz es «lola» (español) o la ruta de un audio de 5 a 20 s de alguien que dio permiso;
 "modelo": "spanish_24l" suena mejor y tarda más.
 
@@ -120,7 +123,7 @@ class Voz:
 
 class VozEdge:
     """Voces neuronales de Microsoft (las de «Leer en voz alta» de Edge). Necesitan internet; el servicio da el tiempo de cada palabra."""
-    ayuda = 'Por ejemplo: es-MX-JorgeNeural, es-MX-DaliaNeural, es-CO-GonzaloNeural, es-CO-SalomeNeural, es-US-AlonsoNeural, es-US-PalomaNeural.'
+    ayuda = 'Las más naturales, también en español: en-US-AndrewMultilingualNeural y en-US-EmmaMultilingualNeural. Con acento: es-ES-XimenaNeural, es-MX-JorgeNeural, es-MX-DaliaNeural, es-CO-GonzaloNeural, es-CO-SalomeNeural, es-US-AlonsoNeural, es-US-PalomaNeural.'
 
     def __init__(self):
         try:
@@ -132,12 +135,12 @@ class VozEdge:
         self.voices = {v['ShortName'] for v in self._reintenta(lambda: edge_tts.list_voices())}
 
     def _reintenta(self, hacer):
-        for k in range(5):
+        for k in range(3):
             try:
                 return self.asyncio.run(hacer())
             except Exception as e:
-                if k == 4:
-                    raise SystemExit(f'El servicio de voz no respondió ({type(e).__name__}). Prueba de nuevo en un rato.')
+                if k == 2:
+                    raise SystemExit(f'El servicio de voz no respondió ({type(e).__name__}). A veces falla solo una voz: prueba con otra o en un rato.')
                 time.sleep(2 + 3 * k)
 
     async def _pide(self, texto, voz, rate):
@@ -159,7 +162,7 @@ class VozEdge:
         if f.exists():
             z = np.load(f); audio, M, MT = z['audio'], z['m'], list(z['t'])
         else:
-            mp3, marcas = self._reintenta(lambda: self._pide(texto, voz, rate))
+            mp3, marcas = self._reintenta(lambda: self.asyncio.wait_for(self._pide(texto, voz, rate), 25))   # sin límite, a veces se queda colgado
             c = self.av.open(self.io.BytesIO(mp3)); r = self.av.AudioResampler(format='flt', layout='mono', rate=SR)
             audio = np.concatenate([q.to_ndarray().ravel() for fr in c.decode(c.streams.audio[0]) for q in r.resample(fr)]).astype(np.float32)
             M, MT = np.array([[a, b] for a, b, _ in marcas], np.float64).reshape(-1, 2), [t for _, _, t in marcas]
@@ -245,7 +248,7 @@ class VozPocket:
         except ImportError:
             raise SystemExit('Falta Pocket TTS: pip install pocket-tts faster-whisper')
         try:
-            self.m = TTSModel.load_model(language=modelo)
+            self.m = TTSModel.load_model(language=modelo, temp=0.7, sampler_decode_steps=4)   # con los valores de fábrica (0,3 y 1) la melodía sale plana
         except Exception as e:
             raise SystemExit(f'No pude cargar Pocket TTS «{modelo}» ({type(e).__name__}: {e}). La primera vez descarga el modelo de Hugging Face '
                              '(kyutai/pocket-tts); si pide permiso, acepta allí sus condiciones e inicia sesión con «hf auth login».')
@@ -286,7 +289,7 @@ class VozPocket:
         texto = ' '.join(partes(p)[0] + d + partes(p)[2] for p, d in zip(palabras, dichas))
         texto = re.sub(r'\s*(…|\.\.\.)', '.', texto)   # con «…» Pocket sigue murmurando sílabas sin sentido; el subtítulo conserva los puntos suspensivos
         r = self.ruta(voz); huella = voz if r is None else hashlib.sha1(r.read_bytes()).hexdigest()[:12]
-        clave = hashlib.sha1(json.dumps(['pocket', self.modelo, huella, round(velocidad, 3), texto], ensure_ascii=False).encode()).hexdigest()[:16]
+        clave = hashlib.sha1(json.dumps(['pocket', 'vivo', self.modelo, huella, round(velocidad, 3), texto], ensure_ascii=False).encode()).hexdigest()[:16]
         f = cache / f'{clave}.npz'
         if f.exists():
             z = np.load(f); audio, M, MT = z['audio'], z['m'], list(z['t'])
@@ -443,6 +446,10 @@ class VozEleven:
         return trozo, [(a - x0, b - x0) for a, b in T], self.modelo, clave
 
 
+def quien_sigue(juntos, i):
+    return juntos[i + 1][1] if i + 1 < len(juntos) else None
+
+
 def main():
     A = argparse.ArgumentParser(); A.add_argument('guion', nargs='?'); A.add_argument('salida', nargs='?'); A.add_argument('--modelo'); A.add_argument('--voces', action='store_true'); A.add_argument('--velocidad', type=float); A.add_argument('--oido', help='carpeta del modelo de Whisper (pocket)')
     a = A.parse_args()
@@ -458,7 +465,7 @@ def main():
     reparto = G.get('reparto') or {}
     prov = V.get('proveedor', 'edge')
     pron = {norma(k): v for k, v in (V.get('pronuncia') or {}).items()}
-    vel_de = lambda p: a.velocidad or float(V.get('velocidad', {'edge': 1.1, 'pocket': 1.0}.get(p, 1.15)))
+    vel_de = lambda p: a.velocidad or float(V.get('velocidad', {'edge': 1.25, 'pocket': 1.0}.get(p, 1.15)))
 
     def voz_de(quien):
         """(voz, velocidad, proveedor) de alguien del reparto: cada voz puede ser de otro proveedor."""
@@ -470,7 +477,7 @@ def main():
 
     narr = G.get('narrador')
     vn, veln, pn = voz_de(narr)
-    narrador = (vn or V.get('narrador') or {'edge': 'es-MX-JorgeNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(pn), veln, pn)
+    narrador = (vn or V.get('narrador') or {'edge': 'en-US-AndrewMultilingualNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(pn), veln, pn)
     if not narrador[0]:
         raise SystemExit('Falta la voz del narrador: "voz": { "narrador": "…" } (nombre o id de una voz de tu cuenta).')
     motores = {}
@@ -500,10 +507,21 @@ def main():
             dichos.append((e, narr, d, esc.get('como')))
         elif isinstance(d, list):
             dichos += [(e, x.get('quien') or narr, x.get('di') or x.get('texto') or '', x.get('como')) for x in d if isinstance(x, dict) and (x.get('di') or x.get('texto') or '').strip()]   # «di» en bloques, «texto» en retro3d
-    for i, (e, quien, texto, como) in enumerate(dichos):
+    # Lo seguido de una misma voz se dice de corrido: así la entonación enlaza las frases y las pausas son las suyas.
+    # Frase por frase suena a lista leída. Edge aguanta unas cuatro escenas (con textos largos se cuelga); Pocket, una o poco más.
+    juntos = []
+    for e, quien, texto, como in dichos:
+        v, vel, pv = voz_de(quien) if quien and quien != narr else (None, None, None)
+        pv = (pv if v else None) or narrador[2]; tope = {'edge': 420, 'pocket': 220}.get(pv, 0); texto = texto.strip()
+        u = juntos[-1] if juntos else None
+        if u and u[1] == quien and len(u[2]) + len(texto) < tope:
+            u[2] += ('' if u[2][-1] in '.!?…,;:' else '.') + ' ' + texto
+        else:
+            juntos.append([e, quien, texto, como])
+    for i, (e, quien, texto, como) in enumerate(juntos):
         v, vel, pv = voz_de(quien) if quien and quien != narr else (None, None, None)
         v, vel, pv = (v, vel, pv) if v else narrador
-        for oracion in [o for o in re.split(r'(?<=[.!?…])\s+', texto.strip()) if o]:
+        for oracion in ([texto.strip()] if pv in ('edge', 'pocket') else [o for o in re.split(r'(?<=[.!?…])\s+', texto.strip()) if o]):
             palabras = [w for w in oracion.split() if norma(w)]
             if not palabras:
                 continue
@@ -515,7 +533,7 @@ def main():
             hablado = T[-1][1] - T[0][0]
             informe.append({'escena': e + 1, 'quien': quien or 'narrador', 'proveedor': pv, 'voz': v, 'velocidad': vel, 'texto': oracion, 'desde': round(t, 3), 'dura': round(len(audio) / SR, 3), 'palabras_min': round(len(palabras) / hablado * 60) if hablado > 0 else None, 'fonemas': modo, 'cache': clave})
             pedazos.append(audio); t += len(audio) / SR
-            p = PAUSA.get(final(oracion), 0.12)
+            p = 0.28 if pv in ('edge', 'pocket') and quien_sigue(juntos, i) == quien else PAUSA.get(final(oracion), 0.12)
             pedazos.append(np.zeros(int(p * SR), np.float32)); t += p
     if not pedazos:
         raise SystemExit('Ninguna escena tiene "dice": no hay nada que decir.')
