@@ -8,6 +8,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 | 🧱 **Bloques 3D** (`bloques/`) | Historias rápidas con personajes de bloques, como en los videojuegos, con cámara en movimiento | 9:16, 16:9, 1:1 | [`bloques/GUIA-IA.md`](bloques/GUIA-IA.md) |
 | 🎬 **Cine 3D** (`cine/`) | Escenas realistas con lenguaje de cine: tomas con nombre, plano y contraplano, eje de 180°, paneo, grúa y foco; editor de código en la página | 16:9, 9:16 | [`cine/GUIA-IA.md`](cine/GUIA-IA.md) |
 | 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996 o, con `"consola": "ps2"`, de la siguiente: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
+| 🔦 **Terror** (`terror/`) | Historias de miedo en primera persona: linterna, celular o vela en la mano, casas, hospital, bosque, presencias y sustos, con sonido propio | 9:16, 16:9, 1:1 | [`terror/GUIA-IA.md`](terror/GUIA-IA.md) |
 | 🧩 **Híbrido** (`hibrido/`) | Un video con varios motores: cada escena con el suyo, pantalla partida o recuadro con otro motor, cortes entre mundos y subtítulos comunes | 9:16, 16:9, 1:1 | [`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
 | 🚍 **Urbe 3D** (`urbe/`) | Urbanismo e ingeniería civil con énfasis en Bogotá: TransMilenio y BRT, metro, isla de calor, sistemas constructivos, puentes, túneles y suelos | 9:16, 16:9, 1:1 | [`urbe/GUIA-IA.md`](urbe/GUIA-IA.md) |
@@ -28,11 +29,15 @@ El programa `skills/animar-videos/scripts/animar.py` también sirve suelto: `pyt
 ## Voz automática
 
 `skills/animar-videos/scripts/voz.py` lee el guion de cualquier motor (`dice`, `reparto`, `narrador`) y deja `voz.wav`, `voz.srt` y `guion-con-voz.json` con el tiempo de cada palabra,
-listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`: `python3 skills/animar-videos/scripts/voz.py guion.json salida/`. El proveedor va en el guion, `"voz": { "proveedor": "edge", "narrador": "en-US-AndrewMultilingualNeural" }`:
+listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`: `python3 skills/animar-videos/scripts/voz.py guion.json salida/`. El proveedor va en el guion, `"voz": { "proveedor": "edge", "narrador": "en-US-BrianMultilingualNeural" }`:
+
+**Voz humanizada** (`skills/animar-videos/scripts/humaniza.py`, encendido por defecto): da ritmo a cada frase según lo que dice, hace desiguales las pausas y pone respiraciones, sin cambiar el tono de la voz ni descuadrar los subtítulos.
+Se ajusta con `"humano": "suave" | "natural" | "actuado"` (o `false`) dentro de `"voz"`, y con `"como": "misterio"` en una escena. También arregla el audio de otra IA (`humaniza.py aplica voz.wav voz.srt salida/`),
+mide una voz (`mide`) y revisa si el guion suena escrito (`texto`). Guía: [`skills/animar-videos/references/voz.md`](skills/animar-videos/references/voz.md).
 
 | Proveedor | Cómo es | Qué necesita |
 |---|---|---|
-| `edge` (por defecto) | Voces neuronales de Microsoft. Las más naturales en español: `en-US-AndrewMultilingualNeural` y `en-US-EmmaMultilingualNeural`; también latinas y de España. Usa el servicio de lectura de Edge, que no es una vía oficial para programas: la oficial es Azure Speech | Internet · `pip install edge-tts av numpy` |
+| `edge` (por defecto) | Voces neuronales de Microsoft. Las más naturales en español: `en-US-BrianMultilingualNeural` y `en-US-EmmaMultilingualNeural`; también latinas y de España. Usa el servicio de lectura de Edge, que no es una vía oficial para programas: la oficial es Azure Speech | Internet · `pip install edge-tts av numpy` |
 | `pocket` | **Alternativa libre a ElevenLabs**: [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) de Kyutai (código MIT, modelo CC-BY 4.0). Voz natural en tu computador, sin tarjeta gráfica y a la velocidad del tiempo real. En español, `lola`; las del catálogo en inglés (`george`, `michael`…) también leen español. Copia una voz desde un audio de 5 a 20 s si aceptas las condiciones del modelo en Hugging Face e inicias sesión (`hf auth login`). Los tiempos de las palabras los saca Whisper | `pip install pocket-tts faster-whisper numpy`; la primera vez baja el modelo (≈220 MB) y Whisper (≈460 MB) |
 | `elevenlabs` | La más expresiva | Clave en `ELEVENLABS_API_KEY` (de pago, con plan gratis) |
 | `kokoro` | En el computador, más robótica | `pip install kokoro-onnx numpy` y `--modelo` |
@@ -193,7 +198,7 @@ cuadro por cuadro: «Para el editor» y luego **Importar JSON**. No hay que inst
 
 **🚍 Urbe 3D** (en la portada, o `urbe/`) es la Maqueta 3D para hablar de ciudad: todo va en metros y km/h. Un `corredor` levanta la vía entera (carriles, estaciones, buses que paran, carros, árboles),
 las `manzanas` la rodean de barrio, y las obras se arman por fases al ritmo de la voz. Trae buses articulados y biarticulados, SITP, metro elevado, cerros, mapa esquemático de las troncales, mapa de calor,
-siete sistemas constructivos, puentes, túnel, pilotes, pavimentos, muros de contención y ensayos de sismo y de viga. Depende de los archivos de `maqueta/`: sube las dos carpetas.
+siete sistemas constructivos, puentes, túnel, pilotes, pavimentos, la calle en corte que muestra cómo se forma un hueco y cómo se arregla, muros de contención y ensayos de sismo y de viga. Depende de los archivos de `maqueta/`: sube las dos carpetas.
 Guía para la IA: [`urbe/GUIA-IA.md`](urbe/GUIA-IA.md). Datos y fuentes: [`urbe/FUENTES.md`](urbe/FUENTES.md).
 
 ## Maqueta 3D (guion → video)
@@ -345,10 +350,11 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
-- `urbe/` — Urbe 3D: `piezas-ciudad.js`, `piezas-casas.js` y `piezas-obra.js` (catálogo de Bogotá, casas de barrio y obra), `motor.js` (metros, corredores, manzanas y secciones sobre el núcleo de `maqueta/`), `ejemplo.js`, `index.html`, la guía y las fuentes de los datos.
+- `urbe/` — Urbe 3D: `piezas-ciudad.js`, `piezas-casas.js`, `piezas-obra.js`, `piezas-noche.js` y `piezas-lugares.js` (catálogo de Bogotá, casas de barrio, obra, noche con personas y planos de cine, y lugares: La Candelaria, TransMiCable, laderas, plaza de mercado, iglesia colonial, comercio y parques), `motor.js` (metros, corredores, manzanas y secciones sobre el núcleo de `maqueta/`), `ejemplo.js`, `index.html`, la guía y las fuentes de los datos.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
 - `cine/` — Cine 3D: `motor.js` (valores realistas sobre el núcleo de `retro3d/`), `editor.js` (editor de código), `ejemplo.js`; el lenguaje de cine está en `retro3d/lenguaje.js` y la luz realista en `retro3d/acabado.js`.
 - `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` y `rostro.js` (personajes y acciones), `piezas.js`, `ambiente.js`, `escenarios.js` y `maqueta-*.js` (catálogo 3D), `pantallas.js` (lo que se ve en teles y monitores), `acabado.js` (luz por píxel, sombras y color), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
+- `terror/` — terror en primera persona, hecho desde cero: `gl.js` (WebGL 2: linterna con sombra, luz en el aire, materiales), `formas.js` (mallas), `cosas.js` (muebles y objetos), `seres.js` (presencias y manos), `lugares.js` (cuartos, puertas y caminos), `sonidos.js` (efectos y ambientes), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía.
 - `hibrido/` — híbrido: `motor.js` (reparte el guion entre los motores, cortes, pantalla partida, subtítulos y sonido) e `index.html`, que carga los cuatro motores; la guía y el ejemplo.
 - `herramientas/` — motores y scripts de animación (Python + Chrome sin interfaz; la página no los usa); `CLAUDE.md` / `AGENTS.md` — contexto para asistentes de IA.
 

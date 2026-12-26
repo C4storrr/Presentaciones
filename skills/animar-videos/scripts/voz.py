@@ -4,7 +4,7 @@ uso: python voz.py guion.json salida/ [--velocidad 1.1] [--oido carpeta-whisper]
 
 Proveedores ("voz": { "proveedor": … }):
   edge        (por defecto) voces neuronales de Microsoft, con internet.      pip install edge-tts av numpy
-              Las más naturales: en-US-AndrewMultilingualNeural (hombre) y en-US-EmmaMultilingualNeural (mujer);
+              Las más naturales: en-US-BrianMultilingualNeural (hombre) y en-US-EmmaMultilingualNeural (mujer);
               hablan español aunque el nombre diga en-US.
   pocket      Pocket TTS de Kyutai: libre, en el computador y sin tarjeta gráfica; copia una voz
               desde un audio corto. Los tiempos los saca Whisper.            pip install pocket-tts faster-whisper numpy
@@ -12,13 +12,17 @@ Proveedores ("voz": { "proveedor": … }):
   kokoro      en el computador, más robótica; necesita --modelo.             pip install kokoro-onnx numpy
 
 En el guion (opcional):
-  "voz": { "proveedor": "edge", "narrador": "en-US-AndrewMultilingualNeural", "pronuncia": { "PK": "pe ka" } }
+  "voz": { "proveedor": "edge", "narrador": "en-US-BrianMultilingualNeural", "pronuncia": { "PK": "pe ka" } }
   "reparto": { "rosa": { "voz": "lola" }, "luis": { "voz": { "id": "es-MX-JorgeNeural", "proveedor": "edge", "velocidad": 1.05 } } }
   (cada voz del reparto puede ser de otro proveedor)
   "narrador": "rosa"   (quien narra, si es del reparto)
 La velocidad de edge es natural hasta 1,3; por defecto 1,25, el ritmo de los videos cortos. La de pocket estira el sonido y deja un timbre metálico: déjala en 1.
 Con pocket, una voz es «lola» (español) o la ruta de un audio de 5 a 20 s de alguien que dio permiso;
 "modelo": "spanish_24l" suena mejor y tarda más.
+
+Humanizar (humaniza.py), encendido por defecto: ritmo según lo que dice cada frase, pausas desiguales y respiraciones.
+  "voz": { "humano": "suave" | "natural" | "actuado" }, false para quitarlo, o { "nivel", "respira", "cuarto", "semilla" }
+  Una escena o un renglón puede llevar "como": susurro, grito, emocion, triste, miedo, enojo, calma, sorpresa o misterio.
 
 Deja en salida/:
   voz.wav             la voz de todo el video, en el orden del guion
@@ -27,10 +31,15 @@ Deja en salida/:
   voz-informe.json    quién dice qué, con qué voz, y a cuántas palabras por minuto
 Cada frase se guarda en salida/cache: si cambias una, solo se rehace esa.
 """
-import argparse, difflib, hashlib, json, os, re, sys, time, unicodedata, wave
+import argparse, difflib, hashlib, json, os, re, sys, time, unicodedata, wave, contextvars
 from pathlib import Path
 
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import humaniza as H
 
 SR = 24000
 PASO = 600 / SR                      # cada unidad de duración del modelo son 25 ms
@@ -123,7 +132,7 @@ class Voz:
 
 class VozEdge:
     """Voces neuronales de Microsoft (las de «Leer en voz alta» de Edge). Necesitan internet; el servicio da el tiempo de cada palabra."""
-    ayuda = 'Las más naturales, también en español: en-US-AndrewMultilingualNeural y en-US-EmmaMultilingualNeural. Con acento: es-ES-XimenaNeural, es-MX-JorgeNeural, es-MX-DaliaNeural, es-CO-GonzaloNeural, es-CO-SalomeNeural, es-US-AlonsoNeural, es-US-PalomaNeural.'
+    ayuda = 'Las más naturales, también en español: en-US-BrianMultilingualNeural y en-US-EmmaMultilingualNeural. Con acento: es-ES-XimenaNeural, es-MX-JorgeNeural, es-MX-DaliaNeural, es-CO-GonzaloNeural, es-CO-SalomeNeural, es-US-AlonsoNeural, es-US-PalomaNeural.'
 
     def __init__(self):
         try:
@@ -132,6 +141,9 @@ class VozEdge:
             raise SystemExit('Faltan las voces de Microsoft: pip install edge-tts av numpy')
         EC.SSL_CTX = EV.SSL_CTX = ssl.create_default_context()   # certificados de Windows, con verificación
         self.asyncio, self.io, self.av, self.et = asyncio, io, av, edge_tts
+        # cada pedido lleva sus propias indicaciones aunque vayan varios a la vez
+        self.dentro, fabrica = contextvars.ContextVar('dentro', default=None), EC.mkssml
+        EC.mkssml = lambda tc, x: fabrica(tc, x) if self.dentro.get() is None else f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='{tc.voice}'>{self.dentro.get()}</voice></speak>"
         self.voices = {v['ShortName'] for v in self._reintenta(lambda: edge_tts.list_voices())}
 
     def _reintenta(self, hacer):
@@ -143,8 +155,14 @@ class VozEdge:
                     raise SystemExit(f'El servicio de voz no respondió ({type(e).__name__}). A veces falla solo una voz: prueba con otra o en un rato.')
                 time.sleep(2 + 3 * k)
 
-    async def _pide(self, texto, voz, rate):
-        audio, marcas = b'', []
+    async def _pide(self, texto, voz, rate, tramos=None):
+        """tramos: [(texto, rate)]. El servicio admite uno o dos por pedido, también dentro de una frase; con tres lo rechaza.
+        No usar su «pitch»: cambia también el timbre y la frase parece dicha por otra persona."""
+        audio, marcas, dentro = b'', [], None
+        if tramos:
+            from xml.sax.saxutils import escape
+            dentro = ''.join(f"<prosody pitch='+0Hz' rate='{r}' volume='+0%'>{escape(x)} </prosody>" for x, r in tramos)
+        self.dentro.set(dentro)
         async for c in self.et.Communicate(texto, voz, rate=rate, boundary='WordBoundary').stream():
             if c['type'] == 'audio':
                 audio += c['data']
@@ -154,19 +172,29 @@ class VozEdge:
             raise RuntimeError('sin audio')
         return audio, marcas
 
-    def frase(self, palabras, dichas, voz, velocidad, cache):
-        texto = ' '.join(partes(p)[0] + d + partes(p)[2] for p, d in zip(palabras, dichas))
-        rate = f'{round((velocidad - 1) * 100):+d}%'
-        clave = hashlib.sha1(json.dumps(['edge', voz, rate, texto], ensure_ascii=False).encode()).hexdigest()[:16]
-        f = cache / f'{clave}.npz'
+    def frase(self, palabras, dichas, voz, velocidad, cache, tramos=None):
+        """tramos: [(i, j, ritmo)], uno o dos, que cubren todas las palabras."""
+        L = [partes(p)[0] + d + partes(p)[2] for p, d in zip(palabras, dichas)]; texto = ' '.join(L)
+        paso = lambda r: f'{round((max(0.6, min(1.7, velocidad * r)) - 1) * 100):+d}%'
+        rate = paso(tramos[0][2] if tramos else 1); tr = [(' '.join(L[i:j]), paso(r)) for i, j, r in tramos] if tramos and len(tramos) > 1 else None
+        clave = hashlib.sha1(json.dumps(['edge', voz, tr or rate, texto], ensure_ascii=False).encode()).hexdigest()[:16]
+        f = cache / f'{clave}.npz'; guardar = True
         if f.exists():
             z = np.load(f); audio, M, MT = z['audio'], z['m'], list(z['t'])
         else:
-            mp3, marcas = self._reintenta(lambda: self.asyncio.wait_for(self._pide(texto, voz, rate), 25))   # sin límite, a veces se queda colgado
+            pide = lambda t: self._reintenta(lambda: self.asyncio.wait_for(self._pide(texto, voz, rate, t), 25))   # sin límite, a veces se queda colgado
+            try:
+                mp3, marcas = pide(tr)
+            except SystemExit:
+                if not tr:
+                    raise
+                mp3, marcas = pide(None); guardar = False   # si algún día deja de aceptar las indicaciones, la frase sale sin ellas
+                print(f'aviso: el servicio no aceptó el ritmo de «{texto[:50]}»; se dijo normal.')
             c = self.av.open(self.io.BytesIO(mp3)); r = self.av.AudioResampler(format='flt', layout='mono', rate=SR)
             audio = np.concatenate([q.to_ndarray().ravel() for fr in c.decode(c.streams.audio[0]) for q in r.resample(fr)]).astype(np.float32)
             M, MT = np.array([[a, b] for a, b, _ in marcas], np.float64).reshape(-1, 2), [t for _, _, t in marcas]
-            np.savez(f, audio=audio, m=M, t=np.array(MT))
+            if guardar:
+                np.savez(f, audio=audio, m=M, t=np.array(MT))
         T = empareja(dichas, M, MT, len(audio) / SR, texto, 'El servicio')
         x0, x1 = max(0.0, T[0][0] - ANTES), min(len(audio) / SR, T[-1][1] + 0.12)
         trozo = audio[int(x0 * SR):int(x1 * SR)].copy()
@@ -446,8 +474,8 @@ class VozEleven:
         return trozo, [(a - x0, b - x0) for a, b in T], self.modelo, clave
 
 
-def quien_sigue(juntos, i):
-    return juntos[i + 1][1] if i + 1 < len(juntos) else None
+def quien_sigue(pedidos, i):
+    return pedidos[i + 1][1] if i + 1 < len(pedidos) else None
 
 
 def main():
@@ -477,7 +505,7 @@ def main():
 
     narr = G.get('narrador')
     vn, veln, pn = voz_de(narr)
-    narrador = (vn or V.get('narrador') or {'edge': 'en-US-AndrewMultilingualNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(pn), veln, pn)
+    narrador = (vn or V.get('narrador') or {'edge': 'en-US-BrianMultilingualNeural', 'kokoro': 'em_alex', 'pocket': 'lola'}.get(pn), veln, pn)
     if not narrador[0]:
         raise SystemExit('Falta la voz del narrador: "voz": { "narrador": "…" } (nombre o id de una voz de tu cuenta).')
     motores = {}
@@ -508,36 +536,58 @@ def main():
         elif isinstance(d, list):
             dichos += [(e, x.get('quien') or narr, x.get('di') or x.get('texto') or '', x.get('como')) for x in d if isinstance(x, dict) and (x.get('di') or x.get('texto') or '').strip()]   # «di» en bloques, «texto» en retro3d
     # Lo seguido de una misma voz se dice de corrido: así la entonación enlaza las frases y las pausas son las suyas.
-    # Frase por frase suena a lista leída. Edge aguanta unas cuatro escenas (con textos largos se cuelga); Pocket, una o poco más.
+    # Frase por frase suena a lista leída. Edge responde siempre hasta unas 200 letras; con 420 casi siempre se cuelga. Pocket, 220.
     juntos = []
     for e, quien, texto, como in dichos:
         v, vel, pv = voz_de(quien) if quien and quien != narr else (None, None, None)
-        pv = (pv if v else None) or narrador[2]; tope = {'edge': 420, 'pocket': 220}.get(pv, 0); texto = texto.strip()
+        pv = (pv if v else None) or narrador[2]; tope = {'edge': 200, 'pocket': 220}.get(pv, 0); texto = texto.strip()
         u = juntos[-1] if juntos else None
         if u and u[1] == quien and len(u[2]) + len(texto) < tope:
             u[2] += ('' if u[2][-1] in '.!?…,;:' else '.') + ' ' + texto
         else:
             juntos.append([e, quien, texto, como])
-    for i, (e, quien, texto, como) in enumerate(juntos):
-        v, vel, pv = voz_de(quien) if quien and quien != narr else (None, None, None)
-        v, vel, pv = (v, vel, pv) if v else narrador
-        for oracion in ([texto.strip()] if pv in ('edge', 'pocket') else [o for o in re.split(r'(?<=[.!?…])\s+', texto.strip()) if o]):
-            palabras = [w for w in oracion.split() if norma(w)]
-            if not palabras:
-                continue
-            dichas = [pron.get(norma(w), partes(w)[1]) for w in palabras]
-            m = motores[pv]
-            audio, T, modo, clave = m.frase(palabras, dichas, v, vel, cache, como) if pv == 'elevenlabs' else m.frase(palabras, dichas, v, vel, cache)
-            for w, (x, y) in zip(palabras, T):
-                srt.append((t + x, t + y, w))
-            hablado = T[-1][1] - T[0][0]
-            informe.append({'escena': e + 1, 'quien': quien or 'narrador', 'proveedor': pv, 'voz': v, 'velocidad': vel, 'texto': oracion, 'desde': round(t, 3), 'dura': round(len(audio) / SR, 3), 'palabras_min': round(len(palabras) / hablado * 60) if hablado > 0 else None, 'fonemas': modo, 'cache': clave})
-            pedazos.append(audio); t += len(audio) / SR
-            p = 0.28 if pv in ('edge', 'pocket') and quien_sigue(juntos, i) == quien else PAUSA.get(final(oracion), 0.12)
-            pedazos.append(np.zeros(int(p * SR), np.float32)); t += p
+    def quien_dice(quien):
+        x = voz_de(quien) if quien and quien != narr else (None,)
+        return x if x[0] else narrador
+
+    def palabras_de(oracion):
+        palabras = [w for w in oracion.split() if norma(w)]
+        return palabras, [pron.get(norma(w), partes(w)[1]) for w in palabras]
+
+    op = H.opciones(V.get('humano', True)); PH = []; plan = []   # PH: cada palabra con su escena, su voz y su tono, para humanizar
+    if op:
+        PH = [{'w': w, 'esc': e, 'quien': q, 'como': c} for e, q, x, c in dichos for x in [x.strip()] for w in (x if x[-1] in '.!?…,;:"»)' else x + '.').split() if norma(w)]
+        plan = H.dirige(PH, op)
+        pedidos = [(o['esc'], o['quien'], o['como'], ' '.join(p['w'] for p in PH[o['i']:o['j']]), [(x - o['i'], y - o['i'], r) for x, y, r in o['tramos']])
+                   for o in H.pedidos(plan, lambda q: {'edge': (200, 2), 'pocket': (220, 0)}.get(quien_dice(q)[2], (0, 0)))]
+    else:
+        pedidos = [(e, q, c, o, None) for e, q, x, c in juntos for o in ([x.strip()] if quien_dice(q)[2] in ('edge', 'pocket') else re.split(r'(?<=[.!?…])\s+', x.strip())) if o]
+    pedidos = [q for q in pedidos if palabras_de(q[3])[0]]
+    if op and 'edge' in motores:   # de a tres por vez, a la caché: humanizar pide más trozos y uno por uno se hace largo
+        with ThreadPoolExecutor(3) as grupo:
+            list(grupo.map(lambda q: motores['edge'].frase(*palabras_de(q[3]), *quien_dice(q[1])[:2], cache, q[4]), [q for q in pedidos if quien_dice(q[1])[2] == 'edge']))
+    for i, (e, quien, como, oracion, tr) in enumerate(pedidos):
+        v, vel, pv = quien_dice(quien); palabras, dichas = palabras_de(oracion); m = motores[pv]
+        audio, T, modo, clave = m.frase(palabras, dichas, v, vel, cache, *([como] if pv == 'elevenlabs' else [tr] if pv == 'edge' else []))
+        for w, (x, y) in zip(palabras, T):
+            srt.append((t + x, t + y, w))
+        hablado = T[-1][1] - T[0][0]
+        informe.append({'escena': e + 1, 'quien': quien or 'narrador', 'proveedor': pv, 'voz': v, 'velocidad': vel, 'texto': oracion, 'desde': round(t, 3), 'dura': round(len(audio) / SR, 3), 'palabras_min': round(len(palabras) / hablado * 60) if hablado > 0 else None, 'fonemas': modo, 'cache': clave})
+        pedazos.append(audio); t += len(audio) / SR
+        p = 0.28 if pv in ('edge', 'pocket') and quien_sigue(pedidos, i) == quien else PAUSA.get(final(oracion), 0.12)
+        pedazos.append(np.zeros(int(p * SR), np.float32)); t += p
     if not pedazos:
         raise SystemExit('Ninguna escena tiene "dice": no hay nada que decir.')
-    voz = np.concatenate(pedazos[:-1])
+    voz = np.concatenate(pedazos[:-1]); aires = 0
+    if op:
+        if len(PH) != len(srt):
+            raise SystemExit(f'El plan para humanizar tiene {len(PH)} palabras y la voz {len(srt)}. Usa "humano": false y avisa de este error.')
+        F, _ = H.melodia(voz[:SR * 20].astype(np.float64)); antes = [(x, y) for x, y, _ in srt]
+        voz, T2, aires = H.acaba(voz, antes, PH, plan, op, agudo=bool((F > 0).any() and np.median(F[F > 0]) > 160))
+        srt = [(x, y, w) for (x, y), (_, _, w) in zip(T2, srt)]
+        k = 0
+        for q in informe:   # los tiempos del informe siguen a la voz nueva
+            n = len([w for w in q['texto'].split() if norma(w)]); q['desde'], q['dura'] = round(srt[k][0], 3), round(srt[k + n - 1][1] - srt[k][0], 3); k += n
     pico = float(np.abs(voz).max()) or 1
     voz = voz * min(1.0, 0.95 / pico)
     with wave.open(str(sal / 'voz.wav'), 'wb') as f:
@@ -558,6 +608,11 @@ def main():
     hablado = sum(b - a for a, b, _ in srt)
     voces = sorted({(x['quien'], x['voz']) for x in informe})
     print(f'VOZ: {len(voz) / SR:.1f} s · {len(dichos)} frases · {len(srt)} palabras · {len(srt) / (len(voz) / SR) * 60:.0f} palabras/min contando pausas · voces: ' + ', '.join(f'{q}={v}' for q, v in voces))
+    if op:
+        print(f'HUMANO ({op["nivel"]}): {len(plan)} frases en {len(pedidos)} pedidos · {aires} respiraciones · pausas de {min(o["pausa"] for o in plan[:-1] or plan):.2f} a {max(o["pausa"] for o in plan):.2f} s')
+        s = H.saltos(H.melodia(voz.astype(np.float64))[0], [(x, y) for x, y, _ in srt], plan)
+        if s:
+            print(f'TONO: cambia {np.mean(s):.1f} semitonos de una frase a la siguiente' + (' · aviso: es mucho y puede sonar a varias personas; prueba otra voz' if np.mean(s) > 1.9 else ' (normal en una lectura)'))
     if 'elevenlabs' in motores:
         print(f'ElevenLabs ({motores["elevenlabs"].modelo}): {motores["elevenlabs"].gastado} caracteres gastados en esta pasada; lo demás salió de la caché.')
     if 'kokoro' in motores:

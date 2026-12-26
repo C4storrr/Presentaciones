@@ -38,6 +38,7 @@ Personajes, ropa y textos siempre **propios**: no copies marcas, logotipos ni pe
 | Clave | Valores |
 |---|---|
 | `formato` | `vertical` (TikTok), `horizontal` (YouTube), `cuadrado` |
+| `ritmo` | Cuadros por segundo del video: 24, 30 (normal) o 60 (más fluido; tarda el doble en exportar) |
 | `narrador` | Quién cuenta la historia cuando `dice` es un texto suelto. Si sale en pantalla, mueve la boca |
 | `musica` | `fiesta`, `juego`, `suave`, `misterio`, `heroica`, `triste`, `urbano` (para bailar, 96 pulsos por minuto), o `{ "tema": "fiesta", "vol": 0.7 }`. Una escena puede cambiarla desde ahí, o callarla con `false` |
 | `subtitulos` | `palabra` (una a la vez), `grupo` (de dos o tres, para historias contadas con calma), `bloque` (dos renglones en mayúsculas, quietos mientras se dicen), `frase` (varias, la que suena resaltada) o `nada`; también `{ "modo", "y": 0.6, "tamano": 1, "color", "resalta", "mayusculas": true, "colores": { "canción": "#ff5a72" } }`. `colores` pinta las palabras que digas; `"claves": true` (o un color, o `{ "color", "cada": 7 }`) resalta sola la palabra más importante de cada frase, como en los videos de historias |
@@ -145,7 +146,7 @@ Lo que no pongas se elige solo, siempre igual para el mismo nombre.
 - `camisa` `{ "tipo", "color", "mangas", "patron", "color2", "texto", "texto2", "tinta", "numero", "figura", "cordones", "cuello", "corbata" }`. Tipos: camiseta, sudadera, camisa, overol, vestido, traje, chaleco, bata. Patrones: rayas, verticales, cuadros, lunares, confeti. Figuras: estrella, corazon, rayo, luna, punto.
 - `pantalon`: un color, o `{ "color", "patron", "vertical": "texto por la pierna", "tinta" }`.
 - `pelo` `{ "tipo", "color" }`: corto, hongo, rizado, mono, chongos, largo, cola, trenzas, puntas, afro, flequillo, abuela, mohicano, rapado, calvo.
-- `sombrero` `{ "tipo", "color", "emblema" }`: gorro, gorra, fiesta, copa, corona, vaquero, casco, audifonos, lazo, chef, bruja, paja, grado, fedora, soldado, boina, animal (gorro tejido con `"animal"`: rana, gato, oso, conejo o pollito). `alto`: 2 hace una chistera gigante (`copa`). Emblemas: estrella, corazon, rayo, flecha.
+- `sombrero` `{ "tipo", "color", "emblema" }`: gorro, gorra, fiesta, copa, corona, vaquero, vueltiao, casco, audifonos, lazo, chef, bruja, paja, grado, fedora, soldado, boina, animal (gorro tejido con `"animal"`: rana, gato, oso, conejo o pollito). `alto`: 2 hace una chistera gigante (`copa`). Emblemas: estrella, corazon, rayo, flecha.
 - `banda`: un texto corto (`"ALCALDESA"`) o `{ "texto", "color", "color2", "tinta" }`, cruzada en el pecho y con medalla.
 - `gafas`: cuadradas, redondas, sol, anchas. `cristal`: color de los vidrios. `rasgos`: `["rubor", "pecas", "barba", "pestanas", "bigote", "barbon"]`. `cabeza`: 1.3 = cabezón. `nombre`: con tilde, para el texto de la voz y para `nombres`.
 - `alas`: `angel`, `murcielago`, `hada` o `{ "tipo", "color" }`; aletean solas. `material`: `piedra`, `oro`, `bronce` o `sombra` (silueta negra) vuelve estatua a todo el personaje, cara y ropa incluidas. Con `talla` 4 a 6 es un monumento.
