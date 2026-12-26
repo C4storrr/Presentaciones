@@ -4,15 +4,15 @@
 // El editor le pasa una `api` con lo que necesita (leer diapositivas, crear, aplicar cambios…); este
 // módulo no toca la base de datos directamente.
 
-import { h, aviso, modal, confirmar, abrirMenu } from './ui.js?v=2026.12.25-d';
-import { pintarDiapositiva, leerCaja, ANCHO, ALTO, animDe, expDe, expSegura, FPS_VALIDOS, EXP_MAX } from './slides.js?v=2026.12.25-d';
+import { h, aviso, modal, confirmar, abrirMenu } from './ui.js?v=2026.12.26-k';
+import { pintarDiapositiva, leerCaja, ANCHO, ALTO, animDe, expDe, expSegura, FPS_VALIDOS, EXP_MAX } from './slides.js?v=2026.12.26-k';
 import {
   motorAnimacion, formatoTiempo, diferenciaCebolla, intermedios, transformarPiezas, unidadDe,
   piezasPersonaje, COLORES_PERSONAJE, nombreGrupoNuevo,
-} from './stopmotion-nucleo.js?v=2026.12.25-d';
-import { abrirVisor, pintarCuadros, audioSesion, elegirAudio, quitarAudio, alCambiarAudio } from './stopmotion-visor.js?v=2026.12.25-d';
-import { labiosDesdeAudio } from './stopmotion-nucleo.js?v=2026.12.25-d';
-import { abrirExportarAnimacion, descargarFotogramaPNG, descargarHTMLAnimado } from './stopmotion-exportar.js?v=2026.12.25-d';
+} from './stopmotion-nucleo.js?v=2026.12.26-k';
+import { abrirVisor, pintarCuadros, audioSesion, elegirAudio, quitarAudio, alCambiarAudio } from './stopmotion-visor.js?v=2026.12.26-k';
+import { labiosDesdeAudio } from './stopmotion-nucleo.js?v=2026.12.26-k';
+import { abrirExportarAnimacion, descargarFotogramaPNG, descargarHTMLAnimado } from './stopmotion-exportar.js?v=2026.12.26-k';
 
 const CLAVE = 'pres.sm.v1';
 const VIB_UI = [[0, 'Sin vibración'], [1, 'Vibración suave'], [2, 'Vibración media'], [3, 'Vibración fuerte']];

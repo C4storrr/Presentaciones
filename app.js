@@ -4,15 +4,15 @@
 //   #presentar/<id>[/<n>]        → modo presentar
 //   #animacion/<id>[/<n>]        → reproducir la animación stop motion (solo lectura)
 
-import { S, E } from './estado.js?v=2026.12.25-d';
-import { iniciarStore } from './store.js?v=2026.12.25-d';
-import { opciones } from './firebase-config.js?v=2026.12.25-d';
-import { $, aviso, h } from './ui.js?v=2026.12.25-d';
-import { VERSION } from './version.js?v=2026.12.25-d';
-import { entrarLista, salirLista } from './lista.js?v=2026.12.25-d';
-import { entrarEditor, salirEditor } from './editor.js?v=2026.12.25-d';
-import { entrarPresentar, salirPresentar } from './presentar.js?v=2026.12.25-d';
-import { entrarAnimacion, salirAnimacion } from './animacion.js?v=2026.12.25-d';
+import { S, E } from './estado.js?v=2026.12.26-k';
+import { iniciarStore } from './store.js?v=2026.12.26-k';
+import { opciones } from './firebase-config.js?v=2026.12.26-k';
+import { $, aviso, h } from './ui.js?v=2026.12.26-k';
+import { VERSION } from './version.js?v=2026.12.26-k';
+import { entrarLista, salirLista } from './lista.js?v=2026.12.26-k';
+import { entrarEditor, salirEditor } from './editor.js?v=2026.12.26-k';
+import { entrarPresentar, salirPresentar } from './presentar.js?v=2026.12.26-k';
+import { entrarAnimacion, salirAnimacion } from './animacion.js?v=2026.12.26-k';
 
 function referencias() {
   Object.assign(E, {

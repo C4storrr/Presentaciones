@@ -1,8 +1,8 @@
 // Modo presentar: pantalla completa, solo lectura, actualizado en vivo.
 
-import { S, E } from './estado.js?v=2026.12.25-d';
-import { pintarDiapositiva } from './slides.js?v=2026.12.25-d';
-import { aviso } from './ui.js?v=2026.12.25-d';
+import { S, E } from './estado.js?v=2026.12.26-k';
+import { pintarDiapositiva } from './slides.js?v=2026.12.26-k';
+import { aviso } from './ui.js?v=2026.12.26-k';
 
 let activo = false;
 let cableado = false;

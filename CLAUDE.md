@@ -20,9 +20,12 @@ Para **historias, diálogos y chistes** con personajes de recortes, `taller/`: o
 Para una **historia rápida con personajes de bloques** (estilo videojuego), `bloques/`: otro guion JSON, admite audio y sale en MP4. Lee solo `bloques/GUIA-IA.md`.
 Para una **historia con aspecto de juego retro** (consola de los noventa), `retro3d/`: otro guion JSON, admite audio y sale en MP4. Lee solo `retro3d/GUIA-IA.md`.
 Para una **escena realista con lenguaje de cine** (plano y contraplano, eje de 180°, paneo, grúa, foco), `cine/`: usa el núcleo de `retro3d/` y trae editor de código. Lee solo `cine/GUIA-IA.md`.
+Para una **historia de terror en primera persona** (linterna, manos, casas, presencias, sustos), `terror/`: otro guion JSON, admite audio y sale en MP4. Lee solo `terror/GUIA-IA.md`.
 Para un **video en 3D** (isométrico o con otra perspectiva), `maqueta/`: otro guion JSON, admite audio y sale en MP4. Lee solo `maqueta/GUIA-IA.md`.
 Para **urbanismo, transporte (TransMilenio, BRT, metro), isla de calor, sistemas constructivos e ingeniería civil**, sobre todo de Bogotá, `urbe/`: la maqueta en metros, con corredores, manzanas y obras por fases. Lee solo `urbe/GUIA-IA.md`; datos con fuente en `urbe/FUENTES.md`.
 Para **mezclar motores en un video** (pantalla partida, una reacción de bloques en medio de una explicación, un momento retro), `hibrido/`: lee `hibrido/GUIA-IA.md` y, de cada motor que uses, solo lo que necesites.
+
+**La voz** se genera con `skills/animar-videos/scripts/voz.py`, que la humaniza con `humaniza.py`. Si suena a robot, lee `skills/animar-videos/references/voz.md`.
 
 ## La página
 
@@ -30,7 +33,7 @@ Para **mezclar motores en un video** (pantalla partida, una reacción de bloques
   `python3 -m http.server 8000` en esta carpeta (no con doble clic).
 - **Versión y caché**: cada `import`, `<script>` y `<link>` lleva `?v=VERSION` y `version.js` exporta el mismo valor.
   Si cambias cualquier archivo de la página, sube la versión en TODOS a la vez (fuera de `herramientas/`):
-  `grep -rl "2026.12.25-d" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.12.25-d/NUEVA/g"`.
+  `grep -rl "2026.12.26-k" --include=*.js --include=*.html . | grep -v herramientas | xargs sed -i "s/2026.12.26-k/NUEVA/g"`.
   Si mezclas versiones, la página muestra un aviso rojo.
 - Archivos principales: `app.js` (rutas), `editor.js`, `store.js` (Firestore / modo local, importación en tandas),
   `slides.js` (modelo, `sanearImportado`, límites), `sanitize.js` (limpiador de HTML/CSS: la seguridad de la página),

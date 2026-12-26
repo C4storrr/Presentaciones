@@ -98,7 +98,7 @@ Todas aceptan `x, y, z, giro, escala, color, semilla, id, nieve`.
 
 ## Escena
 
-`dur` (o `pulsos`), `mundo`, `hora` (`amanecer`, `dia`, `calor`, `nublado`, `tarde`, `noche`; para que pase el tiempo, `{ "de": "dia", "a": "noche" }`), `estilo`, `camara`, `actores`, `textos`, `clima` (`nieve`, `hojas`, `lluvia`, `polvo`, `calor`: el aire tiembla),
+`dur` (o `pulsos`), `mundo`, `hora` (`amanecer`, `dia`, `despejado` = cielo azul intenso y sol alto, `calor`, `nublado`, `tarde`, `noche`; para que pase el tiempo, `{ "de": "dia", "a": "noche" }`), `estilo`, `camara`, `actores`, `textos`, `clima` (`nieve`, `hojas`, `lluvia`, `polvo`, `calor`: el aire tiembla),
 `corte`, `fundido` (`entra`, `sale`, `ambos`), `dice` (lo que se narra: sale como subtítulo y marca la duración), `cola` (segundos de aire tras la voz), `grafico`, `trazos`, `divide`, `calor`,
 `bruma` (0–1, niebla a lo lejos), `sol` (giro de las sombras, o `{ "de": 0, "a": 70 }`),
 `arma` (la ciudad brota pieza a pieza: `{ "desde": 0.1, "dur": 2 }`), `quitar` (ids de piezas que no salen),
@@ -113,7 +113,7 @@ Todas aceptan `x, y, z, giro, escala, color, semilla, id, nieve`.
 | `curva` | Ver «Curvas» |
 | `curvas` | Radio con que se redondean las esquinas (1,5 en vehículos) |
 | `salto` | Altura de un arco durante la ruta (algo que cae o se lanza) |
-| `accion` | Personas quietas: `saluda`, `habla`, `salta`, `celebra`, `sorpresa`, `senala`, `triste`, `sostiene` (brazos arriba, aguantando algo pesado). O en lista: `[[0, "quieto"], [0.8, "sorpresa"], [1.4, "habla"]]`. Al moverse caminan solas |
+| `accion` | Personas quietas: `saluda`, `habla`, `salta`, `celebra`, `sorpresa`, `senala`, `triste`, `sostiene` (brazos arriba, aguantando algo pesado), `baila`, `agobio` (se tapa los oídos). O en lista: `[[0, "quieto"], [0.8, "sorpresa"], [1.4, "habla"]]`. Al moverse caminan solas |
 | `mira` | `izquierda`, `derecha`, `fondo` (de espaldas: no se le ve la cara; no la uses si habla) |
 | `lleva`, `toma`, `suelta` | Pieza en las manos o en el techo; segundo en que la recibe y en que la suelta |
 | `aparece`, `hasta` | Cuándo entra y cuándo se va: segundos, una palabra (`"@ignorarlos"`) o el tiempo de otro actor |

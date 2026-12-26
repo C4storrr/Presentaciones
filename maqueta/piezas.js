@@ -14,7 +14,7 @@
 
   // ── Atlas de letreros (textos pintados sobre papel) ──
   class Atlas {
-    constructor() { this.n = 2048; this.c = document.createElement('canvas'); this.c.width = this.c.height = this.n; this.g = this.c.getContext('2d'); this.x = this.y = this.fila = 0; this.m = new Map(); this.lleno = false; this.version = 0; }
+    constructor(n = 2048) { this.n = n; this.c = document.createElement('canvas'); this.c.width = this.c.height = this.n; this.g = this.c.getContext('2d'); this.x = this.y = this.fila = 0; this.m = new Map(); this.lleno = false; this.version = 0; }
     pide(txt, prop, fondo, color, forma) {
       const k = [txt, prop.toFixed(2), fondo, color, forma].join('|'); if (this.m.has(k)) return this.m.get(k);
       const h = forma === 'reloj' ? 160 : 112, w = Math.min(1000, Math.round(h * prop)), g = this.g;
