@@ -10,6 +10,7 @@ Página web (sin servidor propio) para **producir videos para TikTok y YouTube**
 | 🎮 **Retro 3D** (`retro3d/`) | Historias que parecen un juego de consola de 1996 o, con `"consola": "ps2"`, de la siguiente: aventura, terror, carreras, diálogos y batallas | 9:16, 16:9, 1:1 | [`retro3d/GUIA-IA.md`](retro3d/GUIA-IA.md) |
 | 🧩 **Híbrido** (`hibrido/`) | Un video con varios motores: cada escena con el suyo, pantalla partida o recuadro con otro motor, cortes entre mundos y subtítulos comunes | 9:16, 16:9, 1:1 | [`hibrido/GUIA-IA.md`](hibrido/GUIA-IA.md) |
 | 🏙 **Maqueta 3D** (`maqueta/`) | Historias, noticias y explicaciones en un mundo de papel en 3D: isométrico y doce perspectivas más | 9:16, 16:9, 1:1 | [`maqueta/GUIA-IA.md`](maqueta/GUIA-IA.md) |
+| 🚍 **Urbe 3D** (`urbe/`) | Urbanismo e ingeniería civil con énfasis en Bogotá: TransMilenio y BRT, metro, isla de calor, sistemas constructivos, puentes, túneles y suelos | 9:16, 16:9, 1:1 | [`urbe/GUIA-IA.md`](urbe/GUIA-IA.md) |
 | ✂ **Taller de recortes** (`taller/`) | Historias y chistes con personajes de papel recortado que hablan | 9:16, 16:9, 1:1 | [`taller/GUIA-IA.md`](taller/GUIA-IA.md) |
 
 Cómo se hace un video: «Copiar guía para la IA» en la portada → pegarla en una IA con el tema → pegar el JSON que responde en el motor, o abrirlo con «Abrir guion (JSON)» →
@@ -27,17 +28,17 @@ El programa `skills/animar-videos/scripts/animar.py` también sirve suelto: `pyt
 ## Voz automática
 
 `skills/animar-videos/scripts/voz.py` lee el guion de cualquier motor (`dice`, `reparto`, `narrador`) y deja `voz.wav`, `voz.srt` y `guion-con-voz.json` con el tiempo de cada palabra,
-listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`: `python3 skills/animar-videos/scripts/voz.py guion.json salida/`. El proveedor va en el guion, `"voz": { "proveedor": "pocket", "narrador": "lola" }`:
+listo para abrirlo con «Añadir voz» o para `animar.py mp4 … --voz voz.wav`: `python3 skills/animar-videos/scripts/voz.py guion.json salida/`. El proveedor va en el guion, `"voz": { "proveedor": "edge", "narrador": "en-US-AndrewMultilingualNeural" }`:
 
 | Proveedor | Cómo es | Qué necesita |
 |---|---|---|
-| `edge` (por defecto) | Voces neuronales de Microsoft, latinas y de España | Internet · `pip install edge-tts av numpy` |
+| `edge` (por defecto) | Voces neuronales de Microsoft. Las más naturales en español: `en-US-AndrewMultilingualNeural` y `en-US-EmmaMultilingualNeural`; también latinas y de España. Usa el servicio de lectura de Edge, que no es una vía oficial para programas: la oficial es Azure Speech | Internet · `pip install edge-tts av numpy` |
 | `pocket` | **Alternativa libre a ElevenLabs**: [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) de Kyutai (código MIT, modelo CC-BY 4.0). Voz natural en tu computador, sin tarjeta gráfica y a la velocidad del tiempo real. En español, `lola`; las del catálogo en inglés (`george`, `michael`…) también leen español. Copia una voz desde un audio de 5 a 20 s si aceptas las condiciones del modelo en Hugging Face e inicias sesión (`hf auth login`). Los tiempos de las palabras los saca Whisper | `pip install pocket-tts faster-whisper numpy`; la primera vez baja el modelo (≈220 MB) y Whisper (≈460 MB) |
 | `elevenlabs` | La más expresiva | Clave en `ELEVENLABS_API_KEY` (de pago, con plan gratis) |
 | `kokoro` | En el computador, más robótica | `pip install kokoro-onnx numpy` y `--modelo` |
 
 Cada personaje del `reparto` puede usar otro proveedor: `"voz": { "id": "es-CO-SalomeNeural", "proveedor": "edge" }`.
-Solo se copian voces de quien dio permiso. Cada frase queda guardada: si cambias una, solo se rehace esa.
+Solo se copian voces de quien dio permiso. Lo seguido de una misma voz se dice de corrido, para que la entonación enlace las frases, y queda guardado: solo se rehace el trozo que cambies.
 
 ## El editor de animaciones y presentaciones
 
@@ -188,6 +189,13 @@ personas y once animales, 17 fondos, 66 objetos, acciones hechas (`camina`, `hab
 Las bocas y los planos siguen tu voz, y descarga un **MP4** vertical, horizontal o cuadrado. Los horizontales también se pueden retocar
 cuadro por cuadro: «Para el editor» y luego **Importar JSON**. No hay que instalar nada y no escribe en la base de datos. La guía para que una IA escriba el guion es [`taller/GUIA-IA.md`](taller/GUIA-IA.md).
 
+## Urbe 3D (guion → video)
+
+**🚍 Urbe 3D** (en la portada, o `urbe/`) es la Maqueta 3D para hablar de ciudad: todo va en metros y km/h. Un `corredor` levanta la vía entera (carriles, estaciones, buses que paran, carros, árboles),
+las `manzanas` la rodean de barrio, y las obras se arman por fases al ritmo de la voz. Trae buses articulados y biarticulados, SITP, metro elevado, cerros, mapa esquemático de las troncales, mapa de calor,
+siete sistemas constructivos, puentes, túnel, pilotes, pavimentos, muros de contención y ensayos de sismo y de viga. Depende de los archivos de `maqueta/`: sube las dos carpetas.
+Guía para la IA: [`urbe/GUIA-IA.md`](urbe/GUIA-IA.md). Datos y fuentes: [`urbe/FUENTES.md`](urbe/FUENTES.md).
+
 ## Maqueta 3D (guion → video)
 
 **🏙 Maqueta 3D** (en la portada, o `maqueta/`) construye un mundo de papel en 3D a partir de un guion JSON, lo filma como una miniatura
@@ -226,6 +234,8 @@ en una frase (`"en": 3`), paneo y tilt de verdad, empuje, travelling, grúa y ar
 autocompletado según dónde está el cursor, la línea del error marcada, la lista de escenas (un clic lleva la vista previa a esa escena), fragmentos para insertar
 y atajos (Ctrl+S, Ctrl+Enter, Ctrl+D, Alt+↑↓, Ctrl+Z). Guía para la IA: [`cine/GUIA-IA.md`](cine/GUIA-IA.md). Las claves de lenguaje de cine también funcionan en Retro 3D.
 
+
+Las personas de Cine 3D salen de `retro3d/humano.js`: cuerpo de una sola pieza que se dobla en las articulaciones, cara con párpados, dientes y mandíbula que habla, pelo y ropa con volumen y manos con dedos. Las claves están en `cine/GUIA-IA.md` («Las personas»). Los guiones de retro3d con consola PS1 o PS2 siguen con sus figuras de siempre.
 ## Híbrido (varios motores en un video)
 
 **🧩 Híbrido** (en la portada, o `hibrido/`) junta los motores en un solo video: cada escena dice si la filma la maqueta, los bloques, el retro o el taller.
@@ -335,6 +345,7 @@ El botón **{ } JSON** (arriba, o **Exportar → Editar el JSON de la presentaci
 - `pizarra/` — pizarra: `trazos.js` (letras y dibujos), `motor.js` (guion → video), `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `taller/` — taller de recortes: `dibujos.js` (catálogo), `motor.js` (guion → video), `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.
 - `maqueta/` — maqueta 3D: `piezas.js` y `utileria.js` (catálogo 3D), `voz.js` (sincronía y sonido), `motor.js` (guion → video), `ejemplo.js`, `index.html`, la guía y las fuentes.
+- `urbe/` — Urbe 3D: `piezas-ciudad.js`, `piezas-casas.js` y `piezas-obra.js` (catálogo de Bogotá, casas de barrio y obra), `motor.js` (metros, corredores, manzanas y secciones sobre el núcleo de `maqueta/`), `ejemplo.js`, `index.html`, la guía y las fuentes de los datos.
 - `bloques/` — bloques 3D: `gl.js` (dibujo en WebGL 2), `figuras.js` (personajes y acciones), `mundos.js`, `extras.js` y `escenarios.js` (escenarios, objetos, efectos y filtros), `sonidos.js` (efectos y música), `voz.js`, `mp4.js`, `motor.js` (guion → video), `ejemplo.js`, `index.html` y la guía para la IA.
 - `cine/` — Cine 3D: `motor.js` (valores realistas sobre el núcleo de `retro3d/`), `editor.js` (editor de código), `ejemplo.js`; el lenguaje de cine está en `retro3d/lenguaje.js` y la luz realista en `retro3d/acabado.js`.
 - `retro3d/` — retro 3D: `texturas.js`, `letras.js` (textos y menús), `figuras.js` y `rostro.js` (personajes y acciones), `piezas.js`, `ambiente.js`, `escenarios.js` y `maqueta-*.js` (catálogo 3D), `pantallas.js` (lo que se ve en teles y monitores), `acabado.js` (luz por píxel, sombras y color), `guion.js` (guion → película), `estado.js` (movimiento y cámaras), `motor.js` (dibujo en WebGL 2), `sonidos.js`, `voz.js`, `mp4.js`, `ejemplo.js`, `index.html` y la guía para la IA.

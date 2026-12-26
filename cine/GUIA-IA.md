@@ -1,4 +1,4 @@
-﻿# Cine 3D — guía para la IA
+# Cine 3D — guía para la IA
 
 Motor realista que habla **lenguaje de cine**. Usa el núcleo de `retro3d` (mundos, piezas, personas, acciones, voz, sonido y MP4),
 así que todo lo de [`../retro3d/GUIA-IA.md`](../retro3d/GUIA-IA.md) vale aquí. Este motor cambia tres cosas:
@@ -94,6 +94,22 @@ Igual que en retro3d: `mm` (lente en milímetros), `angulo` (`picado`, `contrapi
 - `"acabado"`: base `cine` (por defecto) y las de retro3d (`gris` para blanco y negro, `callejon`, `calido`…). Claves nuevas: `exposicion` (1 = normal) y `oclusion` (sombras en rincones y contactos; 0 la apaga).
 - Las sombras de los focos y el sol son suaves; las lámparas iluminan con caída física: cerca brillan mucho y se apagan rápido. Mejor varias luces medianas que una enorme.
 
+## Las personas
+
+En `cine` las personas del reparto son de una sola pieza: un cuerpo esculpido que se dobla en el cuello, los hombros, los codos, las muñecas,
+la cintura, la cadera, las rodillas y los tobillos; una cara con cuencas, nariz, labios, dientes, ojos con iris y párpados que parpadean,
+y una mandíbula que se abre al hablar; pelo, barba y gorros con volumen; manos con dedos (abiertas o en puño). Las acciones son las de retro3d.
+
+- Claves: `silueta` (`recta` / `curva`), `complexion` (`normal`, `delgada`, `fuerte`, `gorda`), `edad` (`nino` cambia la talla y la cara), `talla`, `piel`, `ojos`, `labios`, `pestanas`, `cicatriz`.
+- `pelo`: `corto`, `raya`, `atras`, `tupe`, `flequillo`, `coronilla`, `largo`, `melena`, `coleta`, `mono`, `trenzas`, `afro`, `puas`, `cresta`, `rapado`, `calvo`; color con `colorPelo`.
+- `barba`: `corta`, `larga`, `sombra` o un color; `bigote: true`; `gafas: true`.
+- `ropa`: `camiseta`, `rayas`, `arlequin`, `camisa`, `uniforme`, `sudadera`, `chaqueta`, `cuero`, `traje`, `abrigo`, `bata`, `tunica`, `armadura`, `chaleco`, `tactico`, `overol`, `vestido`, `ruana`, `sin_camisa`. Colores: `color` (la prenda de fuera), `color2` (la de dentro, p. ej. la camisa bajo la chaqueta), `pantalon`, `botas`, `falda` (true o un color).
+- `sombrero`: `gorra`, `sombrero`, `boina`, `casco`, `obrero`, `capucha`, `mago`, `corona`, `audifonos`; cualquier otro, un gorro de lana. Color con `colorSombrero`. También `bufanda`, `mochila`, `guantes`, `hombreras`, `cinta` (true o un color).
+- `cara` en el actor: `normal`, `feliz`, `triste`, `enojo`, `susto`, `dolor`, `dormido`, `picaro` (mueven cejas, comisuras, párpados y mandíbula).
+- `capa` (manto), `collar`, `insignia` y `maquillaje` todavía no salen en estas personas.
+- Animales con cuerpo de persona (`raza`) y los estilos `cabezon` o `muneca` usan las figuras de retro3d.
+- Cada persona tarda 1–3 s en armarse al abrir el guion (se arma una vez por combinación de claves). Doblar la piel cuesta unos 2 ms por persona y cuadro.
+
 ## El editor de código
 
 En la página (`cine/`), el guion se escribe en un editor con colores y números de línea:
@@ -115,6 +131,8 @@ Las escenas, los cortes con `en` y los subtítulos siguen el audio.
 - Un cuarto con una sola lámpara se ve negro en los planos cortos: añade un relleno suave (`fuerza` 0.4–0.5) cerca de la cámara.
 - `primer_plano` con un actor muy pegado a la pared: la cámara entra en la pared. Separa al actor 1,5 m o usa `distancia`.
 - `dice` como texto suelto en vez de lista: la cobertura no sabe quién habla.
+- Personas: el color de la ropa salía con bordes dentados porque se decidía comparando distancias entre capas; ahora sale de las líneas de corte (cuello, escote, mangas) y el borde se mezcla con los vecinos. Si añades una prenda, define su corte con una función, no con otra capa encima.
+- Personas: una falda o un faldón con la punta redonda se veía como una pera; ahora es un cono con el fondo cortado y la tela sigue a las dos piernas. Bajo la falda los muslos son más finos para que no asomen al andar.
 
 ## Antes de entregar
 

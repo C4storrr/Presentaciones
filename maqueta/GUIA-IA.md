@@ -57,7 +57,7 @@ No se escribe código ni se dibuja: solo se describe qué hay, quién se mueve y
 | `srt` | El contenido de un `.srt` de la voz: marca cuándo se dice cada `dice` (al cargar el archivo se pone solo) |
 | `sonido` | `false` quita los efectos (viento en los barridos, golpes, papel, brillo). También por escena |
 | `subtitulos` | `[{ "desde": 0, "hasta": 2, "texto": "…" }]` en segundos del **video entero**, o el contenido de un `.srt` |
-| `ritmo` | Posturas por segundo: 12 |
+| `ritmo` | Posturas por segundo: 12 (hecho a mano), 24, 30 o 60 (muy fluido; el MP4 sale a 60 cuadros por segundo y tarda unas cinco veces más) |
 
 ## Mundo
 
@@ -284,7 +284,7 @@ Cada foco es `[x, y, radio, −1 (fresco) a 1 (caliente)]`. Ya salen calientes e
 ## Cómo se filma una maqueta (medido en una intro de 12 planos)
 
 1. **Planos cortos.** Duraban de 1,5 a 4,1 s, con mediana de 1,8 s. Todos con corte seco.
-2. **12 posturas por segundo para todo**, también vehículos y cámara. Es lo que da el aspecto de hecho a mano. `"ritmo": 24` lo suaviza.
+2. **12 posturas por segundo para todo**, también vehículos y cámara. Es lo que da el aspecto de hecho a mano. `"ritmo": 24` lo suaviza y `60` lo deja fluido del todo.
 3. **Plano general = cámara quieta.** En las tres vistas elevadas la cámara no se movió nada: se movía un solo vehículo protagonista.
 4. **Movimiento de cámara con motivo**: seguir a alguien, descubrir la ciudad o cerrar la historia. Uno por escena.
 5. **Enfoque en franja.** La zona nítida era entre 6 y 11 veces más nítida que el borde inferior. Pon siempre `foco` en el protagonista.

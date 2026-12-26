@@ -23,6 +23,7 @@ MOTORES = {  # carpeta: (objeto del motor, objeto de la página, para qué)
     'pizarra': ('Pizarra', 'PizarraUI', 'explicar un tema dibujando con tiza'),
     'taller': ('Taller', 'TallerUI', 'historias, diálogos y chistes con recortes de papel'),
     'maqueta': ('Maqueta', 'MaquetaUI', 'ciudades, datos y procesos en una maqueta 3D'),
+    'urbe': ('Urbe', 'UrbeUI', 'urbanismo, transporte (TransMilenio y BRT), isla de calor, sistemas constructivos e ingeniería civil, en metros y con modelos de Bogotá'),
     'bloques': ('Bloques', 'BloquesUI', 'historias rápidas con personajes de bloques'),
     'retro3d': ('Retro3D', 'RetroUI', 'aventura, terror, cine o ambientes nostálgicos con aspecto de consola de 1996'),
     'cine': ('Cine3D', 'CineUI', 'cine realista: tomas con nombre, plano y contraplano con el eje de 180°, paneo, grúa, cambio de foco, luz y personas realistas'),
@@ -33,6 +34,7 @@ APARTE = {  # secciones que «guia» no enseña hasta que se piden; el resto es 
     'pizarra': ['Cómo hacer un video', 'Voz y música'],
     'taller': ['Dibujar piezas propias', 'Voz', 'Cómo dirigir'],
     'maqueta': ['Gráficos', 'Trazos', 'Pantalla partida', 'Mapa de calor', 'Voz, música', 'Recetas', 'Cómo dirigir', 'Cómo se filma'],
+    'urbe': ['Voz', 'Recetas', 'Errores que ya pasaron'],
     'bloques': ['Objetos y público', 'Efectos', 'Voz', 'Cómo se dirige'],
     'retro3d': ['La consola', 'Mapas', 'Cuartos', 'Piezas de ambiente', 'Pantallas', 'Sonidos', 'Dentro de un auto', 'Voz', 'Para que el video'],
     'cine': ['La luz realista', 'El editor de código', 'Voz', 'Errores que ya pasaron'],
@@ -243,7 +245,7 @@ def corre(que, m, guion, sal, a):
                     if v > F.get('v', 0): F['v'] = v; print(f'  {v * 25}%', flush=True)
                 elif n == 'empieza':
                     e = json.loads(b); wav = sal / 'audio.wav'
-                    cmd = [ff, '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(e['ritmo']), '-c:v', 'mjpeg', '-i', '-'] + (['-i', str(wav)] if e['audio'] else []) + ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-r', '30'] + (['-c:a', 'aac', '-b:a', '192k', '-shortest'] if e['audio'] else []) + ['-movflags', '+faststart', str(sal / 'video.mp4')]
+                    cmd = [ff, '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(e['ritmo']), '-c:v', 'mjpeg', '-i', '-'] + (['-i', str(wav)] if e['audio'] else []) + ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-r', str(max(30, e['ritmo']))] + (['-c:a', 'aac', '-b:a', '192k', '-shortest'] if e['audio'] else []) + ['-movflags', '+faststart', str(sal / 'video.mp4')]
                     F['p'] = subprocess.Popen(cmd, stdin=subprocess.PIPE)
                 elif n == 'cuadro': F['p'].stdin.write(b)
                 elif re.fullmatch(r'[a-z]+(-\d+)?\.(jpg|mp4|wav)', n): (sal / n).write_bytes(b)
