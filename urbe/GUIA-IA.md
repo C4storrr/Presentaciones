@@ -129,6 +129,84 @@ En `hueco en corte` cada estado reemplaza al anterior. La cara cortada mira a `+
 
 Sin fases: `detalle columna` (`separacion` de estribos, `descubre`), `muro contencion` (`tipo`: `voladizo`, `gravedad`, `tierra armada`, `anclado`, `gaviones`), `tunel`, `tuneladora`, `viga lanzadora`, `estacion metro`, `grua torre` (`gira`, `pluma`, `carro`, `cuelga`), `andamio`.
 
+**El suelo que se hunde** (`piezas-suelo.js`; esquemas exagerados, escríbelo en pantalla). Tiempos propios: `"baja": { "desde": "@aplasta", "dur": 1.7, "m": 4, "ya": 0 }`, donde `m` son los metros que baja y `ya` lo que había bajado antes de la escena.
+
+| Pieza | Claves |
+|---|---|
+| `suelo blando` | corte con arena, arcilla con gotas de agua y la superficie encima. `arena`, `arcilla`, `relleno` (espesores), `gotas`, `pasto`, `baja`; `pozo` (posición en `x`) y `agua` `{desde, dur}` sacan las gotas por el tubo (`"ya": 1`: ya sin agua); `encima`: piezas que bajan con el suelo, y con `"cae": 1` llegan una a una según `cae` `{desde, cada}`; `firme`: edificio sobre pilotes, que no baja; `nivel`: línea roja del nivel original, con los postes a esa distancia del centro |
+| `entrada` | fachada fija con puerta y andén que baja y deja ver el cimiento. `baja`, `regla` (regla de 30 cm en esa `x`), `escalones` `{desde, n, cada}`, `nivel: false` quita la línea |
+| `tubo roto` | edificio firme a la izquierda, calle que `baja` a la derecha; el tubo se parte y sale agua |
+| `muro agrietado` | pared con ventana y `grieta` `{desde, dur}` |
+
+En vertical, `suelo blando` con `w` 44, `arena` 7: `{ "ancho": 48, "giro": 8, "altura": 8, "centro": [0, 4, 17] }`. `entrada` y `tubo roto` van con `"z"` de 1,4 a 2,2: por debajo de 0 el piso del mundo los tapa. Añade `"sol": { "giro": 50, "alto": 0.95 }`.
+
+**El agua de la lluvia** (`piezas-agua.js`; esquemas, dilo en pantalla). Mismos tiempos `{desde, dur, m, ya}`.
+
+| Pieza | Claves |
+|---|---|
+| `barrio bajo el rio` | casas a la izquierda (`encima`, con `x` de −19 a −4), jarillón en medio y río a la derecha. `nivel` (línea punteada a la altura del río; acepta `{desde, dur}`), `bomba` `{desde}` (caseta y tubo por encima del jarillón), `agua` (el barrio se inunda `m` metros) |
+| `sumidero` | calle cortada: el agua entra por la rejilla, cae y sigue por el tubo. `encima` (casas, con `"alza": 0.2`), `tapado` `{desde, dur}` (la basura cierra la rejilla), `agua` (la calle se llena y la basura flota) |
+| `lluvia en el suelo` | `"tipo": "pasto"` absorbe; `"pavimento"` escurre. Van juntas en un `divide` |
+| `humedal que se llena` | cuadrícula `n` × `n` de agua; `llena` `{desde, dur}` deja caer casas hasta que `quedan` tantas casillas |
+
+Con `clima: "lluvia"` usa `"hora": "nublado"`: con cielo azul la lluvia no se cree.
+
+**De dónde sale el agua** (`piezas-paramo.js`; esquemas, dilo en pantalla). Tiempos `{desde, dur, m, ya}`; para algo ya hecho al empezar: `{"desde": -9, "dur": 1}`.
+
+| Pieza | Claves |
+|---|---|
+| `paramo` | lomas con laguna, `n` frailejones y `nubes`; `bajas: true` las baja hasta las plantas, como niebla. En vertical, `"d": 60` |
+| `frailejon` | uno de cerca: `alto`, `flores`, `gotas` (se forman, resbalan y caen), `crece` `{desde, dur}` |
+| `hoja con gota` | hoja con pelos y una gota que resbala y cae (`cae`) |
+| `cordillera en corte` | Bogotá a la izquierda, La Calera en medio, páramo y Llanos a la derecha. `rio` `{desde, hasta}` baja a los Llanos; `presa`, `embalse` (`m`: 5), `tunel` se arman; `fluye` lleva el agua por el túnel. Con `"ya": 1` el agua ya viene corriendo |
+| `embalse` | cortado de frente, con presa y `regla`; `nivel` va de `ya` a `m` (1 = lleno) y deja ver el barro seco |
+| `tunel con agua` | por dentro, con el agua hacia la izquierda: `vel`, `r` |
+| `ducha` | rincón de baño; `cierra` `{desde}` gira la llave y el agua para |
+| `vasos` | `n` vasos; `llena` `{desde, cada, n}` sirve los primeros: para «siete de cada diez» |
+
+**Un edificio que se arma solo** (`piezas-montana.js`): `edificio montaña`, 80 casas que pasan de un lote a una torre y de ahí a una ladera con garaje. Ocupa 58 × 60 m y el lote queda delante, de `y` 44 a 204. Cada clave acepta `true` (ya está hecho) o `{desde, dur}` (se arma en la escena).
+
+| Clave | Qué hace |
+|---|---|
+| `modo` | `lote`, `torre` o `monte`: cómo empieza |
+| `brota`, `apila`, `escalona` | nacen las casas; vuelan del lote a la torre; la torre se corre en escalones |
+| `carros`, `patio`, `materas` | 480 carros caen en los patios; tablas y prado en cada techo; jardineras en el borde. `secas` las deja sin agua |
+| `garaje`, `ascensor` | placas de colores y carros que entran; cabina inclinada con una persona (`persona`) |
+| `tanque`, `llueve`, `nubes`, `riega` | la lluvia llena el tanque y después reverdece las materas |
+| `laminas`, `huecos`, `humo` | fachada de atrás, perforaciones que dibujan una montaña, humo que sale en `sale` |
+| `vecino`, `abiertas` | almuerzo servido en el patio de `y` 10–15, `z` 9; ventanales sin vidrio |
+
+`llano con ciudad`: alrededores planos con árboles, bloques lejanos y nubes; `claro: true` despeja el costado y la parte de atrás.
+
+**Un edificio de arriba hacia abajo** (`piezas-ugi.js`): `edificio ugi`, el de la carrera 13 con calle 40 en Bogotá. Mide 28 × 18,6 m y 69 m de alto; el lote, 34 × 28. Las claves aceptan `true` o `{desde, dur}`.
+
+| Clave | Qué hace |
+|---|---|
+| `lote`, `demuele`, `lindero` | casa vieja y bomba de gasolina; se vienen abajo; borde amarillo del lote |
+| `parqueadero`, `columnas` | carros en el piso y columnas que les caen encima; `columnas.hasta` las saca y los carros se recuperan |
+| `pilas`, `concreto` | corte de 28 m con seis pilotes cavados a mano, que luego se llenan. Va sola, en un mundo con `"suelo": "tierra"`; la calle queda en `z` 30 |
+| `nucleo` | el tronco sube con su molde y trabajadores; `ya` y `a` van de 0 a 1 para repartirlo en varias escenas; `"molde": false` lo quita |
+| `cubierta`, `plataforma` | vigas del techo que llegan por el aire; plataforma que sube con cables |
+| `losas` | pisos hechos, contados desde arriba: `ya` y `m` de 0 a 20; `"parejo": true` va a ritmo constante. La plataforma baja sola |
+| `cuelga` | tensores resaltados hasta el `piso` que digas |
+| `patio`, `vidrios`, `acabado` | obra con cerca y materiales; ventanas; torre terminada con corona y base (con `losas`, `nucleo` y `cubierta` en `true`) |
+
+La torre entera en vertical: `"vista": "peaton"`, `ancho` 116–134, `altura` 3 y `centro` en `z` 48–56, para que los números no tapen la punta. Si una escena necesita dos estados, pon dos actores: uno con `hasta` y el otro con `aparece`.
+
+**Ideas abstractas** (`piezas-ideas.js`; para filosofía, ciencia o lenguaje, en un mundo con `"suelo": "papel"`). Tiempos `{desde, dur}`.
+
+| Pieza | Claves |
+|---|---|
+| `palabras apiladas` | `palabras` (hasta 6), `colores`; `llegan` `{desde, cada}` las deja caer una sobre otra y `cae` `{desde}` tumba la torre |
+| `libro de pie` | `titulo` (texto o lista de renglones), `autor`, `color` |
+| `planta que cambia` | capullo → `flor` → `fruto`. Para una etapa ya hecha: `{"desde": -9, "dur": 1}` |
+| `idea y contrario` | un cubo que se parte desde adentro (`abre`), deja ver la esfera que llevaba y se rearma más grande con ella (`une`). `color`, `contrario` |
+| `objeto que se vacia` | una fruta que pierde el color (`colorfuera`), la forma (`formafuera`) y el tamaño (`nada`) |
+| `devenir` | bloques que aparecen y desaparecen en ola, sin parar |
+| `capas que quedan` | `n` ideas; cada una cae, aplasta la anterior y la conserva como capa. `pon` `{desde, cada}` |
+
+En vertical, `ancho` 20–30 y la `z` del centro baja (1,5–3): el objeto queda en la mitad de arriba y el subtítulo no lo tapa.
+
 **Ensayos** (son esquemas exagerados para que se vean; dilo si das un número):
 
 - Sismo en una `obra`: `"sismo": { "desde": 0.4, "hasta": "@quieto", "fuerza": 1, "periodo": 0.8, "base": "aislada" }`. Con base aislada, los aisladores se deforman y el edificio casi no.
@@ -168,6 +246,13 @@ Lo demás (curvas, `entra`, `clima`, `grafico`, `trazos`, `hora`, música) es ig
 - **Isla de calor**: perfil térmico → barrio con `calor` → materiales → árboles y techo verde.
 - **Sistema constructivo**: la obra completa al principio (gancho), y luego una escena por fase sobre `suelo` `tierra` con `valla obra` y `obrero` para dar escala. Cierra comparando dos sistemas.
 - **Suelo y cimentación**: `estratos` + `pilotes` sobre `papel`, con una `marca` por capa.
+- **Una idea filosófica**: tumba el resumen de siempre (`palabras apiladas`) → el libro → un ejemplo concreto que se transforma (`planta que cambia`) → el mecanismo (`idea y contrario`) → la palabra clave en pantalla → `capas que quedan` → pregunta.
+- **Cadena de problemas** («cómo se llegó a este edificio»): cada escena arregla lo anterior y daña otra cosa. Una sola pieza que se transforma (`edificio montaña`), `vista: "peaton"` con `altura` 5–15 para que se vea el horizonte, un cambio visible por frase y el nombre real solo al final. Para iluminar la cara de atrás (`giro` cerca de 190), `sol` con `giro` 40 a 130.
+- **Ojo con las palabras cortas en `desde`**: `@él` también encuentra «el», y `@tú` encuentra «tu». Usa una palabra única o `@riega#2`.
+- **De dónde sale el agua**: `ducha` (gancho) → `cordillera en corte` con `fluye` → `paramo` → `frailejon` → la cordillera con `rio`, `presa` y `tunel` → `embalse` → `tunel con agua` → `vasos` → `embalse` que baja → `ducha` que se cierra → `hoja con gota`.
+- **Un primer plano se pone azul al fondo**: `"bruma": 0` en la escena.
+- **Por qué se inunda**: `barrio bajo el rio` con `nivel` (gancho) → `bomba` → `sumidero` → `divide` con `lluvia en el suelo` → `sumidero` `tapado` → `humedal que se llena` → el barrio con `agua`.
+- **La ciudad se hunde**: `suelo blando` con edificios bajando (gancho) → el dato en la calle → `entrada` con `regla` → `pozo` y `agua` → `firme` → `entrada` con `escalones`.
 - **Por qué se daña una calle**: `bache` en la calle (gancho), y después `hueco en corte` con `w` 46 y `d` 7: `{ "vista": "peaton", "giro": 6, "altura": 9, "ancho": 6, "centro": [0, 3, 1.7] }`. Amarra cada estado a su palabra y repite la marca anterior justo antes para que el cambio sea rápido: `[["@hunde-0.05", "vacio8"], ["@hunde+0.2", "charco"]]`.
 - **Fachadas y cortes con luz** (cámara de frente, `giro` cerca de 0): `"sol": { "giro": 65, "alto": 0.95 }` en la escena. Sin eso, la cara que mira a la cámara queda en sombra y el video se ve oscuro.
 - **Puentes, túneles, vías**: la pieza sola sobre `papel`, por fases; después, en su lugar.

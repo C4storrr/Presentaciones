@@ -32,16 +32,17 @@ python3 scripts/animar.py guia bloques                    # lo esencial, con un 
 python3 scripts/animar.py guia bloques objetos efectos    # solo las secciones que vayas a usar
 ```
 
-Con eso basta casi siempre. Las claves cambian de un motor a otro (`dura`/`dur`, `mundo`/`fondo`), así que no escribas de memoria. No abras la guía entera ni los ejemplos (`assets/ejemplos/`, o `<motor>/ejemplo.js` en el repositorio): algunos son muy largos y solo valen la pena si algo no te sale. `references/direccion.md`, para recrear la escena de un video, para el ritmo de cada parte o si los cuadros no convencen y no sabes por qué.
+Con eso basta casi siempre. Las claves cambian de un motor a otro (`dura`/`dur`, `mundo`/`fondo`), así que no escribas de memoria. No abras la guía entera ni los ejemplos (`assets/ejemplos/`, o `<motor>/ejemplo.js` en el repositorio): algunos son muy largos y solo valen la pena si algo no te sale. `references/direccion.md`, para elegir la manera de contarlo, recrear la escena de un video, repartir el tiempo o si los cuadros no convencen y no sabes por qué.
 
 ## 3. Planear
 
 Cambiar una frase cuesta poco; rehacer escenas, mucho. Antes del JSON, decide:
 
 1. **La idea en una frase** que quien lo vea pueda repetir. Si no cabe en una, sobra algo: otra idea es otro video.
-2. **El gancho** del primer segundo, de un solo tipo: una pregunta que queda abierta («¿por qué nadie…?»), una promesa («tres trucos para…»), una imagen que no cuadra o una negación («deja de…»). Abre una duda que solo el final responde: no la contestes antes.
-3. **Los golpes**: una línea por escena con el segundo, qué se ve, qué se dice y qué cambia. El problema va rápido, la explicación pausada y el final respira.
-4. **El final** responde al gancho. Si el último cuadro se parece al primero, el video se ve en bucle.
+2. **La manera de contarla.** La primera que se te ocurre es la que se le ocurre a todos. Piensa tres que sean videos distintos, no tres títulos del mismo (tabla «Maneras de contarlo» de `references/direccion.md`), y quédate con la que un desconocido contaría después. Un caso concreto (una persona, una casa, un vaso de agua) recorre el video entero, y cada escena causa la siguiente: si las puedes cambiar de orden, es una lista.
+3. **El gancho** del primer segundo, de un solo tipo: una pregunta que queda abierta («¿por qué nadie…?»), una promesa («tres trucos para…»), una imagen que no cuadra o una negación («deja de…»). Abre una duda que solo el final responde: no la contestes antes.
+4. **Los golpes**: una línea por escena con el segundo, qué se ve, qué se dice y qué cambia. El problema va rápido, la explicación pausada y el final respira.
+5. **El final** responde al gancho. Si el último cuadro se parece al primero, el video se ve en bucle.
 
 Escribe ese plan en tu respuesta solo si el pedido es vago o dura más de 45 segundos, y sigue sin esperar salvo que pidan aprobarlo antes.
 
@@ -51,7 +52,8 @@ Escribe `guion.json` en una carpeta nueva, sin copiarlo en el chat.
 
 - **El cuadro 1 es la miniatura**: ya muestra lo más llamativo y el gancho escrito, porque casi todos empiezan a verlo sin sonido. Sin saludos, título quieto ni fundido desde negro.
 - Una idea por escena; unas 2,5 palabras por segundo (hasta 3 en historias rápidas). Algo cambia cada 2 a 4 segundos (plano, gesto, objeto o texto) y a intervalos desiguales: un compás fijo aburre.
-- **Dos capas**: `dice` es lo que se oye, en frases completas y escrito como se pronuncia (la voz hace pausa al cambiar de escena). Los carteles muestran solo la cifra, el nombre o la palabra clave, nunca la frase repetida.
+- **Dos capas**: `dice` es lo que se oye, en frases completas y escrito como se pronuncia (la voz hace pausa al cambiar de escena). Los carteles muestran solo la cifra, el nombre o la palabra clave, nunca la frase repetida. Un texto dura al menos medio segundo más 0,3 por palabra, el último 2 segundos, y se queda quieto mientras se lee.
+- **El protagonista del plano ocupa al menos el 40 %** del alto o del ancho. Algo pequeño en medio de un cuadro vacío no es un plano: acércate o dale un lugar.
 - **La voz manda el reloj**: ata los tiempos a ella (`"@palabra"`, `id.fin`…) y todo sigue en su sitio si cambia. El golpe fuerte va en la pausa justo antes de la frase que lo nombra; debajo de la voz se pierde.
 - **En vertical** cabe poco a lo ancho: junta a la gente. Caras y textos fuera del 6 % de arriba, del 17 % de abajo y del 11 % de la derecha, donde la aplicación pone sus botones. Textos en el tercio alto, subtítulos abajo, caras libres.
 - Datos: solo los que te dieron o comprobaste, con la fuente en pantalla.
@@ -62,13 +64,13 @@ Escribe `guion.json` en una carpeta nueva, sin copiarlo en el chat.
 python3 scripts/animar.py revisar bloques carpeta/guion.json
 ```
 
-1. Lee la línea **RITMO** y sus avisos: cuándo se oye la primera palabra, escenas largas o todas iguales, demasiadas palabras por segundo.
-2. Abre las hojas de contacto que indica. ¿Se entiende sin sonido? ¿Nadie tapa a quien habla, ni los subtítulos una boca o una cifra? ¿Algo sale cortado, vacío o repetido? ¿El primer cuadro sirve de miniatura?
-3. Apunta **todos** los fallos y corrígelos juntos con cambios puntuales; no reescribas el archivo entero.
+1. Lee las medidas, que ven lo que el ojo no: **RITMO** (primera palabra, escenas largas o iguales, palabras por segundo), `[lectura]` (textos que no da tiempo a leer), `[letra]`, `[zona]` y `[choque]` (pequeños, bajo los botones de la aplicación o bajo el subtítulo), `[quieto]` (nada cambia) y **SONIDO** (volumen, pico, silencios). Cada aviso es una pregunta: arréglalo o déjalo a propósito y dilo al entregar.
+2. Abre las hojas de contacto que indica. Escribiste el guion y sabes qué pasa; quien mira, no. Di en una frase qué se ve en cada cuadro, como si no conocieras el tema: lo que tengas que explicar («esas barras son espejos») está mal. Los cuadros salen del tamaño de un teléfono: lo que ahí no se lee, no se lee. ¿Se entiende tapando los textos? ¿Nadie tapa a quien habla, ni los subtítulos una boca o una cifra? ¿Algo sale cortado, vacío o repetido? ¿El primer cuadro sirve de miniatura?
+3. Apunta **todos** los fallos así: `4,2 s · qué pasa → cambio exacto`. Primero lo que impide entender, luego lo que aburre, al final los adornos. Corrígelos juntos con cambios puntuales; no reescribas el archivo entero ni le pongas nota al video: una nota no arregla nada.
 4. Revisa otra vez: la hoja trae solo las escenas que cambiaron (`--todo` las muestra todas). Dos o tres vueltas es lo normal; para cuando no quede ningún fallo que se note.
 5. Solo si un cuadro se ve dudoso en pequeño: `ver bloques carpeta/guion.json --tiempos 3.2,7.5`.
 
-Si no puedes abrir imágenes, dilo al entregar.
+Si piden un cambio con palabras vagas («va muy rápido», «parecen diapositivas»), mira «Si piden…» en `references/direccion.md`. Si no puedes abrir imágenes, dilo al entregar.
 
 ## 6. Entregar
 

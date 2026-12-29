@@ -57,11 +57,11 @@ Los muebles se arriman solos a la pared más cercana y miran hacia el cuarto; lo
 | `lugar` | Uno incluido o uno tuyo |
 | `dice` | La narración, o una lista `[{ "quien": "mama", "di": "¿Eres tú?" }]`. Sin narración, pon `dura` |
 | `antes` · `despues` | Segundos callados antes y después de la voz. Úsalos: el miedo necesita silencio |
-| `hora` | `noche`, `luna llena`, `sin luna`, `niebla`, `tormenta`, `atardecer`, `dia` |
+| `hora` | `noche`, `luna llena`, `sin luna`, `niebla`, `tormenta`, `atardecer`, `dia` (gris y con bruma), `despejado` (sol y cielo azul: sirve para el «antes» o para contrastar con la noche) |
 | `luces` | `encendidas`, `apagadas` o por nombre: `{ "lampara": true, "tubo 1": false }` |
 | `lleva` | `linterna`, `celular`, `vela`, `llave`, `nada` |
 | `miedo` | 0 a 1: respiración, latido, pulso de la mano, bordes oscuros y tensión de fondo |
-| `camara` | `ojos` (normal), `{ "tipo": "grabadora", "nocturna": true }` o `{ "tipo": "seguridad", "en": [7, 5], "mira": "silla", "rotulo": "CÁM 02" }` |
+| `camara` | `ojos` (normal), `{ "tipo": "grabadora", "nocturna": true }` o `{ "tipo": "seguridad", "en": [7, 5], "mira": "silla", "rotulo": "CÁM 02" }`, o la cámara de cine: `{ "tipo": "cine", "de": [0, 1.75, 3.6], "a": [0.3, 1.7, -0.6], "mira": [0, 1.6, -6] }`. Va de `de` a `a` durante la escena, en `[x, altura, z]`, sin rótulos ni rayas; `miraA` mueve también la mirada y `lente` son los grados. Úsala para lo que el narrador no pudo ver: el lugar desde lejos, el pasado, el plano final |
 | `corte` | `seco`, `negro`, `parpadeo` (abrir los ojos), `estatica`, `blanco` |
 | `yo` | Lo que hace quien narra |
 | `pasa` | Lo que pasa alrededor |
@@ -118,6 +118,14 @@ Entre paréntesis, la esquina `[x, z]` y el tamaño de cada cuarto. Los nombres 
 | `bosque` | cabana (-2.4, -6.6; 4.8 × 4.4) | puerta, ventana, ventana de atras, cama, mesa, vela, silla, cruz |
 | `carretera` | al aire libre | auto, farol, letrero |
 | `cementerio` | capilla (-2.2, -16; 4.4 × 5.6) | puerta, farol, lapida 1 a lapida 26 |
+| `casona` | hotel viejo al borde de un abismo: `salon` (-6, -8; 12 × 8), `vestibulo` (-2, 0; 4 × 5.5), `pasillo` (6, -3.2; 7.4 × 1.9), `cuarto siete` (8.6, -7.7; 4.6 × 4.5) y mirador hasta z = -13.5 | puerta principal, arco del salon, puerta del mirador, arco del pasillo, puerta del siete, arana, arana del vestibulo, piano, espejo, reloj, retrato, mecedora |
+| `casona afuera` | la casona de frente (mira a z positivo), bosque y camino de [8, 22] a [8, -9]; detrás, desde z = -22, el barranco, el río y la cascada (se ven bien con cámara de cine desde z = -50 a -80) | casona, abismo, farol |
+
+**Cambiar la casona:** en `lugares`, `{ "con gente": { "tipo": "casona afuera", "cosas": [{ "id": "casona", "encendidas": 11, "figuras": true }] } }` enciende once ventanas con siluetas, y `{ "id": "abismo", "agua": "#8f8160" }` ensucia el río (`hondo` es la profundidad en metros). `barranco`, `balaustrada`, `arana`, `piano` y `casona` también sirven como cosas en otros lugares.
+
+**Muchas personas en una escena:** cada persona distinta tarda unos segundos en armarse la primera vez. Siete están bien; al exportar solo pasa una vez.
+
+**Leyendas de sitios reales:** cuenta lo que se dice como dicho («cuentan que…»), separa lo comprobado de la leyenda, no nombres a particulares ni detalles muertes, y si el tema toca el suicidio termina con una línea de ayuda del lugar.
 
 `vacio` no trae nada.
 

@@ -109,7 +109,7 @@ precision highp float; precision highp int; in vec2 v; out vec4 O; uniform mat4 
 ${RUIDO}
 float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y); }
 float fb(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*vn(p); p=p*2.03+7.1; a*=.5; } return s; }
-void main(){ vec4 q=u_ivp*vec4(v*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-u_ojo); float y=max(d.y,0.); vec3 c=mix(u_cu,u_ci,pow(y,.55)); vec2 g=d.xz/(d.y+.12); float nu=smoothstep(.62-u_nub*.4,.95,fb(g*1.4+u_t*.01)+.12*u_nub)*step(0.,d.y); vec2 e=floor(vec2(atan(d.z,d.x)*160.,d.y*240.)); c+=vec3(.8,.86,1.)*step(.9975,h1(e))*(.15+.5*h1(e+3.))*(1.-nu)*smoothstep(.02,.2,d.y)*step(.01,u_ci.b)*.5;
+void main(){ vec4 q=u_ivp*vec4(v*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-u_ojo); float y=max(d.y,0.); vec3 c=mix(u_cu,u_ci,pow(y,.55)); vec2 g=d.xz/(d.y+.12); float nu=smoothstep(.62-u_nub*.4,.95,fb(g*1.4+u_t*.01)+.12*u_nub)*step(0.,d.y); vec2 e=floor(vec2(atan(d.z,d.x)*160.,d.y*240.)); c+=vec3(.8,.86,1.)*step(.9975,h1(e))*(.15+.5*h1(e+3.))*(1.-nu)*smoothstep(.02,.2,d.y)*step(.01,u_ci.b)*(1.-smoothstep(.2,.3,u_ci.b))*.5;
   float l=dot(d,u_lud); float lu=smoothstep(.99955,.99968,l); vec2 k=(d.xz-u_lud.xz)*90.; c+=u_luc*(lu*(5.+2.5*vn(k*1.3))*(1.-nu*.85)+pow(max(l,0.),700.)*.7+pow(max(l,0.),40.)*.07); c=mix(c,u_cu*1.3+u_luc*.09*pow(max(l,0.),6.),nu*.75); c+=u_ray*vec3(.7,.8,1.)*(.12+nu*.6); c=mix(u_ni.rgb,c,smoothstep(-.05,.05+u_ni.w*4.,d.y)); O=vec4(c,1.); }`;
   // rincones oscuros (oclusión) y haz de luz en el aire, a media resolución
   const MEDIA = `#version 300 es

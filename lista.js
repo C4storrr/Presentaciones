@@ -1,10 +1,10 @@
 // Portada: motores de video y lista de proyectos (tarjetas, crear, renombrar, duplicar, eliminar, importar).
 
-import { S, E } from './estado.js?v=2026.12.26-k';
-import { h, aviso, pedir, confirmar, abrirMenu, hace, copiarTexto } from './ui.js?v=2026.12.26-k';
-import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.12.26-k';
-import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.26-k';
-import { descargarJSON } from './exportar.js?v=2026.12.26-k';
+import { S, E } from './estado.js?v=2026.12.29-b';
+import { h, aviso, pedir, confirmar, abrirMenu, hace, copiarTexto } from './ui.js?v=2026.12.29-b';
+import { TEMAS, diapositivaDesdeLayout, pintarDiapositiva, sanearImportado, ANIM_DEF } from './slides.js?v=2026.12.29-b';
+import { diapositivaEscena } from './stopmotion-nucleo.js?v=2026.12.29-b';
+import { descargarJSON } from './exportar.js?v=2026.12.29-b';
 
 let unsub = null;
 let cableado = false;
