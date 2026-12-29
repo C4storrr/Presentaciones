@@ -3,7 +3,7 @@
 
   python3 animar.py motores                                  qué motores y ejemplos hay
   python3 animar.py guia    MOTOR [sección …]                lo esencial para escribir el guion, o solo esas secciones
-  python3 animar.py revisar MOTOR guion.json                 revisión automática + ritmo + hojas de contacto (JPG) + texto para la voz
+  python3 animar.py revisar MOTOR guion.json                 revisión automática + ritmo, lectura y volumen medidos + hojas de contacto (JPG) + texto para la voz
   python3 animar.py ver     MOTOR guion.json --tiempos 1.5,4 esos segundos, en grande
   python3 animar.py html    MOTOR guion.json                 página única con el video dentro: se abre con doble clic
   python3 animar.py mp4     MOTOR guion.json                 el video terminado
@@ -172,7 +172,33 @@ TRABAJO = r'''<script>(async () => {
     while (!D.listo || (O.audio && !D.audio)) await pausa(60);
     const C = UI.comp, base = { avisos: avisos(), dur: C ? C.dur : 0, datos: $('datos').textContent, W: C ? C.fmt.W : 0, H: C ? C.fmt.H : 0 };
     if (!C) { await manda('fin', JSON.stringify({ ...base, error: 'el guion no compila' })); return; }
-    const gris = (c) => { const m = document.createElement('canvas'); m.width = 32; m.height = 32; const g = m.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, 32, 32); const d = g.getImageData(0, 0, 32, 32).data, L = []; for (let i = 0; i < d.length; i += 4) L.push(d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11); const md = L.reduce((a, b) => a + b) / L.length; return { L, md, sd: Math.sqrt(L.reduce((a, b) => a + (b - md) ** 2, 0) / L.length) }; };
+    const gris = (c, N = 32) => { const m = document.createElement('canvas'); m.width = N; m.height = N; const g = m.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0, N, N); const d = g.getImageData(0, 0, N, N).data, L = []; for (let i = 0; i < d.length; i += 4) L.push(d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11); const md = L.reduce((a, b) => a + b) / L.length; return { L, md, sd: Math.sqrt(L.reduce((a, b) => a + (b - md) ** 2, 0) / L.length) }; };
+    // Mide el video entero en pequeño y sin subtítulos: tramos en que nada cambia, y cada texto con lo que dura, su tamaño y su sitio.
+    const mide = async () => {
+      const W = C.fmt.W, H = C.fmt.H, k = 270 / Math.min(W, H), w = Math.round(W * k), h = Math.round(H * k), c = document.createElement('canvas'), P = CanvasRenderingContext2D.prototype, F0 = P.fillText, subs = C.subs; c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true });
+      let L = []; const pinta = (t) => { L = []; g.clearRect(0, 0, w, h); UI.motor.pintar(g, C, t, w, h); };
+      P.fillText = function (s, x, y, ...r) { try { if (this.canvas.width === w && this.canvas.height === h && this.globalAlpha > 0.35 && String(s).trim()) { const m = this.getTransform(), q = this.measureText(s), px = (parseFloat((this.font.match(/([\d.]+)px/) || [])[1]) || 10) * Math.hypot(m.c, m.d), X = [], Y = []; for (const a of [x - q.actualBoundingBoxLeft, x + q.actualBoundingBoxRight]) for (const b of [y - q.actualBoundingBoxAscent, y + q.actualBoundingBoxDescent]) { X.push((m.a * a + m.c * b + m.e) / w); Y.push((m.b * a + m.d * b + m.f) / h); } L.push({ s: String(s).trim(), px: px / Math.min(w, h), x0: Math.min(...X), x1: Math.max(...X), y0: Math.min(...Y), y1: Math.max(...Y), y: (m.b * x + m.d * y + m.f) / h }); } } catch (e) {} return F0.call(this, s, x, y, ...r); };
+      const bloques = () => { const B = [], R = Math.min(w, h) / h; for (const q of L.filter((q) => q.x1 > 0 && q.x0 < 1 && q.y1 > 0 && q.y0 < 1).sort((a, b) => Math.abs(a.y - b.y) < 0.004 ? a.x0 - b.x0 : a.y - b.y)) { const b = B.find((b) => Math.abs(b.px - q.px) < b.px * 0.08 && q.y - b.y < b.px * R * 1.6 && q.x0 < b.x1 + b.px * 1.5 && q.x1 > b.x0 - b.px * 1.5); if (!b) B.push({ ...q }); else if (!(b.s.endsWith(q.s) && Math.abs(q.x1 - b.x1) < 0.02 && Math.abs(q.y - b.y) < 0.01)) { b.s += ' ' + q.s; b.y = q.y; b.x0 = Math.min(b.x0, q.x0); b.x1 = Math.max(b.x1, q.x1); b.y0 = Math.min(b.y0, q.y0); b.y1 = Math.max(b.y1, q.y1); } } return B; };
+      const plano = (s) => s.toLowerCase().replace(/[\d.,]+/g, '#'), hechos = [], quieto = []; let vivos = [], antes = null, q0 = 0;
+      try {
+        if (Array.isArray(subs)) C.subs = []; const t0 = performance.now(); for (const u of [0.2, 0.5, 0.8]) { pinta(C.dur * u); g.getImageData(0, 0, 1, 1); } const cada = (performance.now() - t0) / 3000, paso = Math.max(0.25, C.dur * cada / 22), n = Math.floor((C.dur - 0.03) / paso);
+        if (paso > 1.2) return { lento: true };
+        for (let i = 0; i <= n; i++) { const t = i * paso; pinta(t); const G = gris(c, 64).L, B = bloques();
+          if (antes && G.reduce((s, v, j) => s + Math.abs(v - antes[j]), 0) / G.length > 0.12) { if (t - q0 > 3) quieto.push([q0, t]); q0 = t; } antes = G;
+          const sig = []; for (const b of B) { const kb = plano(b.s), v = vivos.find((v) => !v.ya && (v.k === kb || kb.startsWith(v.k) || v.k.startsWith(kb) || (Math.abs(v.px - b.px) < 0.004 && Math.abs(v.y0 - b.y0) < 0.02 && kb.split(' ')[0] === v.k.split(' ')[0]))); if (v) { v.ya = 1; v.b = t; if (b.s.length >= v.s.length) { v.s = b.s; v.k = kb; } v.px = Math.max(v.px, b.px); if (i % 2) { v.x0 = b.x0; v.x1 = b.x1; v.y0 = b.y0; v.y1 = b.y1; } sig.push(v); } else sig.push({ ...b, k: kb, a: t, b: t, ya: 1 }); }
+          for (const v of vivos) if (!v.ya) hechos.push(v); vivos = sig; vivos.forEach((v) => { v.ya = 0; }); if (i % 40 === 0) await pausa(0); }
+        if (C.dur - q0 > 3.5) quieto.push([q0, C.dur]); hechos.push(...vivos);
+        if (Array.isArray(subs) && subs.length) { C.subs = subs; for (const v of hechos.filter((v) => /\p{L}{3}/u.test(v.s)).slice(0, 60)) { for (const u of [0.15, 0.5, 0.85]) { pinta(v.a + (v.b - v.a) * u); const B = bloques(), yo = B.find((b) => plano(b.s) === v.k); if (yo && B.some((b) => b !== yo && Math.abs(b.y0 - yo.y0) + Math.abs(b.x0 - yo.x0) > 0.004 && !hechos.some((o) => o.k === plano(b.s)) && Math.min(b.x1, yo.x1) - Math.max(b.x0, yo.x0) > 0.01 && Math.min(b.y1, yo.y1) - Math.max(b.y0, yo.y0) > -0.006)) { v.choca = 1; break; } } } }
+        return { paso, quieto, textos: hechos.map((v) => [v.s.slice(0, 90), v.a, v.b, v.px, v.x0, v.x1, v.y0, v.y1, v.choca || 0]) };
+      } finally { P.fillText = F0; if (Array.isArray(subs)) C.subs = subs; }
+    };
+    // Volumen como lo miden las plataformas (LUFS, ITU-R BS.1770), pico y silencios de la mezcla
+    const oye = async () => {
+      const b = await T.mezclar(C, { voz: UI.voz, musica: UI.musica }); if (!b) return { nada: true }; const sr = b.sampleRate, off = new OfflineAudioContext(b.numberOfChannels, b.length, sr), s = off.createBufferSource(), f1 = off.createBiquadFilter(), f2 = off.createBiquadFilter(); let pico = 0; for (let c = 0; c < b.numberOfChannels; c++) for (const v of b.getChannelData(c)) if (v > pico || -v > pico) pico = Math.abs(v);
+      f1.type = 'highshelf'; f1.frequency.value = 1500; f1.gain.value = 4; f2.type = 'highpass'; f2.frequency.value = 38; f2.Q.value = -6; s.buffer = b; s.connect(f1).connect(f2).connect(off.destination); s.start(); const y = await off.startRendering(), h = Math.round(sr / 10), E = []; for (let i = 0; i + h <= y.length; i += h) { let e = 0; for (let c = 0; c < y.numberOfChannels; c++) { const d = y.getChannelData(c); let q = 0; for (let j = i; j < i + h; j++) q += d[j] * d[j]; e += q / h; } E.push(y.numberOfChannels < 2 ? e * 2 : e); }
+      const db = (e) => -0.691 + 10 * Math.log10(e + 1e-12), med = (L) => L.reduce((a, b) => a + b, 0) / Math.max(1, L.length); let B = E.slice(3).map((_, i) => med(E.slice(i, i + 4))).filter((e) => db(e) > -70); const r = db(med(B)) - 10; B = B.filter((e) => db(e) > r);
+      const S = []; let a = 0; for (let i = 0; i <= E.length; i++) if (i === E.length || db(E[i]) > -48) { if (i - a > 15) S.push([a / 10, i / 10]); a = i + 1; } return { lufs: B.length ? db(med(B)) : -99, pico: 20 * Math.log10(pico + 1e-9), silencios: S };
+    };
     if (O.que === 'revisar' || O.que === 'ver') {
       let L = []; const alto = C.fmt.H > C.fmt.W;
       if (O.que === 'ver') { for (const t of O.tiempos) { const c = document.createElement('canvas'), k = 720 / Math.min(C.fmt.W, C.fmt.H); c.width = Math.round(C.fmt.W * k); c.height = Math.round(C.fmt.H * k); UI.motor.pintar(c.getContext('2d'), C, Math.min(Math.max(0, t), C.dur - 0.02), c.width, c.height); L.push([c, t.toFixed(2) + ' s']); } }
@@ -192,7 +218,8 @@ TRABAJO = r'''<script>(async () => {
       let voz = ''; if (O.que === 'revisar' && !$('b-texto').disabled) { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s) => { voz = s; } }, configurable: true }); await $('b-texto').onclick(); if (!voz) { voz = $('texto-voz').value; const r = document.querySelector('[name=modo][value=nombres]'); if (r && !$('modos').hidden) { r.checked = true; r.onchange(); voz = $('texto-voz').value; } } }
       let ritmo = null; try { ritmo = { esc: (C.escenas || []).map((e) => [+e.ini || 0, +e.dur || 0, Array.isArray(e.planos) ? e.planos.length : 0]), sub: (C.subs || []).map((s) => +s.a).filter((x) => x >= 0).sort((a, b) => a - b).slice(0, 1) };
         const e0 = (C.escenas || [])[0], p0 = e0 && Array.isArray(e0.pal) && e0.pal[0] ? +e0.pal[0].a : NaN; if (!ritmo.sub.length && p0 >= 0) ritmo.sub = [p0 < (+e0.ini || 0) ? p0 + (+e0.ini || 0) : p0]; } catch (e) {}  // sin subtítulos: la primera palabra de la escena 1
-      await manda('fin', JSON.stringify({ ...base, ojo, voz, ritmo, cuadros: L.length })); return;
+      let medido = null, sonido = null; if (O.que === 'revisar') { try { medido = await mide(); } catch (e) { medido = { error: e.message }; } try { sonido = await oye(); } catch (e) { sonido = { error: e.message }; } }
+      await manda('fin', JSON.stringify({ ...base, ojo, voz, ritmo, medido, sonido, cuadros: L.length })); return;
     }
     // mp4: primero con el codificador del navegador; si no lo trae, cuadro por cuadro para ffmpeg
     if (base.avisos.some((a) => a.tipo === 'grave')) throw new Error('hay avisos graves: corrígelos antes de exportar.');
@@ -317,6 +344,33 @@ def ritmo(R):
     if pal / dur > 3.3: print(f'  [ritmo] {pal / dur:.1f} palabras por segundo: cuesta seguir los subtítulos; quita palabras o alarga las escenas')
 
 
+
+def medidas(R, con_voz):
+    """Lo que se le escapa a quien escribió el guion: textos que no da tiempo a leer, letra chica, sitios tapados por la aplicación, tramos quietos y volumen."""
+    m, s, alto = R.get('medido') or {}, R.get('sonido') or {}, R.get('H', 0) > R.get('W', 0)
+    if m.get('error'): print('  [medida] no pude medir la imagen: ' + m['error'])
+    if m.get('lento'): print('  [medida] sin tarjeta gráfica no mido textos ni tramos quietos: míralos en la hoja')
+    for a, b in (m.get('quieto') or [])[:5]: print(f'  [quieto] nada cambia de {a:.1f} a {b:.1f} s: mueve la cámara, un actor o un texto, o acorta')
+    T, dur, paso = m.get('textos') or [], R.get('dur') or 1, m.get('paso') or 0; corto, chico, fuera, choca = [], [], [], []
+    for x, a, b, px, x0, x1, y0, y1, bajo_sub in T:
+        P = re.findall(r'\w[\w.,]*', x); n, vive, q = len(P), b - a + paso, f'«{x[:34]}{"…" if len(x) > 34 else ""}» ({a:.1f} s)'
+        if not re.search(r'[^\W\d_]{3}', x) or sum(len(w) < 2 for w in P) > n / 2 or vive > dur * 0.6: continue  # cifras que saltan, letras que entran una a una y lo que está siempre (REC, un marco)
+        pide = 0.5 + 0.3 * n
+        if vive + paso < pide and b < dur - 2 * paso: corto.append(f'{q} dura {vive:.1f} s y pide {pide:.1f}')
+        if px < 0.022: chico.append(q)
+        if alto and (y0 < 0.06 or y1 > 0.83 or x1 > (0.9 if y1 > 0.44 else 0.96)) or x0 < 0 or x1 > 1: fuera.append(q)
+        if bajo_sub: choca.append(q)
+    for L, que in ((corto, '[lectura] no da tiempo a leer: '), (chico, '[letra] demasiado pequeña para un teléfono: '), (fuera, '[zona] cortado, o debajo de los botones de la aplicación: '), (choca, '[choque] el subtítulo le pasa por encima: ')):
+        if L: print(f'  {que}{"; ".join(L[:5])}{f" y {len(L) - 5} más" if len(L) > 5 else ""}')
+    if s.get('error'): print('  [sonido] no pude medirlo: ' + s['error'])
+    elif s.get('nada'): print('SONIDO: ninguno. Si no es a propósito, añade voz, música o efectos en lo que se mueve')
+    elif s:
+        print(f'SONIDO: {s["lufs"]:.0f} LUFS · pico {s["pico"]:.1f} dB' + ('' if con_voz or not R.get('voz') else ' · solo efectos, falta la voz'))
+        if (con_voz or not R.get('voz')) and not -19 <= s['lufs'] <= -12: print(f'  [sonido] las aplicaciones reproducen cerca de −14 LUFS: este se oirá {"bajo" if s["lufs"] < -19 else "saturado"} al lado de los demás')
+        if s['pico'] > -0.3: print('  [sonido] el pico llega al tope y puede sonar roto: baja la música o los efectos')
+        if con_voz and s['silencios']: print('  [sonido] silencio total: ' + ', '.join(f'{a:.1f}–{b:.1f} s' for a, b in s['silencios'][:4]) + '. Que sea a propósito')
+
+
 def main():
     A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     A.add_argument('orden', choices=['motores', 'guia', 'revisar', 'ver', 'html', 'mp4']); A.add_argument('motor', nargs='?', choices=list(MOTORES)); A.add_argument('guion', nargs='*')
@@ -355,7 +409,7 @@ def main():
         if a.orden == 'revisar' and not R.get('error'): memo.write_text(json.dumps(H), 'utf-8')
         if a.orden != 'ver' or R.get('error'): malos = informe(R)
         if R.get('error'): salir('ERROR: ' + R['error'], 2)
-        if a.orden == 'revisar': ritmo(R)
+        if a.orden == 'revisar': ritmo(R); medidas(R, bool(a.voz))
         if a.orden == 'mp4':
             f = sal / f'{nombre}.mp4'; shutil.copyfile(d / 'video.mp4', f); print(f'{f}  ({f.stat().st_size / 1e6:.1f} MB, {R["dur"]:.1f} s, hecho con {R["modo"]})'); return
     F = sorted(sal.glob('hoja-*.jpg' if a.orden == 'revisar' else 'ver-*.jpg'), key=lambda f: int(f.stem.split('-')[1]))

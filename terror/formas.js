@@ -63,7 +63,12 @@
     for (let e = 0; e < 3; e++) { lo[e] -= paso * 2; hi[e] += paso * 2; } const n = lo.map((v, e) => ceil((hi[e] - v) / paso) + 1), S = new Float32Array(n[0] * n[1] * n[2]);
     const dist = (q, x, y, z) => { const px = (x - q.a[0]) / q.ex[0], py = (y - q.a[1]) / q.ex[1], pz = (z - q.a[2]) / q.ex[2], bx = q.ab[0] / q.ex[0], by = q.ab[1] / q.ex[1], bz = q.ab[2] / q.ex[2], t = clamp((px * bx + py * by + pz * bz) / q.L); return (hypot(px - bx * t, py - by * t, pz - bz * t) - (q.ra + (q.rb - q.ra) * t)) * q.em; };
     const campo = (x, y, z) => { let d = 9, dp = 9, dn = 9; for (const q of V) { let e = dist(q, x, y, z); if (!q.resta) { if (q.m === 'pelo') dp = min(dp, e); else dn = min(dn, e); } if (q.resta) { e = -e; const h = clamp(0.5 + 0.5 * (e - d) / q.k); d = lerp(d, e, h) + q.k * h * (1 - h); } else { if (e - d > q.k) continue; const h = clamp(0.5 + 0.5 * (d - e) / q.k); d = lerp(d, e, h) - q.k * h * (1 - h); } } return ruido ? d + ruido(x, y, z, d, clamp((dn - dp) / 0.008 + 0.5)) : d; };
-    for (let k = 0, o = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++, o++) S[o] = campo(lo[0] + i * paso, lo[1] + j * paso, lo[2] + k * paso);
+    // por bloques: si el centro queda lejos de la superficie, todo el bloque está dentro o fuera y no se calcula punto por punto
+    const B = max(4, Math.round(0.04 / paso)), lejos = B * paso * 0.87 + 0.035, Y0 = n[0], Z0 = n[0] * n[1];
+    for (let kb = 0; kb < n[2]; kb += B) for (let jb = 0; jb < n[1]; jb += B) for (let ib = 0; ib < n[0]; ib += B) {
+      const c = campo(lo[0] + (ib + (B - 1) / 2) * paso, lo[1] + (jb + (B - 1) / 2) * paso, lo[2] + (kb + (B - 1) / 2) * paso), salta = abs(c) > lejos;
+      for (let k = kb; k < min(kb + B, n[2]); k++) for (let j = jb; j < min(jb + B, n[1]); j++) for (let i = ib; i < min(ib + B, n[0]); i++) S[i + j * Y0 + k * Z0] = salta ? c : campo(lo[0] + i * paso, lo[1] + j * paso, lo[2] + k * paso);
+    }
     const a = [], F = [], I = new Int32Array(S.length).fill(-1), X = 1, Y = n[0], Z = n[0] * n[1], ES = [0, X, Y, X + Y, Z, X + Z, Y + Z, X + Y + Z], AR = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]; let N = 0;
     for (let k = 0; k < n[2] - 1; k++) for (let j = 0; j < n[1] - 1; j++) for (let i = 0; i < n[0] - 1; i++) {
       const o = i + j * Y + k * Z; let m = 0; for (let c = 0; c < 8; c++) if (S[o + ES[c]] < 0) m |= 1 << c; if (!m || m === 255) continue; let x = 0, y = 0, z = 0, s = 0; for (const [p, q] of AR) if ((m >> p & 1) !== (m >> q & 1)) { const t = S[o + ES[p]] / (S[o + ES[p]] - S[o + ES[q]]); x += lerp(p & 1, q & 1, t); y += lerp(p >> 1 & 1, q >> 1 & 1, t); z += lerp(p >> 2, q >> 2, t); s++; }
